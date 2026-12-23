@@ -174,9 +174,32 @@ fetch("standard-bearing-sizes.json")
   if(document.getElementById("q").value||num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
  .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک تکمیلی ناموفق بود";});
-const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/٫/g,".").toLowerCase().trim();
-const num=id=>{let s=norm(document.getElementById(id).value);return s===""?null:Number(s)};
-function run(){let q=norm(document.getElementById("q").value),vals=[num("d"),num("D"),num("b")],has=vals.some(v=>v!==null);let hits=data.map(x=>{let score=0,exact=true;if(q&&!norm(x.join(" ")).includes(q))return null;if(q)score+=10;for(let i=0;i<3;i++)if(vals[i]!==null){if(x[4+i]===null)return null;if(x[4+i]===vals[i])score+=5;else if(Math.abs(x[4+i]-vals[i])<=.2){score+=2;exact=false}else return null}return {x,score,exact}}).filter(Boolean).sort((a,b)=>b.score-a.score);document.getElementById("count").textContent=hits.length+" نتیجه";document.getElementById("results").innerHTML=hits.length?hits.map(({x,exact})=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>منبع: '+x[8]+(x[11]?' · <a href="'+x[11]+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'تأییدشده با کاتالوگ':'ثبت‌شده؛ نیازمند تطبیق منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>').join(""):'<div class="empty">موردی پیدا نشد. اعداد یا عبارت جستجو را بررسی کن.</div>'}
+const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
+const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/[^a-z0-9\u0600-\u06ff. ]/g," ").replace(/\s+/g," ").trim();
+const num=id=>{let s=norm(document.getElementById(id).value).replace(/,/g,".");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
+function run(){
+ const q=normText(document.getElementById("q").value),terms=q.split(" ").filter(Boolean),vals=[num("d"),num("D"),num("b")];
+ if(vals.some(v=>Number.isNaN(v))){document.getElementById("count").textContent="ورودی نامعتبر";document.getElementById("results").innerHTML='<div class="empty">ابعاد را فقط به‌صورت عدد وارد کن؛ برای اعشار از نقطه یا ممیز استفاده کن.</div>';return}
+ if(!q&&!vals.some(v=>v!==null)){document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">حداقل یک بُعد یا شماره فنی/نام قطعه وارد کن.</div>';return}
+ const hits=data.map(x=>{
+  const hay=normText(x.join(" "));
+  if(terms.length&&!terms.every(t=>hay.includes(t)))return null;
+  let total=0,near=false,matched=0,diffs=[];
+  for(let i=0;i<3;i++)if(vals[i]!==null){
+   const actual=x[4+i];if(actual===null||actual===undefined)return null;
+   const delta=Math.abs(Number(actual)-vals[i]);
+   if(delta>0.5)return null;
+   if(delta>0.01)near=true;
+   total+=delta;matched++;
+   if(delta>0.01)diffs.push((["قطر داخلی","قطر خارجی","عرض"][i])+" "+delta.toFixed(2)+" mm اختلاف");
+  }
+  return {x,near,total,diffs,matched};
+ }).filter(Boolean).sort((a,b)=>(a.near-b.near)||(a.total-b.total)||((b.matched||0)-(a.matched||0)));
+ const exact=hits.filter(h=>!h.near),similar=hits.filter(h=>h.near);
+ document.getElementById("count").textContent=hits.length+" نتیجه · "+exact.length+" دقیق · "+similar.length+" مشابه";
+ const card=({x,near,diffs})=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>منبع: '+x[8]+(x[11]?' · <a href="'+x[11]+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+(diffs.length?'<br>'+diffs.join(' · '):'')+'</div><span class="flag '+(!near&&x[10]?'verified':'')+'">'+(near?'تطبیق نزدیک':'تطبیق دقیق')+' · '+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>';
+ document.getElementById("results").innerHTML=hits.length?(exact.length?'<div class="sh"><b>نتایج دقیق</b><small>'+exact.length+' مورد</small></div>'+exact.map(card).join(""):'')+(similar.length?'<div class="sh" style="margin-top:20px"><b>ابعاد نزدیک</b><small>حداکثر اختلاف هر بُعد: ۰٫۵ میلی‌متر</small></div>'+similar.map(card).join(""):''):'<div class="empty">موردی با این ابعاد پیدا نشد. می‌توانی یکی از اندازه‌ها را حذف کنی یا شماره فنی را جستجو کنی.</div>';
+}
 document.getElementById("search").onclick=run;document.getElementById("q").onkeydown=e=>{if(e.key==="Enter")run()};["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});document.getElementById("reset").onclick=()=>{["d","D","b","q"].forEach(id=>document.getElementById(id).value="");document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div>'};
 
 
