@@ -51,11 +51,29 @@
     <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، اطلاعات خود را وارد کنید.</p></div>
     <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
     <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="در صورت تمایل وارد کنید"></div>
-    <button class="btn go gate-submit" type="submit">ورود به بانک میدیا</button>
+    <button class="btn go gate-submit" id="entrySubmit" type="button" onclick="bankMidyaEnter()">ورود به بانک میدیا</button>
     <div class="gate-error" id="gateError">لطفاً نام را وارد کنید؛ شماره موبایل اختیاری است و در صورت ورود باید معتبر باشد.</div>
     <p class="gate-note">ورود در این نسخه بدون کد پیامکی است. اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود و به مدیر سایت ارسال نمی‌شود.</p>
   </form>
 </div>
+<script>
+function bankMidyaEnter(){
+ const nameEl=document.getElementById("visitorName");
+ const phoneEl=document.getElementById("visitorPhone");
+ const errorEl=document.getElementById("gateError");
+ const name=(nameEl&&nameEl.value||"").trim();
+ const phone=(phoneEl&&phoneEl.value||"").trim();
+ if(name.length<2){errorEl.textContent="لطفاً نام و نام خانوادگی را وارد کنید.";errorEl.style.display="block";nameEl&&nameEl.focus();return;}
+ const visitor={name,phone};
+ try{localStorage.setItem("bankMidyaVisitor",JSON.stringify(visitor));}catch(e){}
+ errorEl.style.display="none";
+ const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");
+ if(gate)gate.style.display="none";
+ if(app)app.style.display="block";
+ const welcome=document.getElementById("visitorWelcome");
+ if(welcome)welcome.textContent="خوش آمدید، "+name;
+}
+</script>
 <main class="wrap" id="siteApp" style="display:none"><header class="top"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="admin-launch" id="adminToggle" type="button">⚙ پنل مدیریت</button><div class="status" id="connectionStatus">● آماده‌سازی بانک آفلاین</div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero"><div class="eyebrow">PRECISION PARTS FINDER</div><h1>بانک تخصصی <em>بلبرینگ و رولبرینگ</em> و کاسه‌نمد</h1><p>بلبرینگ، رولبرینگ و کاسه‌نمد را با شماره فنی، نام یا ابعاد دقیق پیدا کن.</p></section>
