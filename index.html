@@ -291,7 +291,7 @@ function updateDatabaseCount(){
  if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
  document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
 }
-fetch("./standard-bearing-sizes.json?v=3",{cache:"no-store"})
+fetch("./standard-bearing-sizes.json?v=4",{cache:"no-store"})
  .then(r=>{if(!r.ok)throw new Error("database download failed");return r.json()})
  .then(j=>{
   const existing=new Set(data.map(x=>String(x[7]||"").toUpperCase()).filter(Boolean));
@@ -315,7 +315,7 @@ fetch("./standard-bearing-sizes.json?v=3",{cache:"no-store"})
  .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک استاندارد بلبرینگ ناموفق بود";});
 
 // Freely redistributable rotary oil-seal size list (928 source rows).
-fetch("./oil-seal-sizes.csv?v=3",{cache:"no-store"})
+fetch("./oil-seal-sizes.csv?v=4",{cache:"no-store"})
  .then(r=>{if(!r.ok)throw new Error("oil seal database download failed");return r.text()})
  .then(csv=>{
   const seen=new Set(data.filter(x=>x[2]==="کاسه‌نمد"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
