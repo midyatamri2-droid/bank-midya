@@ -279,7 +279,8 @@ const data=[
 ["پژو ۴۰۵","کاسه‌نمد عقب میل‌لنگ","کاسه‌نمد","90 × 110 × 12",90,110,12,"","فهرست کاربرد کاسه‌نمد KODA · Peugeot 405","KODA",true,"https://www.kodaseal.com/oil-seal/iranian-car-oil-seals/"],
 ["پژو ۴۰۵","کاسه‌نمد میل‌لنگ","کاسه‌نمد","90 × 110 × 7",90,110,7,"","فهرست کاربرد کاسه‌نمد KODA · Peugeot 405","KODA",true,"https://www.kodaseal.com/oil-seal/iranian-car-oil-seals/"],
 ];
-// Import open, source-attributed dimensional reference datasets.\n// Cache generation: 2026-12-23 dimensional-search repair.
+// Import open, source-attributed dimensional reference datasets.
+// Cache generation: 2026-12-23 dimensional-search repair.
 let bearingDatabaseLoaded=false;
 let oilSealDatabaseLoaded=false;
 let bearingRecordsAdded=0;
@@ -392,7 +393,8 @@ function searchPart(){
  const hits=data.filter(x=>{const hay=normText(x.slice(0,4).join(" "));return terms.every(t=>hay.includes(t))});
  showSearchRows(hits,"نام قطعه و خودرو");
 }
-document.getElementById("search").type="button";\ndocument.getElementById("search").addEventListener("click",run);
+document.getElementById("search").type="button";
+document.getElementById("search").addEventListener("click",run);
 document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=searchCode;
