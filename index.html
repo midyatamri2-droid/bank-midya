@@ -60,7 +60,7 @@
  <div class="mode-panel" id="partPanel">
   <div class="advanced-intro">نام قطعه یا خودرو را همان‌طور که مشتری می‌گوید وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="partQuery" autocomplete="off" placeholder="مثلاً چرخ جلو ماکسیما یا کاسه‌نمد فرمان ۲۰۶"></div>
-  <div class="buttons"><button class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn clear" id="partReset">پاک کردن</button></div>
+  <div class="buttons"><button class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn clear" id="partWeb">جستجو در اینترنت</button><button class="btn clear" id="partReset">پاک کردن</button></div>
   <div class="hints"><span class="chip">نام خودرو</span><span class="chip">محل نصب قطعه</span><span class="chip">نام رایج بازار</span></div>
  </div>
 </section>
@@ -259,7 +259,24 @@ document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=searchCode;
 document.getElementById("codeQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchCode()});
-document.getElementById("codeWeb").onclick=()=>{const q=document.getElementById("codeQuery").value.trim();if(q)window.open("https://www.google.com/search?q="+encodeURIComponent('"'+q+'" bearing OR oil seal dimensions'),"_blank","noopener")};
+function openPartsWebSearch(mode){
+ const raw=(document.getElementById(mode==="code"?"codeQuery":"partQuery").value||"").trim();
+ if(!raw){document.getElementById("results").innerHTML='<div class="empty">ابتدا کد یا نام قطعه را وارد کن.</div>';return}
+ let query="";
+ if(mode==="code"){
+  query='"'+raw+'" (bearing OR roller bearing OR thrust bearing OR oil seal) dimensions manufacturer';
+ }else{
+  const fa=raw;
+  const terms=[
+   [/چرخ جلو/g,"front wheel"],[/چرخ عقب/g,"rear wheel"],[/بلبرینگ/g,"bearing"],[/رولبرینگ/g,"roller bearing"],[/کف ?گرد/g,"thrust bearing"],[/کاسه[‌ ]?نمد/g,"oil seal"],[/فرمان/g,"steering"],[/پلوس/g,"drive shaft"],[/گیربکس/g,"gearbox"],[/میل[‌ ]?لنگ/g,"crankshaft"],[/دینام/g,"alternator"],[/ماکسیما/g,"Nissan Maxima"],[/۲۰۶|206/g,"Peugeot 206"],[/پراید/g,"Pride"],[/تیبا/g,"Tiba"],[/۴۰۵|405/g,"Peugeot 405"],[/پارس/g,"Peugeot Pars"],[/ال ?۹۰|l90/g,"Renault Logan L90"]
+  ];
+  let en=fa;for(const [re,to] of terms)en=en.replace(re,to);
+  query='"'+fa+'" "'+en+'" (bearing OR oil seal) dimensions part number';
+ }
+ window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank","noopener");
+}
+document.getElementById("codeWeb").onclick=()=>openPartsWebSearch("code");
+document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
 document.getElementById("partSearch").onclick=searchPart;
 document.getElementById("partQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchPart()});
 document.getElementById("partReset").onclick=()=>{document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
