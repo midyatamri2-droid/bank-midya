@@ -52,7 +52,7 @@
     <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، اطلاعات خود را وارد کنید.</p></div>
     <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
     <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="در صورت تمایل وارد کنید"></div>
-    <button class="btn go gate-submit" id="entrySubmit" type="button" onclick="bankMidyaEnter()">ورود به بانک میدیا</button>
+    <button class="btn go gate-submit" id="entrySubmit" type="submit">ورود به بانک میدیا</button>
     <div class="gate-error" id="gateError">لطفاً نام را وارد کنید؛ شماره موبایل اختیاری است و در صورت ورود باید معتبر باشد.</div>
     <p class="gate-note">ورود در این نسخه بدون کد پیامکی است. اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود و به مدیر سایت ارسال نمی‌شود.</p>
   </form>
@@ -105,7 +105,7 @@ function bankMidyaEnter(){
  <div class="mode-panel" id="codePanel">
   <div class="advanced-intro">کد حک‌شده، شماره فنی، برند یا نوشته روی بدنه قطعه را وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="codeQuery" autocomplete="off" placeholder="مثلاً HC5RPA ، SKF 6205-2RS1 ، NOK"></div>
-  <div class="buttons"><button class="btn go" id="codeSearch">جستجوی کد</button><button class="btn clear" id="codeWeb">جستجو در وب</button></div>
+  <div class="buttons"><button class="btn go" id="codeSearch">جستجوی کد</button><button class="btn clear" id="codeWeb">جستجو در وب</button><button class="btn clear" id="codeReset" type="button">پاک کردن</button></div>
   <div class="hints"><span class="chip">کد و حروف انگلیسی</span><span class="chip">شماره فنی سازنده</span><span class="chip">کد کاسه‌نمد</span></div>
  </div>
  <div class="mode-panel" id="partPanel">
@@ -400,6 +400,7 @@ document.getElementById("search").addEventListener("click",run);
 document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=searchCode;
+document.getElementById("codeReset").onclick=()=>{document.getElementById("codeQuery").value="";document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>'};
 document.getElementById("codeQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchCode()});
 
 let webSearchRequest=0;
@@ -463,7 +464,7 @@ document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
 document.getElementById("partSearch").onclick=searchPart;
 document.getElementById("partQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchPart()});
 document.getElementById("partReset").onclick=()=>{document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
-document.getElementById("reset").onclick=()=>{["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">ابعاد موردنظر را وارد کن.</div>'};
+document.getElementById("reset").onclick=()=>{["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("dimensionCount").textContent="پس از جستجو نمایش داده می‌شود";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div>'};
 
 
 // Vehicle-specific catalog and search
@@ -474,7 +475,7 @@ let activeVehicle="",activeVehicleKind="";
 const vehicleCars=document.getElementById("vehicleCars");
 vehicleNames.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="vehicle-car";b.textContent=name;b.addEventListener("click",()=>selectVehicle(name,b));vehicleCars.appendChild(b)});
 function selectVehicle(name,button){activeVehicle=name;activeVehicleKind="";document.querySelectorAll(".vehicle-car").forEach(x=>x.classList.toggle("active",x===button));document.getElementById("vehicleWorkspace").style.display="block";document.getElementById("vehicleTitle").textContent="خودرو انتخاب‌شده: "+name+" · قطعات ثبت‌شده به ترتیب گروه و نام نمایش داده می‌شوند.";document.getElementById("vehicleQuery").value="";document.querySelectorAll(".vehicle-cat").forEach(x=>x.classList.remove("active"));document.getElementById("vehicleResults").innerHTML='<div class="empty">کاسه‌نمدها یا بلبرینگ‌ها را انتخاب کن، یا نام قطعه را جستجو کن.</div>'}
-function showVehicleResults(kind,query=""){activeVehicleKind=kind;const q=norm(query).replace(/ي/g,"ی").replace(/ك/g,"ک");let rows=data.filter(x=>x[0]===activeVehicle);if(kind)rows=rows.filter(x=>x[2]===kind||(kind==="بلبرینگ"&&x[2]==="رولبرینگ"));if(q){const aliases=q.replace(/ته میل ?لنگ/g,"میل‌لنگ عقب").replace(/عقب میل ?لنگ/g,"میل‌لنگ عقب").replace(/انتهای میل ?لنگ/g,"میل‌لنگ عقب").replace(/کاسه نمد/g,"کاسه‌نمد");rows=rows.filter(x=>norm(x.slice(1,8).join(" ")).replace(/ي/g,"ی").replace(/ك/g,"ک").includes(aliases)||norm(x.slice(1,8).join(" ")).includes(q))}rows.sort((a,b)=>a[2].localeCompare(b[2],"fa")||a[1].localeCompare(b[1],"fa"));const out=document.getElementById("vehicleResults");out.innerHTML=rows.length?rows.map(x=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>منبع: '+x[8]+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'تأییدشده با کاتالوگ':'ثبت‌شده؛ نیازمند تطبیق منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>').join(""):'<div class="empty">برای این جستجو هنوز اطلاعاتی در بانک ثبت نشده است؛ ابعاد حدسی نمایش داده نمی‌شود.</div>';document.querySelectorAll(".vehicle-cat").forEach(x=>x.classList.toggle("active",x.dataset.kind===kind))}
+function showVehicleResults(kind,query=""){activeVehicleKind=kind;const q=norm(query).replace(/ي/g,"ی").replace(/ك/g,"ک");let rows=data.filter(x=>x[0]===activeVehicle);if(kind)rows=rows.filter(x=>x[2]===kind||(kind==="بلبرینگ"&&(x[2]==="رولبرینگ"||x[2]==="بلبرینگ یونیت")));if(q){const aliases=q.replace(/ته میل ?لنگ/g,"میل‌لنگ عقب").replace(/عقب میل ?لنگ/g,"میل‌لنگ عقب").replace(/انتهای میل ?لنگ/g,"میل‌لنگ عقب").replace(/کاسه نمد/g,"کاسه‌نمد");rows=rows.filter(x=>norm(x.slice(1,8).join(" ")).replace(/ي/g,"ی").replace(/ك/g,"ک").includes(aliases)||norm(x.slice(1,8).join(" ")).includes(q))}rows.sort((a,b)=>a[2].localeCompare(b[2],"fa")||a[1].localeCompare(b[1],"fa"));const out=document.getElementById("vehicleResults");out.innerHTML=rows.length?rows.map(x=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>منبع: '+x[8]+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'تأییدشده با کاتالوگ':'ثبت‌شده؛ نیازمند تطبیق منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>').join(""):'<div class="empty">برای این جستجو هنوز اطلاعاتی در بانک ثبت نشده است؛ ابعاد حدسی نمایش داده نمی‌شود.</div>';document.querySelectorAll(".vehicle-cat").forEach(x=>x.classList.toggle("active",x.dataset.kind===kind))}
 document.querySelectorAll(".vehicle-cat").forEach(b=>b.addEventListener("click",()=>showVehicleResults(b.dataset.kind)));
 document.getElementById("vehicleSearchBtn").addEventListener("click",()=>showVehicleResults("",document.getElementById("vehicleQuery").value));
 document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")showVehicleResults("",e.target.value)});
