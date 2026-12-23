@@ -290,16 +290,16 @@ function escapeWebHtml(value){
 }
 function renderWebResults(markdown){
  const root=document.getElementById("webResultList");
- const blocks=String(markdown||"").split(/(?=^##?\\s)/m).map(s=>s.trim()).filter(Boolean);
+ const blocks=String(markdown||"").split(/(?=^##?\s)/m).map(s=>s.trim()).filter(Boolean);
  const entries=blocks.length?blocks:[String(markdown||"").trim()];
  const cards=entries.map(block=>{
-  const lines=block.split("\\n");
-  let title=(lines[0]||"نتیجه جستجو").replace(/^#+\\s*/,"").replace(/^\\[|\\]$/g,"").trim();
-  const urlMatch=block.match(/https?:\\/\\/[^\\s)<>]+/);
+  const lines=block.split("\n");
+  let title=(lines[0]||"نتیجه جستجو").replace(/^#+\s*/,"").trim();
+  const urlMatch=block.match(/https?:\/\/[^\s)<>]+/);
   const url=urlMatch?urlMatch[0].replace(/[.,;]+$/,""):"";
-  let body=lines.slice(1).join("\\n").replace(/^URL:\\s*https?:\\/\\/[^\\n]+/im,"").trim();
-  if(!body)body=block.replace(/^#+\\s*/,"").replace(title,"").trim();
-  const safeBody=escapeWebHtml(body).replace(/(https?:\\/\\/[^\\s&<>]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  let body=lines.slice(1).join("\n").replace(/^URL:\s*https?:\/\/[^\n]+/im,"").trim();
+  if(!body)body=block.replace(/^#+\s*/,"").replace(title,"").trim();
+  const safeBody=escapeWebHtml(body).replace(/(https?:\/\/[^\s&<>]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
   return '<article class="web-result"><h3>'+escapeWebHtml(title||"نتیجه جستجو")+'</h3><p>'+safeBody+'</p>'+(url?'<a href="'+escapeWebHtml(url)+'" target="_blank" rel="noopener noreferrer">بازکردن منبع اصلی ↗ · '+escapeWebHtml(url)+'</a>':'')+'</article>';
  });
  root.innerHTML=cards.join("");
