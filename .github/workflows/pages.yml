@@ -23,15 +23,24 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Download standard bearing database
+      - name: Download standard bearing database (optional)
+        continue-on-error: true
         run: |
-          curl -fL "https://mybearings.world/downloads/mybearings-standard-bearing-sizes.json" -o standard-bearing-sizes.json
-          python -m json.tool standard-bearing-sizes.json > /dev/null
-      - name: Download freely redistributable oil seal size list
+          if curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "https://mybearings.world/downloads/mybearings-standard-bearing-sizes.json" -o standard-bearing-sizes.json; then
+            python -m json.tool standard-bearing-sizes.json > /dev/null || rm -f standard-bearing-sizes.json
+          else
+            rm -f standard-bearing-sizes.json
+            echo "::warning::Standard bearing catalog unavailable; deploying the built-in catalog."
+          fi
+      - name: Download oil seal size list (optional)
+        continue-on-error: true
         run: |
-          curl -fL "https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oil-seal-sizes-1.csv" -o oil-seal-sizes.csv
-          test "$(wc -l < oil-seal-sizes.csv)" -eq 929
-          head -n 1 oil-seal-sizes.csv | grep -q "shaft_d_mm,bore_D_mm,width_b_mm"
+          if curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oil-seal-sizes-1.csv" -o oil-seal-sizes.csv; then
+            head -n 1 oil-seal-sizes.csv | grep -q "shaft_d_mm,bore_D_mm,width_b_mm" || rm -f oil-seal-sizes.csv
+          else
+            rm -f oil-seal-sizes.csv
+            echo "::warning::Oil seal catalog unavailable; deploying the built-in catalog."
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
