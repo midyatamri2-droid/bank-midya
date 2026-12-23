@@ -43,7 +43,7 @@
     <p class="gate-note">ورود در این نسخه بدون کد پیامکی است. اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود و به مدیر سایت ارسال نمی‌شود.</p>
   </form>
 </div>
-<main class="wrap" id="siteApp" style="display:none"><header class="top"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="status">● سامانه جستجوی قطعات</div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="status" id="connectionStatus">● آماده‌سازی بانک آفلاین</div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero"><div class="eyebrow">PRECISION PARTS FINDER</div><h1>بانک تخصصی <em>بلبرینگ و رولبرینگ</em> و کاسه‌نمد</h1><p>بلبرینگ، رولبرینگ و کاسه‌نمد را با شماره فنی، نام یا ابعاد دقیق پیدا کن.</p></section>
 <section class="search search-hub">
@@ -379,5 +379,32 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  app.style.display="none";gate.style.display="grid";
  document.getElementById("visitorName").value="";document.getElementById("visitorPhone").value="";
 });
+
+
+/* Offline-ready installation: cache the site shell and local catalogs. */
+(function setupOfflineBank(){
+ const status=document.getElementById("connectionStatus");
+ const updateStatus=()=>{
+  if(!navigator.onLine){status.textContent="● حالت آفلاین · بانک محلی فعال";return;}
+  status.textContent=navigator.serviceWorker&&navigator.serviceWorker.controller?"● بانک آفلاین آماده است":"● اتصال آنلاین · ذخیره‌سازی آفلاین";
+ };
+ window.addEventListener("online",updateStatus);
+ window.addEventListener("offline",updateStatus);
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js")
+   .then(registration=>{
+    updateStatus();
+    registration.addEventListener("updatefound",()=>{
+     const worker=registration.installing;
+     if(worker)worker.addEventListener("statechange",()=>{if(worker.state==="activated")updateStatus();});
+    });
+    navigator.serviceWorker.addEventListener("controllerchange",updateStatus);
+   })
+   .catch(()=>{status.textContent=navigator.onLine?"● اتصال آنلاین · ذخیره آفلاین ناموفق":"● آفلاین · فقط اطلاعات بارگذاری‌شده";});
+ }else{
+  status.textContent=navigator.onLine?"● اتصال آنلاین · مرورگر بدون پشتیبانی آفلاین":"● مرورگر از حالت آفلاین پشتیبانی نمی‌کند";
+ }
+ updateStatus();
+})();
 
 </script></body></html>
