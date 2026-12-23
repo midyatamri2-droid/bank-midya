@@ -195,8 +195,8 @@ fetch("standard-bearing-sizes.json")
    const code=String(p.designation||"").toUpperCase();
    if(!code||existing.has(code))continue;
    const t=String(p.type||"");
-   const kind=/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
-   const d=p.d_mm===""?null:Number(p.d_mm),D=p.D_mm===""?null:Number(p.D_mm),B=p.B_mm===""?null:Number(p.B_mm);
+   const kind=/thrust|axial/i.test(t)?"کف‌گرد":/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
+   const d=p.d_mm===""?null:Number(p.d_mm),D=p.D_mm===""?null:Number(p.D_mm),B=(p.H_mm??p.T_mm??p.B_mm??p.C_mm)===""?null:Number(p.H_mm??p.T_mm??p.B_mm??p.C_mm);
    if(d===null&&D===null&&B===null)continue;
    const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
    data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS","",true,p.url||""]);
@@ -217,7 +217,7 @@ modeButtons.forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll(".mode-panel").forEach(x=>x.classList.remove("active"));
  document.getElementById(({dimension:"dimensionPanel",code:"codePanel",part:"partPanel"})[btn.dataset.mode]).classList.add("active");
 }));
-document.querySelectorAll(".type-tab").forEach(btn=>btn.addEventListener("click()=>{
+document.querySelectorAll(".type-tab").forEach(btn=>btn.addEventListener("click",()=>{
  activeBearingKind=btn.dataset.kind;
  document.querySelectorAll(".type-tab").forEach(x=>x.classList.toggle("active",x===btn));
  document.getElementById("thirdDimensionLabel").textContent=activeBearingKind==="رولبرینگ"?"ارتفاع / عرض · T (mm)":activeBearingKind==="کف‌گرد"?"ارتفاع · H (mm)":"عرض · B (mm)";
