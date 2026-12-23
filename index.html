@@ -229,7 +229,8 @@ fetch("standard-bearing-sizes.json")
    if(!code||existing.has(code))continue;
    const t=String(p.type||"");
    const kind=/thrust|axial/i.test(t)?"کف‌گرد":/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
-   const d=p.d_mm===""?null:Number(p.d_mm),D=p.D_mm===""?null:Number(p.D_mm),B=(p.H_mm??p.T_mm??p.B_mm??p.C_mm)===""?null:Number(p.H_mm??p.T_mm??p.B_mm??p.C_mm);
+   const asNumber=v=>(v===null||v===undefined||String(v).trim()==="")?null:(Number.isFinite(Number(v))?Number(v):null);
+   const d=asNumber(p.d_mm),D=asNumber(p.D_mm),B=asNumber(p.H_mm??p.T_mm??p.B_mm??p.C_mm);
    if(d===null&&D===null&&B===null)continue;
    const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
    data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS · CC BY 4.0","",true,p.url||""]);
@@ -264,7 +265,7 @@ fetch("oil-seal-sizes.csv")
  })
  .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست کاسه‌نمد ناموفق بود";});
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
-const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/[^a-z0-9\u0600-\u06ff. ]/g," ").replace(/\s+/g," ").trim();
+const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/کاسه\s*نمد/g,"کاسه نمد").replace(/فرمون/g,"فرمان").replace(/میل\s*لنگ/g,"میل لنگ").replace(/پلوس\s*ها/g,"پلوس").replace(/[^a-z0-9\u0600-\u06ff. ]/g," ").replace(/\s+/g," ").trim();
 const num=id=>{let s=norm(document.getElementById(id).value).replace(/,/g,".");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
 let activeBearingKind="بلبرینگ";
 const modeButtons=[...document.querySelectorAll(".mode")];
@@ -281,7 +282,7 @@ document.querySelectorAll(".type-tab").forEach(btn=>btn.addEventListener("click"
 function showSearchRows(hits,label){
  const out=document.getElementById("results");
  document.getElementById("count").textContent=hits.length+" نتیجه در "+label;
- const card=x=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>شماره فنی: '+(x[7]||"درج نشده")+' · منبع: '+x[8]+(x[11]?' · <a href="'+x[11]+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>';
+ const card=x=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>شماره فنی: '+(x[7]||"درج نشده")+' · منبع: '+x[8]+(x[11]?' · <a href="'+x[11]+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'دارای منبع داده':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>';
  out.innerHTML=hits.length?hits.map(card).join(""):'<div class="empty">موردی در اطلاعات فعلی بانک پیدا نشد. ممکن است این قطعه هنوز به بانک اضافه نشده باشد.</div>';
 }
 function run(){
