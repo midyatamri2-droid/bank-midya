@@ -300,7 +300,7 @@ fetch("standard-bearing-sizes.json")
    const t=String(p.type||"");
    const kind=/thrust|axial/i.test(t)?"کف‌گرد":/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
    const asNumber=v=>(v===null||v===undefined||String(v).trim()==="")?null:(Number.isFinite(Number(v))?Number(v):null);
-   const d=asNumber(p.d_mm),D=asNumber(p.D_mm),B=asNumber(p.H_mm??p.T_mm??p.B_mm??p.C_mm);
+   const d=asNumber(p.d_mm),D=asNumber(p.D_mm),B=asNumber([p.H_mm,p.T_mm,p.B_mm,p.C_mm].find(v=>v!==null&&v!==undefined&&String(v).trim()!==""));
    if(d===null&&D===null&&B===null)continue;
    const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
    data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS · CC BY 4.0","",true,p.url||""]);
