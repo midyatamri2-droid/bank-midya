@@ -232,7 +232,7 @@ fetch("standard-bearing-sizes.json")
    const d=p.d_mm===""?null:Number(p.d_mm),D=p.D_mm===""?null:Number(p.D_mm),B=(p.H_mm??p.T_mm??p.B_mm??p.C_mm)===""?null:Number(p.H_mm??p.T_mm??p.B_mm??p.C_mm);
    if(d===null&&D===null&&B===null)continue;
    const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
-   data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS","",true,p.url||""]);
+   data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS · CC BY 4.0","",true,p.url||""]);
    existing.add(code);
    bearingRecordsAdded++;
   }
