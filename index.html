@@ -54,6 +54,28 @@ const data=[
 ["عمومی","بلبرینگ شیار عمیق NSK 6200","بلبرینگ","10 × 30 × 9",10,30,9,"6200","کاتالوگ رسمی NSK","NSK",true],
 ["عمومی","بلبرینگ شیار عمیق SKF 6300","بلبرینگ","10 × 35 × 11",10,35,11,"6300","کاتالوگ رسمی SKF","SKF",true]
 ];
+// Import the complete public standard-size dataset during page startup.
+let bearingDatabaseLoaded=false;
+fetch("standard-bearing-sizes.json")
+ .then(r=>{if(!r.ok)throw new Error("database download failed");return r.json()})
+ .then(j=>{
+  const existing=new Set(data.map(x=>String(x[7]||"").toUpperCase()).filter(Boolean));
+  for(const p of (j.records||[])){
+   const code=String(p.designation||"").toUpperCase();
+   if(!code||existing.has(code))continue;
+   const t=String(p.type||"");
+   const kind=/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
+   const d=p.d_mm===""?null:Number(p.d_mm),D=p.D_mm===""?null:Number(p.D_mm),B=p.B_mm===""?null:Number(p.B_mm);
+   if(d===null&&D===null&&B===null)continue;
+   const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
+   data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS","",true,p.url||""]);
+   existing.add(code);
+  }
+  bearingDatabaseLoaded=true;
+  document.getElementById("count").textContent=data.length+" پرونده در بانک · شامل داده استاندارد واردشده";
+  if(document.getElementById("q").value||num("d")!==null||num("D")!==null||num("b")!==null)run();
+ })
+ .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک تکمیلی ناموفق بود";});
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/٫/g,".").toLowerCase().trim();
 const num=id=>{let s=norm(document.getElementById(id).value);return s===""?null:Number(s)};
 function run(){let q=norm(document.getElementById("q").value),vals=[num("d"),num("D"),num("b")],has=vals.some(v=>v!==null);let hits=data.map(x=>{let score=0,exact=true;if(q&&!norm(x.join(" ")).includes(q))return null;if(q)score+=10;for(let i=0;i<3;i++)if(vals[i]!==null){if(x[4+i]===null)return null;if(x[4+i]===vals[i])score+=5;else if(Math.abs(x[4+i]-vals[i])<=.2){score+=2;exact=false}else return null}return {x,score,exact}}).filter(Boolean).sort((a,b)=>b.score-a.score);document.getElementById("count").textContent=hits.length+" نتیجه";document.getElementById("results").innerHTML=hits.length?hits.map(({x,exact})=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>منبع: '+x[8]+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'تأییدشده با کاتالوگ':'ثبت‌شده؛ نیازمند تطبیق منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>').join(""):'<div class="empty">موردی پیدا نشد. اعداد یا عبارت جستجو را بررسی کن.</div>'}
