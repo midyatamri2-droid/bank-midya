@@ -17,9 +17,9 @@
   <form class="gate-card" id="entryForm">
     <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، اطلاعات خود را وارد کنید.</p></div>
     <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
-    <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="09xxxxxxxxx" required></div>
+    <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="در صورت تمایل وارد کنید"></div>
     <button class="btn go gate-submit" type="submit">ورود به بانک میدیا</button>
-    <div class="gate-error" id="gateError">نام و شماره موبایل معتبر (۱۱ رقم و شروع با ۰۹) وارد کنید.</div>
+    <div class="gate-error" id="gateError">لطفاً نام را وارد کنید؛ شماره موبایل اختیاری است و در صورت ورود باید معتبر باشد.</div>
     <p class="gate-note">ورود در این نسخه بدون کد پیامکی است. اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود و به مدیر سایت ارسال نمی‌شود.</p>
   </form>
 </div>
@@ -57,7 +57,7 @@ document.getElementById("search").onclick=run;document.getElementById("q").onkey
 const visitorKey="bankMidyaVisitor";
 const gate=document.getElementById("entryGate"), app=document.getElementById("siteApp");
 function showVisitor(v){gate.style.display="none";app.style.display="block";document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name; }
-try{const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");if(saved&&saved.name&&saved.phone)showVisitor(saved);}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");if(saved&&saved.name)showVisitor(saved);}catch(e){}
 document.getElementById("entryForm").addEventListener("submit",e=>{
  e.preventDefault();
  const name=document.getElementById("visitorName").value.trim();
