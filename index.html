@@ -209,8 +209,17 @@ const data=[
 ["دنا","کاسه‌نمد شفت ورودی گیربکس BE / MT6","کاسه‌نمد","11 × 42 × 30 × 16 (چهار اندازه درج‌شده در کاتالوگ)",null,null,null,"0170519503","کاتالوگ قطعات ایساکو · کاربرد گیربکس BE/MT6","ایساکو",true,"https://isatec.ir/product-category/car-spare-parts/ikco-s-p/page/59/"],
 ["رانا","کاسه‌نمد شفت ورودی گیربکس BE / MT6","کاسه‌نمد","11 × 42 × 30 × 16 (چهار اندازه درج‌شده در کاتالوگ)",null,null,null,"0170519503","کاتالوگ قطعات ایساکو · کاربرد گیربکس BE/MT6","ایساکو",true,"https://isatec.ir/product-category/car-spare-parts/ikco-s-p/page/59/"]
 ];
-// Import the complete public standard-size dataset during page startup.
+// Import open, source-attributed dimensional reference datasets.
 let bearingDatabaseLoaded=false;
+let oilSealDatabaseLoaded=false;
+let bearingRecordsAdded=0;
+let oilSealRowsAdded=0;
+function updateDatabaseCount(){
+ const parts=[];
+ if(bearingDatabaseLoaded)parts.push(bearingRecordsAdded+" رکورد استاندارد بلبرینگ");
+ if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
+ document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
+}
 fetch("standard-bearing-sizes.json")
  .then(r=>{if(!r.ok)throw new Error("database download failed");return r.json()})
  .then(j=>{
@@ -225,20 +234,19 @@ fetch("standard-bearing-sizes.json")
    const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
    data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS","",true,p.url||""]);
    existing.add(code);
+   bearingRecordsAdded++;
   }
   bearingDatabaseLoaded=true;
-  document.getElementById("count").textContent=data.length+" پرونده در بانک · شامل داده استاندارد واردشده";
+  updateDatabaseCount();
   if(num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
- .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک تکمیلی ناموفق بود";});
+ .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک استاندارد بلبرینگ ناموفق بود";});
 
-// Import a freely redistributable rotary oil-seal size list (928 source rows).
-let oilSealDatabaseLoaded=false;
+// Freely redistributable rotary oil-seal size list (928 source rows).
 fetch("oil-seal-sizes.csv")
  .then(r=>{if(!r.ok)throw new Error("oil seal database download failed");return r.text()})
  .then(csv=>{
   const seen=new Set(data.filter(x=>x[2]==="کاسه‌نمد"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
-  let added=0;
   for(const line of csv.replace(/^\\uFEFF/,"").split(/\\r?\\n/).slice(1)){
    const cols=line.trim().split(",");
    if(cols.length<3)continue;
@@ -248,10 +256,10 @@ fetch("oil-seal-sizes.csv")
    if(seen.has(key))continue;
    seen.add(key);
    data.push(["عمومی","کاسه‌نمد استاندارد "+d+" × "+D+" × "+b,"کاسه‌نمد",d+" × "+D+" × "+b,d,D,b,"","فهرست اندازه‌های رایگان Huafluoroseal · 928 ردیف منبع","Huafluoroseal",true,"https://huafluoroseal.com/support/downloads/"]);
-   added++;
+   oilSealRowsAdded++;
   }
   oilSealDatabaseLoaded=true;
-  document.getElementById("count").textContent=data.length+" پرونده در بانک · "+added+" اندازه کاسه‌نمد از منبع آزاد افزوده شد";
+  updateDatabaseCount();
   if(num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
  .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست کاسه‌نمد ناموفق بود";});
