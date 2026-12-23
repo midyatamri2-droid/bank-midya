@@ -23,6 +23,10 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Download standard bearing database
+        run: |
+          curl -fL "https://mybearings.world/downloads/mybearings-standard-bearing-sizes.json" -o standard-bearing-sizes.json
+          python -m json.tool standard-bearing-sizes.json > /dev/null
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
