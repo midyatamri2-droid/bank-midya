@@ -27,6 +27,11 @@ jobs:
         run: |
           curl -fL "https://mybearings.world/downloads/mybearings-standard-bearing-sizes.json" -o standard-bearing-sizes.json
           python -m json.tool standard-bearing-sizes.json > /dev/null
+      - name: Download freely redistributable oil seal size list
+        run: |
+          curl -fL "https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oil-seal-sizes-1.csv" -o oil-seal-sizes.csv
+          test "$(wc -l < oil-seal-sizes.csv)" -eq 929
+          head -n 1 oil-seal-sizes.csv | grep -q "shaft_d_mm,bore_D_mm,width_b_mm"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
