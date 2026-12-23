@@ -290,7 +290,7 @@ function updateDatabaseCount(){
  if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
  document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
 }
-fetch("standard-bearing-sizes.json")
+fetch("./standard-bearing-sizes.json?v=3",{cache:"no-store"})
  .then(r=>{if(!r.ok)throw new Error("database download failed");return r.json()})
  .then(j=>{
   const existing=new Set(data.map(x=>String(x[7]||"").toUpperCase()).filter(Boolean));
@@ -314,7 +314,7 @@ fetch("standard-bearing-sizes.json")
  .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک استاندارد بلبرینگ ناموفق بود";});
 
 // Freely redistributable rotary oil-seal size list (928 source rows).
-fetch("oil-seal-sizes.csv")
+fetch("./oil-seal-sizes.csv?v=3",{cache:"no-store"})
  .then(r=>{if(!r.ok)throw new Error("oil seal database download failed");return r.text()})
  .then(csv=>{
   const seen=new Set(data.filter(x=>x[2]==="کاسه‌نمد"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
@@ -336,7 +336,7 @@ fetch("oil-seal-sizes.csv")
  .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست کاسه‌نمد ناموفق بود";});
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
 const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/کاسه\s*نمد/g,"کاسه نمد").replace(/فرمون/g,"فرمان").replace(/میل\s*لنگ/g,"میل لنگ").replace(/پلوس\s*ها/g,"پلوس").replace(/[^a-z0-9\u0600-\u06ff. ]/g," ").replace(/\s+/g," ").trim();
-const num=id=>{let s=norm(document.getElementById(id).value).replace(/,/g,".");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
+const num=id=>{let s=norm(document.getElementById(id)?.value??"").replace(/[٬,]/g,".").replace(/\s+/g,"");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
 let activeBearingKind="همه";
 const modeButtons=[...document.querySelectorAll(".mode")];
 modeButtons.forEach(btn=>btn.addEventListener("click",()=>{
@@ -359,11 +359,22 @@ function run(){
  const vals=[num("d"),num("D"),num("b")];
  if(vals.some(v=>Number.isNaN(v))){document.getElementById("count").textContent="ورودی نامعتبر";document.getElementById("results").innerHTML='<div class="empty">ابعاد را فقط به‌صورت عدد وارد کن؛ برای اعشار از نقطه یا ممیز استفاده کن.</div>';return}
  if(!vals.some(v=>v!==null)){document.getElementById("count").textContent="جستجوی ابعادی";document.getElementById("results").innerHTML='<div class="empty">حداقل یکی از ابعاد را وارد کن.</div>';return}
- const hits=data.filter(x=>activeBearingKind==="همه"||x[2]===activeBearingKind||(activeBearingKind==="بلبرینگ"&&x[2]==="بلبرینگ")).map(x=>{
-  let near=false,total=0,diffs=[];
-  for(let i=0;i<3;i++)if(vals[i]!==null){const actual=x[4+i];if(actual===null||actual===undefined)return null;const delta=Math.abs(Number(actual)-vals[i]);if(delta>0.5)return null;if(delta>0.01)near=true;total+=delta;if(delta>0.01)diffs.push(["d","D",x[2]==="رولبرینگ"?"T":x[2]==="کف‌گرد"?"H":"B"][i]+": "+delta.toFixed(2)+" mm اختلاف")}
-  return {x,near,total,diffs};
- }).filter(Boolean).sort((a,b)=>(a.near-b.near)||(a.total-b.total));
+ const hits=data.reduce((out,x)=>{
+  if(activeBearingKind!=="همه"&&x[2]!==activeBearingKind&&!(activeBearingKind==="بلبرینگ"&&x[2]==="بلبرینگ یونیت"))return out;
+  let near=false,total=0,diffs=[],valid=true;
+  for(let i=0;i<3;i++){
+   if(vals[i]===null)continue;
+   const actual=Number(x[4+i]);
+   if(x[4+i]===null||x[4+i]===undefined||!Number.isFinite(actual)){valid=false;break}
+   const delta=Math.abs(actual-vals[i]);
+   if(delta>0.5){valid=false;break}
+   if(delta>0.01)near=true;
+   total+=delta;
+   if(delta>0.01)diffs.push(["d","D",x[2]==="رولبرینگ"?"T":x[2]==="کف‌گرد"?"H":"B"][i]+": "+delta.toFixed(2)+" mm اختلاف");
+  }
+  if(valid)out.push({x,near,total,diffs});
+  return out;
+ },[]).sort((a,b)=>(a.near-b.near)||(a.total-b.total));
  const exact=hits.filter(h=>!h.near),similar=hits.filter(h=>h.near);
  document.getElementById("count").textContent=hits.length+" نتیجه · "+exact.length+" دقیق · "+similar.length+" مشابه";
  const card=({x,near,diffs})=>'<article class="item"><div><h3>'+x[1]+'</h3><div class="meta">'+x[0]+' · '+x[2]+'<br>شماره فنی: '+(x[7]||"درج نشده")+' · منبع: '+x[8]+(x[11]?' · <a href="'+x[11]+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+(diffs.length?'<br>'+diffs.join(' · '):'')+'</div><span class="flag '+(!near&&x[10]?'verified':'')+'">'+(near?'تطبیق نزدیک':'تطبیق دقیق')+' · '+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+x[3]+'</div></article>';
@@ -381,7 +392,7 @@ function searchPart(){
  const hits=data.filter(x=>{const hay=normText(x.slice(0,4).join(" "));return terms.every(t=>hay.includes(t))});
  showSearchRows(hits,"نام قطعه و خودرو");
 }
-document.getElementById("search").onclick=run;
+document.getElementById("search").type="button";\ndocument.getElementById("search").addEventListener("click",run);
 document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=searchCode;
