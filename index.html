@@ -81,7 +81,7 @@ document.getElementById("entryForm").addEventListener("submit",e=>{
  const name=document.getElementById("visitorName").value.trim();
  const phone=norm(document.getElementById("visitorPhone").value).replace(/[\s()-]/g,"");
  const err=document.getElementById("gateError");
- if(name.length<2||!/^09\d{9}$/.test(phone)){err.style.display="block";return;}
+ if(name.length<2||(phone!==""&&!/^09\d{9}$/.test(phone))){err.style.display="block";return;}
  const visitor={name,phone};
  try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(e){}
  err.style.display="none";showVisitor(visitor);
