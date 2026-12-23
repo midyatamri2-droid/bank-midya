@@ -72,7 +72,7 @@ function showVehicleResults(kind,query=""){activeVehicleKind=kind;const q=norm(q
 document.querySelectorAll(".vehicle-cat").forEach(b=>b.addEventListener("click",()=>showVehicleResults(b.dataset.kind)));
 document.getElementById("vehicleSearchBtn").addEventListener("click",()=>showVehicleResults("",document.getElementById("vehicleQuery").value));
 document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")showVehicleResults("",e.target.value)});
-\nconst visitorKey="bankMidyaVisitor";
+const visitorKey="bankMidyaVisitor";
 const gate=document.getElementById("entryGate"), app=document.getElementById("siteApp");
 function showVisitor(v){gate.style.display="none";app.style.display="block";document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name; }
 try{const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");if(saved&&saved.name)showVisitor(saved);}catch(e){}
