@@ -16,6 +16,22 @@
 
 /* Vehicle database panel */
 .vehicle-entry{max-width:900px;margin:18px auto 28px}.vehicle-toggle{width:100%;background:linear-gradient(135deg,#303a40,#141a1e);border:1px solid #68757b80;color:#fff;border-radius:14px;padding:15px 18px;font:800 14px Vazirmatn;cursor:pointer;box-shadow:0 12px 30px #0006}.vehicle-panel{display:none;margin-top:12px;padding:18px;background:linear-gradient(145deg,#252d32,#111619);border:1px solid #68757b70;border-radius:18px}.vehicle-panel.open{display:block}.vehicle-cars,.vehicle-cats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.vehicle-car,.vehicle-cat{border:1px solid #59656b;background:#0b0f11;color:#e8edef;border-radius:10px;padding:10px 15px;font:700 12px Vazirmatn;cursor:pointer}.vehicle-car.active,.vehicle-cat.active{border-color:var(--orange);background:#ff6a001b;color:#ffb27e}.vehicle-search{display:flex;gap:9px;margin:14px 0}.vehicle-search input{flex:1;min-width:0;background:#0b0f11;border:1px solid #424c52;border-radius:11px;padding:12px;color:#fff;font:14px Vazirmatn;outline:0}.vehicle-search input:focus{border-color:var(--orange)}.vehicle-note{font-size:11px;color:#aab5ba;line-height:1.9}.vehicle-results{display:grid;gap:9px;margin-top:12px}
+
+/* In-page web search results */
+.web-results{max-width:900px;margin:14px auto 28px;padding:18px;border:1px solid #59666d;border-radius:18px;background:linear-gradient(145deg,#222a2f,#0e1316);box-shadow:0 18px 48px #0009;display:none;position:relative;overflow:hidden}
+.web-results:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#ff6a00,#dbe2e5,transparent)}
+.web-results.open{display:block}.web-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 14px}
+.web-results-head b{font-size:14px}.web-results-head small{color:#aab5ba;font-size:10px}
+.web-results-close{background:#ffffff0b;border:1px solid #ffffff25;color:#e3e8ea;border-radius:9px;padding:6px 10px;font:11px Vazirmatn;cursor:pointer}
+.web-results-status{font-size:12px;color:#c0c9cd;padding:14px;background:#0b0f11;border:1px solid #39454b;border-radius:12px}
+.web-result-list{display:grid;gap:9px}.web-result{padding:13px 14px;background:linear-gradient(110deg,#1b2226,#111619);border:1px solid #3c474d;border-radius:12px}
+.web-result h3{font-size:13px;margin:0 0 7px;color:#ffad75;line-height:1.8}
+.web-result p{font-size:11px;line-height:2;color:#c0c9cd;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.web-result a{font-size:10px;color:#ffad75;text-decoration:none;overflow-wrap:anywhere}
+.web-result a:hover{text-decoration:underline}
+.web-results-note{font-size:10px;color:#87949a;margin-top:12px;line-height:1.9}
+@media(max-width:600px){.web-results{padding:13px}.web-results-head{align-items:flex-start}}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -64,6 +80,14 @@
   <div class="hints"><span class="chip">نام خودرو</span><span class="chip">محل نصب قطعه</span><span class="chip">نام رایج بازار</span></div>
  </div>
 </section>
+
+<section class="web-results" id="webResultsPanel" aria-live="polite">
+ <div class="web-results-head"><div><b>جستجوی اینترنتی بانک میدیا</b><br><small id="webResultsQuery">نتایج وب در همین صفحه نمایش داده می‌شوند</small></div><button class="web-results-close" id="webResultsClose" type="button">بستن ×</button></div>
+ <div id="webResultsStatus" class="web-results-status">برای مشاهده نتایج، جستجوی اینترنتی را اجرا کن.</div>
+ <div id="webResultList" class="web-result-list"></div>
+ <div class="web-results-note">نتایج از سرویس جستجوی وب دریافت می‌شوند؛ اطلاعات کاتالوگ یا ابعاد قطعه تا زمان بررسی منبع، قطعی و تأییدشده محسوب نمی‌شوند.</div>
+</section>
+
 <section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section><footer class="foot">BANK MIDYA · پایگاه تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد خودرو</footer></main>
 <script>
@@ -259,9 +283,31 @@ document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=searchCode;
 document.getElementById("codeQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchCode()});
-function openPartsWebSearch(mode){
+
+let webSearchRequest=0;
+function escapeWebHtml(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderWebResults(markdown){
+ const root=document.getElementById("webResultList");
+ const blocks=String(markdown||"").split(/(?=^##?\\s)/m).map(s=>s.trim()).filter(Boolean);
+ const entries=blocks.length?blocks:[String(markdown||"").trim()];
+ const cards=entries.map(block=>{
+  const lines=block.split("\\n");
+  let title=(lines[0]||"نتیجه جستجو").replace(/^#+\\s*/,"").replace(/^\\[|\\]$/g,"").trim();
+  const urlMatch=block.match(/https?:\\/\\/[^\\s)<>]+/);
+  const url=urlMatch?urlMatch[0].replace(/[.,;]+$/,""):"";
+  let body=lines.slice(1).join("\\n").replace(/^URL:\\s*https?:\\/\\/[^\\n]+/im,"").trim();
+  if(!body)body=block.replace(/^#+\\s*/,"").replace(title,"").trim();
+  const safeBody=escapeWebHtml(body).replace(/(https?:\\/\\/[^\\s&<>]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  return '<article class="web-result"><h3>'+escapeWebHtml(title||"نتیجه جستجو")+'</h3><p>'+safeBody+'</p>'+(url?'<a href="'+escapeWebHtml(url)+'" target="_blank" rel="noopener noreferrer">بازکردن منبع اصلی ↗ · '+escapeWebHtml(url)+'</a>':'')+'</article>';
+ });
+ root.innerHTML=cards.join("");
+}
+async function openPartsWebSearch(mode){
  const raw=(document.getElementById(mode==="code"?"codeQuery":"partQuery").value||"").trim();
- if(!raw){document.getElementById("results").innerHTML='<div class="empty">ابتدا کد یا نام قطعه را وارد کن.</div>';return}
+ const panel=document.getElementById("webResultsPanel"),status=document.getElementById("webResultsStatus"),list=document.getElementById("webResultList");
+ if(!raw){panel.classList.add("open");status.textContent="ابتدا کد یا نام قطعه را وارد کن.";list.innerHTML="";return}
  let query="";
  if(mode==="code"){
   query='"'+raw+'" (bearing OR roller bearing OR thrust bearing OR oil seal) dimensions manufacturer';
@@ -273,8 +319,27 @@ function openPartsWebSearch(mode){
   let en=fa;for(const [re,to] of terms)en=en.replace(re,to);
   query='"'+fa+'" "'+en+'" (bearing OR oil seal) dimensions part number';
  }
- window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank","noopener");
+ const requestId=++webSearchRequest;
+ panel.classList.add("open");
+ document.getElementById("webResultsQuery").textContent="عبارت جستجو: "+raw;
+ status.textContent="در حال دریافت نتایج اینترنتی…";
+ list.innerHTML="";
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+ try{
+  const response=await fetch("https://s.jina.ai/?q="+encodeURIComponent(query),{headers:{"Accept":"text/plain"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const result=await response.text();
+  if(requestId!==webSearchRequest)return;
+  if(!result.trim())throw new Error("empty result");
+  renderWebResults(result);
+  status.textContent="نتایج جستجو برای «"+raw+"»";
+ }catch(error){
+  if(requestId!==webSearchRequest)return;
+  status.textContent="دریافت خودکار نتایج در حال حاضر ممکن نشد. اتصال اینترنت یا دسترسی سرویس جستجو را بررسی کن و دوباره تلاش کن.";
+  list.innerHTML="";
+ }
 }
+document.getElementById("webResultsClose").onclick=()=>document.getElementById("webResultsPanel").classList.remove("open");
 document.getElementById("codeWeb").onclick=()=>openPartsWebSearch("code");
 document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
 document.getElementById("partSearch").onclick=searchPart;
