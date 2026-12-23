@@ -204,7 +204,7 @@ fetch("standard-bearing-sizes.json")
   }
   bearingDatabaseLoaded=true;
   document.getElementById("count").textContent=data.length+" پرونده در بانک · شامل داده استاندارد واردشده";
-  if(document.getElementById("q").value||num("d")!==null||num("D")!==null||num("b")!==null)run();
+  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
  .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک تکمیلی ناموفق بود";});
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
