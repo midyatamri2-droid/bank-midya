@@ -1,5 +1,5 @@
-const CACHE_NAME = "bank-midya-offline-v11";
-const APP_FILES = ["./", "./index.html", "./sw.js"];
+const CACHE_NAME = "bank-midya-offline-v12";
+const APP_FILES = ["./", "./index.html", "./sw.js", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -53,7 +53,7 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
+    const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     try {
       const response = await fetch(request);
