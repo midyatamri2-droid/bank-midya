@@ -226,7 +226,7 @@ function bankMidyaEnter(){
  if(welcome)welcome.textContent="خوش آمدید، "+name;
 }
 </script>
-<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><div class="menu-divider"></div><button class="menu-link menu-admin" id="adminToggle" type="button"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت، ویرایش و پشتیبان‌گیری</small></span><span class="menu-arrow">←</span></button><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
  <div class="hero-copy">
@@ -325,29 +325,7 @@ function bankMidyaEnter(){
 
 
 
-<section class="admin-panel" id="adminPanel">
- <div class="admin-head"><h2>پنل مدیریت بانک اطلاعاتی</h2><span class="count" id="adminRecordCount">۰ رکورد اختصاصی</span></div>
- <p class="admin-sub">ثبت و اصلاح اطلاعات اختصاصی بانک میدیا، همراه با امکان پشتیبان‌گیری و انتقال داده‌ها.</p>
- <div class="admin-warning"><b>حالت فعلی: ذخیره محلی همین مرورگر</b><br>رکوردهایی که اینجا ثبت می‌کنی فعلاً فقط روی همین دستگاه ذخیره می‌شوند و برای کاربران دیگر قابل مشاهده نیستند. اتصال دیتابیس ابری و ورود امن مدیر در مرحله اتصال Supabase فعال می‌شود. این پنل در این مرحله رمز مدیریتی سروری ندارد؛ بنابراین اطلاعات حساس وارد نکن.</div>
- <form id="adminRecordForm">
-  <div class="admin-grid">
-   <div class="admin-field"><label for="admVehicle">خودرو / گروه</label><input id="admVehicle" placeholder="مثلاً پژو ۲۰۶" required></div>
-   <div class="admin-field"><label for="admName">نام قطعه</label><input id="admName" placeholder="مثلاً کاسه‌نمد فرمان" required></div>
-   <div class="admin-field"><label for="admKind">نوع قطعه</label><select id="admKind"><option>بلبرینگ</option><option>رولبرینگ</option><option>کف‌گرد</option><option>کاسه‌نمد</option><option>بلبرینگ یونیت</option></select></div>
-   <div class="admin-field"><label for="admD">قطر داخلی d (mm)</label><input id="admD" inputmode="decimal" placeholder="مثلاً 17.7"></div>
-   <div class="admin-field"><label for="admBigD">قطر خارجی D (mm)</label><input id="admBigD" inputmode="decimal" placeholder="مثلاً 36"></div>
-   <div class="admin-field"><label for="admB">عرض / ارتفاع B (mm)</label><input id="admB" inputmode="decimal" placeholder="مثلاً 24"></div>
-   <div class="admin-field"><label for="admCode">شماره فنی / کد حک‌شده</label><input id="admCode" placeholder="مثلاً 6205 یا HC5RPA"></div>
-   <div class="admin-field"><label for="admBrand">برند</label><input id="admBrand" placeholder="مثلاً SKF / NOK"></div>
-   <div class="admin-field"><label for="admSource">منبع / توضیح</label><input id="admSource" placeholder="مثلاً اندازه‌گیری نمونه"></div>
-   <div class="admin-field" style="grid-column:1/-1"><label for="admUrl">لینک منبع (اختیاری)</label><input id="admUrl" type="url" placeholder="https://..."></div>
-  </div>
-  <div class="admin-actions"><button class="btn go" id="adminSave" type="submit">ذخیره رکورد</button><button class="btn clear" id="adminCancel" type="button" style="display:none">لغو ویرایش</button></div>
- </form>
- <div class="admin-actions"><button class="btn clear" id="adminExport" type="button">خروجی پشتیبان JSON</button><button class="btn clear" id="adminImportBtn" type="button">ورود فایل JSON</button><input id="adminImportFile" type="file" accept=".json,application/json" hidden></div>
- <div class="sh"><b>رکوردهای اختصاصی ثبت‌شده</b><small>فقط رکوردهای محلی قابل ویرایش یا حذف هستند</small></div>
- <div class="admin-list" id="adminList"><div class="admin-empty">هنوز رکورد اختصاصی ثبت نشده است.</div></div>
-</section>
+
 
 <div class="contact-dock" aria-label="ارتباط با بانک میدیا"><a class="contact-wa" href="https://wa.me/989033109700?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%A8%D8%A7%D9%86%DA%A9%20%D9%85%DB%8C%D8%AF%DB%8C%D8%A7%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener noreferrer">● پیام در واتساپ</a><a class="contact-call" href="tel:+989033109700">☎ تماس با ما</a></div>
 <footer class="foot">BANK MIDYA · پایگاه تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد خودرو</footer></main>
@@ -779,72 +757,6 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
  
-/* Local admin records: device-only until cloud database is connected. */
-(()=>{
- const storeKey="bankMidyaAdminRecordsV1";
- const panel=document.getElementById("adminPanel");
- const list=document.getElementById("adminList");
- const form=document.getElementById("adminRecordForm");
- const count=document.getElementById("adminRecordCount");
- let records=[],editing=-1;
- const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const number=id=>{const raw=norm(document.getElementById(id).value).replace(/,/g,".").trim();if(!raw)return null;const n=Number(raw);return Number.isFinite(n)&&n>=0?n:NaN};
- const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify(records));return true}catch(e){alert("ذخیره‌سازی مرورگر در دسترس نیست یا فضای آن پر شده است.");return false}};
- const dims=r=>r.slice(4,7).map(v=>v==null?"—":v).join(" × ");
- const paint=()=>{
-  count.textContent=records.length+" رکورد اختصاصی";
-  list.innerHTML=records.length?records.map((r,i)=>'<div class="admin-row"><div><strong>'+esc(r[0])+' · '+esc(r[1])+'</strong><small>'+esc(r[2])+' · '+esc(dims(r))+' · کد: '+esc(r[7]||"ندارد")+'</small></div><div><button type="button" data-edit="'+i+'">ویرایش</button> <button class="del" type="button" data-del="'+i+'">حذف</button></div></div>').join(""):'<div class="admin-empty">هنوز رکورد اختصاصی ثبت نشده است.</div>';
- };
- const refreshVehicle=name=>{
-  if(!name||name==="عمومی")return;
-  const root=document.getElementById("vehicleCars");
-  if([...root.querySelectorAll("button")].some(b=>b.textContent===name))return;
-  const b=document.createElement("button");b.type="button";b.className="vehicle-car";b.textContent=name;b.addEventListener("click",()=>selectVehicle(name,b));root.appendChild(b);
- };
- const clearForm=()=>{form.reset();editing=-1;document.getElementById("adminSave").textContent="ذخیره رکورد";document.getElementById("adminCancel").style.display="none"};
- const fill=(r)=>{["admVehicle","admName","admKind","admD","admBigD","admB","admCode","admBrand","admSource","admUrl"].forEach((id,i)=>document.getElementById(id).value=[r[0],r[1],r[2],r[4]??"",r[5]??"",r[6]??"",r[7]||"",r[9]||"",r[8]||"",r[11]||""][i])};
- try{const saved=JSON.parse(localStorage.getItem(storeKey)||"[]");if(Array.isArray(saved))records=saved.filter(r=>Array.isArray(r)&&r.length>=9)}catch(e){}
- records.forEach(r=>{r[10]=false;data.push(r);refreshVehicle(r[0])});
- paint();
- document.getElementById("adminToggle").addEventListener("click",()=>{panel.classList.toggle("open");document.getElementById("mainMenu").classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false");if(panel.classList.contains("open"))panel.scrollIntoView({behavior:"smooth",block:"start"})});
- form.addEventListener("submit",e=>{
-  e.preventDefault();
-  const d=number("admD"),D=number("admBigD"),b=number("admB");
-  if([d,D,b].some(Number.isNaN)){alert("ابعاد باید عدد معتبر باشند.");return}
-  const vehicle=document.getElementById("admVehicle").value.trim(),name=document.getElementById("admName").value.trim(),kind=document.getElementById("admKind").value;
-  if(!vehicle||!name){alert("خودرو/گروه و نام قطعه الزامی است.");return}
-  if(d===null&&D===null&&b===null&&!document.getElementById("admCode").value.trim()){alert("حداقل یک بُعد یا شماره فنی وارد کن.");return}
-  const code=document.getElementById("admCode").value.trim();
-  const row=[vehicle,name,kind,[d,D,b].map(v=>v==null?"—":v).join(" × "),d,D,b,code,document.getElementById("admSource").value.trim()||"ثبت‌شده در پنل مدیریت",document.getElementById("admBrand").value.trim(),false,document.getElementById("admUrl").value.trim()];
-  if(editing>=0){const old=records[editing];const idx=data.indexOf(old);if(idx>=0)data.splice(idx,1);records[editing]=row}else records.push(row);
-  data.push(row);
-  if(!persist())return;
-  refreshVehicle(vehicle);paint();clearForm();updateDatabaseCount();
-  document.getElementById("count").textContent=data.length+" پرونده در بانک · رکورد اختصاصی ذخیره شد";
- });
- document.getElementById("adminCancel").addEventListener("click",clearForm);
- list.addEventListener("click",e=>{
-  const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-del]");
-  if(edit){editing=Number(edit.dataset.edit);fill(records[editing]);document.getElementById("adminSave").textContent="ثبت ویرایش";document.getElementById("adminCancel").style.display="inline-block";form.scrollIntoView({behavior:"smooth",block:"start"});}
-  if(del){const i=Number(del.dataset.del);if(!confirm("این رکورد اختصاصی حذف شود؟"))return;const idx=data.indexOf(records[i]);if(idx>=0)data.splice(idx,1);records.splice(i,1);persist();paint();updateDatabaseCount();}
- });
- document.getElementById("adminExport").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({format:"bank-midya-local-v1",exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="bank-midya-backup.json";a.click();URL.revokeObjectURL(url);
- });
- document.getElementById("adminImportBtn").addEventListener("click",()=>document.getElementById("adminImportFile").click());
- document.getElementById("adminImportFile").addEventListener("change",async e=>{
-  const file=e.target.files?.[0];if(!file)return;
-  try{
-   const obj=JSON.parse(await file.text()),incoming=Array.isArray(obj)?obj:obj.records;
-   if(!Array.isArray(incoming)||incoming.some(r=>!Array.isArray(r)||r.length<9))throw new Error("ساختار فایل معتبر نیست");
-   const clean=incoming.map(r=>{const x=r.slice(0,12);while(x.length<12)x.push("");x[10]=false;return x});
-   if(!confirm(clean.length+" رکورد از فایل وارد شود؟ رکوردهای فعلی حفظ می‌شوند."))return;
-   records.push(...clean);clean.forEach(r=>{data.push(r);refreshVehicle(r[0])});persist();paint();updateDatabaseCount();alert("ورود فایل انجام شد.");
-  }catch(err){alert("فایل قابل خواندن نیست: "+err.message)}finally{e.target.value=""}
- });
-})();
-
 /* Offline-ready installation: cache the site shell and local catalogs. */
 (function setupOfflineBank(){
  const status=document.getElementById("connectionStatus");
