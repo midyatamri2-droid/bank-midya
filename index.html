@@ -157,6 +157,44 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 }
 @media(prefers-reduced-motion:reduce){.bearing-hero-art,.bearing-tilt,.bearing-balls,.visual-orbit{animation:none!important}}
 
+
+/* Premium header navigation */
+.top-premium{position:relative;z-index:30;gap:18px;padding:10px 0 17px}
+.top-tools{display:flex;align-items:center;gap:12px}
+.status-live{display:flex;align-items:center;gap:8px;padding:9px 13px;background:rgba(255,116,23,.075);border:1px solid rgba(255,116,23,.27);border-radius:999px;color:#ffd0ad;font-size:11px;font-weight:700;white-space:nowrap}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#ff9b50;box-shadow:0 0 0 4px rgba(255,116,23,.12),0 0 12px #ff7417;flex:0 0 auto}
+.menu-wrap{position:relative}
+.menu-toggle{width:46px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:1px solid rgba(220,228,232,.23);border-radius:13px;background:linear-gradient(145deg,#26343c,#10171b);box-shadow:0 8px 24px #0005;cursor:pointer;transition:.2s}
+.menu-toggle:hover,.menu-toggle[aria-expanded="true"]{border-color:#ff8a3c;background:linear-gradient(145deg,#3b2a20,#151b1f);box-shadow:0 8px 25px rgba(255,116,23,.13)}
+.menu-toggle span{width:18px;height:2px;border-radius:2px;background:#e8eef1;transition:transform .22s,opacity .18s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.main-menu{position:absolute;top:calc(100% + 12px);left:0;width:285px;padding:12px;border:1px solid rgba(164,181,190,.25);border-radius:17px;background:linear-gradient(150deg,rgba(31,43,50,.99),rgba(9,14,18,.99));box-shadow:0 22px 65px #000b, inset 0 1px #ffffff12;backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s}
+.main-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.menu-caption{padding:5px 9px 10px;color:#84949c;font-size:10px;font-weight:800;letter-spacing:1px}
+.menu-link{width:100%;display:flex;align-items:center;gap:11px;padding:11px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:#edf2f4;text-decoration:none;text-align:right;font:inherit;cursor:pointer;transition:.18s}
+.menu-link:hover{background:rgba(255,116,23,.09);border-color:rgba(255,116,23,.22)}
+.menu-link>span:nth-child(2){display:grid;gap:3px;flex:1}
+.menu-link b{font-size:12px;font-weight:800}
+.menu-link small{font-size:10px;color:#91a0a7;line-height:1.6}
+.menu-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border-radius:10px;background:linear-gradient(145deg,#34434b,#151d22);border:1px solid #ffffff12;color:#ff9a50;font-size:18px}
+.menu-admin .menu-icon{background:rgba(255,116,23,.12);border-color:rgba(255,116,23,.24)}
+.menu-arrow{color:#ff9a50;font-size:17px}
+.menu-divider{height:1px;background:linear-gradient(90deg,transparent,#ffffff20,transparent);margin:7px 4px}
+.menu-foot{padding:11px 9px 3px;color:#74838a;font-size:9px;letter-spacing:1.5px;text-align:center}
+.menu-foot span{color:#ff7417;margin:0 4px}
+#connectionStatus{scroll-margin-top:24px}
+@media(max-width:600px){
+ .top-premium{align-items:center;padding:8px 0 14px;gap:8px}
+ .top-tools{gap:7px}
+ .status-live{padding:8px 9px;font-size:9px;gap:6px}
+ .menu-toggle{width:42px;height:42px}
+ .main-menu{width:min(290px,calc(100vw - 28px));left:0}
+ .brand{gap:9px}.brand .mark{width:42px;height:42px}.brand b{font-size:17px}.tag{font-size:8px;letter-spacing:1px}
+}
+@media(max-width:370px){.status-live{max-width:118px;white-space:normal;line-height:1.5}.status-dot{align-self:flex-start;margin-top:3px}}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -186,7 +224,7 @@ function bankMidyaEnter(){
  if(welcome)welcome.textContent="خوش آمدید، "+name;
 }
 </script>
-<main class="wrap" id="siteApp" style="display:none"><header class="top"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="admin-launch" id="adminToggle" type="button">⚙ پنل مدیریت</button><div class="status" id="connectionStatus">● آماده‌سازی بانک آفلاین</div></div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><div class="menu-divider"></div><button class="menu-link menu-admin" id="adminToggle" type="button"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت، ویرایش و پشتیبان‌گیری</small></span><span class="menu-arrow">←</span></button><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
  <div class="hero-copy">
@@ -724,6 +762,21 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 
 
 
+/* Responsive navigation menu */
+(()=>{
+ const toggle=document.getElementById("menuToggle"),menu=document.getElementById("mainMenu");
+ if(!toggle||!menu)return;
+ const close=()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")};
+ toggle.addEventListener("click",()=>{
+  const opening=!menu.classList.contains("open");
+  menu.classList.toggle("open",opening);
+  toggle.setAttribute("aria-expanded",String(opening));
+ });
+ menu.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",close));
+ document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap"))close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
+ 
 /* Local admin records: device-only until cloud database is connected. */
 (()=>{
  const storeKey="bankMidyaAdminRecordsV1";
@@ -751,7 +804,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  try{const saved=JSON.parse(localStorage.getItem(storeKey)||"[]");if(Array.isArray(saved))records=saved.filter(r=>Array.isArray(r)&&r.length>=9)}catch(e){}
  records.forEach(r=>{r[10]=false;data.push(r);refreshVehicle(r[0])});
  paint();
- document.getElementById("adminToggle").addEventListener("click",()=>{panel.classList.toggle("open");if(panel.classList.contains("open"))panel.scrollIntoView({behavior:"smooth",block:"start"})});
+ document.getElementById("adminToggle").addEventListener("click",()=>{panel.classList.toggle("open");document.getElementById("mainMenu").classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false");if(panel.classList.contains("open"))panel.scrollIntoView({behavior:"smooth",block:"start"})});
  form.addEventListener("submit",e=>{
   e.preventDefault();
   const d=number("admD"),D=number("admBigD"),b=number("admB");
