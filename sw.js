@@ -1,11 +1,18 @@
-const CACHE_NAME = "bank-midya-offline-v7";
-const APP_FILES = ["./", "./index.html", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
+const CACHE_NAME = "bank-midya-offline-v8";
+const APP_FILES = ["./", "./index.html", "./sw.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     const urls = APP_FILES.map(path => new URL(path, self.registration.scope).toString());
-    await cache.addAll(urls);
+    // Cache the files that actually exist. Missing optional data files must not
+    // abort installation of the entire offline app shell.
+    await Promise.all(urls.map(async url => {
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (response.ok) await cache.put(url, response);
+      } catch (_) {}
+    }));
     await self.skipWaiting();
   })());
 });
@@ -13,7 +20,9 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith("bank-midya-") && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys
+      .filter(key => key.startsWith("bank-midya-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -26,15 +35,14 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
         if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
           await cache.put(new URL("./index.html", self.registration.scope).toString(), response.clone());
         }
         return response;
-      } catch {
-        const cache = await caches.open(CACHE_NAME);
+      } catch (_) {
         return (await cache.match(request)) ||
           (await cache.match(new URL("./index.html", self.registration.scope).toString())) ||
           Response.error();
@@ -51,7 +59,7 @@ self.addEventListener("fetch", event => {
       const response = await fetch(request);
       if (response.ok) await cache.put(request, response.clone());
       return response;
-    } catch {
+    } catch (_) {
       return Response.error();
     }
   })());
