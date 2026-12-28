@@ -230,7 +230,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .hero-visual{touch-action:pan-y}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
 .spin-hint{bottom:2px}
-.lube-drop{pointer-events:none;animation:lube-eject .72s cubic-bezier(.15,.55,.3,1) forwards;transform-box:fill-box;transform-origin:center}
+.lube-drop{pointer-events:none;animation:lube-eject 1.05s cubic-bezier(.12,.6,.22,1) forwards;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 2px #ff9b24)}
 @keyframes lube-eject{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:.98}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
 @media(prefers-reduced-motion:reduce){.lube-drop{animation-duration:1.2s}}
 </style></head><body>
@@ -1120,23 +1120,30 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
   visual.classList.toggle("is-fast",speed>150);
  };
  const ejectDrop=now=>{
-  if(speed<150||now-lastDrop<(speed>480?42:speed>280?75:125))return;
+  if(speed<95)return;
+  const interval=speed>560?18:speed>380?26:speed>220?38:58;
+  if(now-lastDrop<interval)return;
   lastDrop=now;
-  const a=Math.random()*Math.PI*2;
-  const radius=132+Math.random()*5;
-  const x=220+Math.cos(a)*radius,y=166+Math.sin(a)*radius;
-  const power=25+Math.min(85,speed*.12);
-  const dx=Math.cos(a)*(power+Math.random()*25),dy=Math.sin(a)*(power+Math.random()*25);
-  const drop=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
-  drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
-  drop.setAttribute("rx",speed>420?"3.2":"4.2");drop.setAttribute("ry",speed>420?"1.7":"2.8");
-  drop.setAttribute("fill",speed>420?"#ff9b24":"#d98224");
-  drop.setAttribute("opacity",".95");
-  drop.setAttribute("class","lube-drop");
-  drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
-  drop.addEventListener("animationend",()=>drop.remove(),{once:true});
-  spray.appendChild(drop);
-  while(spray.childElementCount>28)spray.firstElementChild.remove();
+  const burst=speed>560?7:speed>380?5:speed>220?3:2;
+  for(let i=0;i<burst;i++){
+   const a=Math.random()*Math.PI*2;
+   const radius=130+Math.random()*12;
+   const x=220+Math.cos(a)*radius,y=166+Math.sin(a)*radius;
+   const power=55+Math.min(190,speed*.30);
+   const distance=power+Math.random()*75;
+   const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance;
+   const drop=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+   const size=2.8+Math.random()*3.8+Math.min(3,speed/220);
+   drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
+   drop.setAttribute("rx",size.toFixed(1));drop.setAttribute("ry",(size*(.55+Math.random()*.35)).toFixed(1));
+   drop.setAttribute("fill",Math.random()>.35?"#ff9b24":"#d98224");
+   drop.setAttribute("opacity",".98");
+   drop.setAttribute("class","lube-drop");
+   drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
+   drop.addEventListener("animationend",()=>drop.remove(),{once:true});
+   spray.appendChild(drop);
+  }
+  while(spray.childElementCount>110)spray.firstElementChild.remove();
  };
  const tick=now=>{
   const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
