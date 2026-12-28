@@ -117,6 +117,8 @@ function bankMidyaEnter(){
  </div>
 </section>
 
+<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button">▦ بانک خودروها <span style="float:left;color:#ffad75">−</span></button><div class="vehicle-panel open" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
+
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section>
 
 <section class="web-results" id="webResultsPanel" aria-live="polite">
@@ -126,7 +128,7 @@ function bankMidyaEnter(){
  <div class="web-results-note">نتایج از سرویس جستجوی وب دریافت می‌شوند؛ اطلاعات کاتالوگ یا ابعاد قطعه تا زمان بررسی منبع، قطعی و تأییدشده محسوب نمی‌شوند.</div>
 </section>
 
-<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
+
 
 <section class="admin-panel" id="adminPanel">
  <div class="admin-head"><h2>پنل مدیریت بانک اطلاعاتی</h2><span class="count" id="adminRecordCount">۰ رکورد اختصاصی</span></div>
@@ -425,11 +427,16 @@ function searchPart(){
  const clean=s=>normText(s).replace(/[\u200e\u200f\u061c\u2060\ufeff]/g," ").replace(/\s+/g," ").trim();
  const q=clean(raw),terms=q.split(" ").filter(Boolean);
  if(!terms.length){document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>';return}
- const hits=data.filter(x=>{
+ const scored=data.map(x=>{
   const hay=clean(x.join(" "));
-  return terms.every(t=>hay.includes(t));
- });
- showSearchRows(hits,"نام قطعه و خودرو");
+  const matched=terms.filter(t=>hay.includes(t)).length;
+  return {x,matched,all:matched===terms.length};
+ }).filter(r=>r.matched>0).sort((a,b)=>(b.all-a.all)||(b.matched-a.matched));
+ showSearchRows(scored.map(r=>r.x),"نام قطعه و خودرو");
+ if(scored.length&&!scored[0].all){
+  const note=document.createElement("div");note.className="empty";note.textContent="نتایج نزدیک بر اساس واژه‌های واردشده؛ لازم نیست نام کامل ثبت‌شده را بدانی.";
+  document.getElementById("results").prepend(note);
+ }
 }
 document.getElementById("search").type="button";
 document.getElementById("search").addEventListener("click",run);
