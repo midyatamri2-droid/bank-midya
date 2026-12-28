@@ -219,6 +219,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .spin-hint{position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border:1px solid #ff8b3a55;border-radius:30px;background:#0b1115cc;color:#ffd0ad;font:600 10px Vazirmatn;letter-spacing:.1px;pointer-events:none;transition:opacity .25s}
 .hero-visual.is-dragging .spin-hint{opacity:.35}
 @media(prefers-reduced-motion:reduce){.spin-hint{transition:none}}
+
+/* Fixed bearing, speed-reactive lubricant spray */
+.bearing-hero-art{animation:none!important;transform:none!important;touch-action:none;cursor:grab}
+.bearing-tilt,.bearing-balls{animation:none!important}
+.bearing-tilt{transform-origin:220px 166px;transform:rotate(var(--bearing-angle,0deg))}
+.bearing-balls{transform-origin:220px 166px;transform:rotate(var(--bearing-balls-angle,0deg))}
+.visual-orbit,.hero-visual:after{display:none!important;animation:none!important}
+.visual-glow{animation:none!important;opacity:.55;transform:scale(1)}
+.hero-visual{touch-action:pan-y}
+.hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
+.spin-hint{bottom:2px}
+.lube-drop{pointer-events:none;animation:lube-eject .72s cubic-bezier(.15,.55,.3,1) forwards;transform-box:fill-box;transform-origin:center}
+@keyframes lube-eject{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:.98}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
+@media(prefers-reduced-motion:reduce){.lube-drop{animation-duration:1.2s}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -290,10 +304,11 @@ function bankMidyaEnter(){
     <path d="M220 33 A133 133 0 0 1 349 135" fill="none" stroke="#ff8b3a" stroke-width="3" stroke-linecap="round" opacity=".9"/>
    </g>
    <circle cx="220" cy="166" r="8" fill="#ff7417" opacity=".9"/>
-  </svg>
+  <g id="bearingLubeSpray" aria-hidden="true"></g>
+   </svg>
   <div class="floating-label label-top"><span></span> PRECISION ENGINEERING</div>
   <div class="floating-label label-bottom">BEARING <b>01</b> / 08</div>
-  <div class="spin-hint" id="bearingSpinHint">برای چرخاندن، لمس کن و بکش</div>
+  <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
  </div>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
@@ -1084,12 +1099,14 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 })();
 
 
-/* Interactive bearing: drag with touch or mouse, then let it coast. */
+/* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
  const visual=document.querySelector(".hero-visual");
  const svg=visual&&visual.querySelector(".bearing-hero-art");
- if(!visual||!svg)return;
- let angle=0,velocity=0,dragging=false,lastPointerAngle=0,lastTime=0,raf=0,manual=false;
+ const spray=svg&&svg.querySelector("#bearingLubeSpray");
+ if(!visual||!svg||!spray)return;
+ let angle=0,speed=7.2,dragging=false,pointerId=null,lastPointerAngle=0,lastTime=0,lastX=0,lastY=0,moved=0,raf=0,lastFrame=0,lastDrop=0;
+ const baseSpeed=7.2,maxSpeed=780;
  const pointAngle=e=>{
   const r=svg.getBoundingClientRect();
   const x=(e.clientX-r.left)*440/r.width;
@@ -1097,51 +1114,71 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
   return Math.atan2(y-166,x-220)*180/Math.PI;
  };
  const normalize=d=>((d+540)%360)-180;
- const paint=()=>{svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");svg.style.setProperty("--bearing-balls-angle",(angle*-1.35).toFixed(2)+"deg");};
- const coast=()=>{
-  cancelAnimationFrame(raf);
-  const tick=()=>{
-   angle+=velocity;
-   velocity*=0.986;
-   paint();
-   if(Math.abs(velocity)>0.025)raf=requestAnimationFrame(tick);
-   else{velocity=0;raf=0;}
-  };
-  if(Math.abs(velocity)>0.025)raf=requestAnimationFrame(tick);
+ const paint=()=>{
+  svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+  svg.style.setProperty("--bearing-balls-angle",(angle*-1.35).toFixed(2)+"deg");
+  visual.classList.toggle("is-fast",speed>150);
  };
+ const ejectDrop=now=>{
+  if(speed<150||now-lastDrop<(speed>480?42:speed>280?75:125))return;
+  lastDrop=now;
+  const a=Math.random()*Math.PI*2;
+  const radius=132+Math.random()*5;
+  const x=220+Math.cos(a)*radius,y=166+Math.sin(a)*radius;
+  const power=25+Math.min(85,speed*.12);
+  const dx=Math.cos(a)*(power+Math.random()*25),dy=Math.sin(a)*(power+Math.random()*25);
+  const drop=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+  drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
+  drop.setAttribute("rx",speed>420?"3.2":"4.2");drop.setAttribute("ry",speed>420?"1.7":"2.8");
+  drop.setAttribute("fill",speed>420?"#ff9b24":"#d98224");
+  drop.setAttribute("opacity",".95");
+  drop.setAttribute("class","lube-drop");
+  drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
+  drop.addEventListener("animationend",()=>drop.remove(),{once:true});
+  spray.appendChild(drop);
+  while(spray.childElementCount>28)spray.firstElementChild.remove();
+ };
+ const tick=now=>{
+  const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
+  if(!dragging){
+   angle+=speed*dt;
+   // The bearing always keeps a gentle idle spin; finger input adds momentum.
+   speed+=(baseSpeed-speed)*(1-Math.exp(-.32*dt));
+   if(speed<baseSpeed)speed=baseSpeed;
+  }
+  paint();ejectDrop(now);
+  raf=requestAnimationFrame(tick);
+ };
+ const start=()=>{if(!raf){lastFrame=performance.now();raf=requestAnimationFrame(tick);}};
  svg.addEventListener("pointerdown",e=>{
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  manual=true;
-  cancelAnimationFrame(raf);
+  dragging=true;pointerId=e.pointerId;moved=0;lastX=e.clientX;lastY=e.clientY;
+  lastPointerAngle=pointAngle(e);lastTime=performance.now();
   visual.classList.add("is-dragging");
-  dragging=true;
-  lastPointerAngle=pointAngle(e);
-  lastTime=performance.now();
-  svg.setPointerCapture(e.pointerId);
-  e.preventDefault();
+  speed=Math.min(maxSpeed,Math.max(speed,baseSpeed)+75);
+  try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  e.preventDefault();start();
  });
  svg.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const now=performance.now();
-  const current=pointAngle(e);
-  const delta=normalize(current-lastPointerAngle);
-  const dt=Math.max(8,now-lastTime);
+  if(!dragging||e.pointerId!==pointerId)return;
+  const now=performance.now(),current=pointAngle(e),delta=normalize(current-lastPointerAngle);
+  const dt=Math.max(.008,(now-lastTime)/1000);
+  moved+=Math.hypot(e.clientX-lastX,e.clientY-lastY);
   angle+=delta;
-  velocity=Math.max(-38,Math.min(38,(delta/dt)*16));
-  lastPointerAngle=current;
-  lastTime=now;
-  paint();
-  e.preventDefault();
+  if(Math.abs(delta)>.05)speed=Math.max(baseSpeed,Math.min(maxSpeed,Math.abs(delta)/dt));
+  lastPointerAngle=current;lastTime=now;lastX=e.clientX;lastY=e.clientY;
+  paint();e.preventDefault();
  });
  const release=e=>{
-  if(!dragging)return;
-  dragging=false;
-  try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}catch(_){}
-  coast();
+  if(!dragging||e.pointerId!==pointerId)return;
+  dragging=false;pointerId=null;visual.classList.remove("is-dragging");
+  if(moved<12)speed=Math.min(maxSpeed,speed+190); // a tap gives the bearing a playful spin
+  try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)}catch(_){}
  };
  svg.addEventListener("pointerup",release);
  svg.addEventListener("pointercancel",release);
- svg.addEventListener("lostpointercapture",()=>{if(dragging){dragging=false;coast();}});
+ svg.addEventListener("lostpointercapture",()=>{if(dragging){dragging=false;pointerId=null;visual.classList.remove("is-dragging")}});
  svg.addEventListener("dragstart",e=>e.preventDefault());
+ start();
 })();
 </script></body></html>
