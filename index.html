@@ -111,6 +111,51 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
+
+/* Signature hero — animated precision bearing */
+.hero-premium{display:grid;grid-template-columns:1.03fr .97fr;grid-template-areas:"copy visual" "line line";align-items:center;gap:8px 28px;text-align:right;padding:54px 22px 20px;max-width:1120px;margin:0 auto 18px}
+.hero-copy{grid-area:copy;position:relative;z-index:2;padding:10px 0}
+.hero-premium .eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:2.2px;font-size:10px;color:#ff9855}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff7417;box-shadow:0 0 0 5px rgba(255,116,23,.12),0 0 16px #ff7417;display:inline-block}
+.hero-premium h1{font-size:clamp(38px,5.3vw,66px);line-height:1.38;margin:18px 0 12px;letter-spacing:-1.6px}
+.hero-premium h1 em{background:linear-gradient(100deg,#fff 0%,#ffb77f 42%,#ff7417 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-premium .hero-copy p{font-size:14px;line-height:2.2;color:#aebbc2;max-width:470px;margin:0}
+.hero-actions{display:flex;align-items:center;gap:17px;margin-top:27px;flex-wrap:wrap}
+.hero-cta{display:inline-flex;align-items:center;gap:24px;padding:12px 19px;border-radius:11px;background:linear-gradient(120deg,#ff9a4e,#ff7417 68%,#e65b08);color:#15191c;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 10px 30px rgba(255,116,23,.2);transition:.2s}
+.hero-cta:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.hero-cta span{font-size:19px;line-height:1}
+.hero-caption{font-size:9px;letter-spacing:2px;color:#71818a}
+.hero-visual{grid-area:visual;min-height:340px;position:relative;display:grid;place-items:center;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(202,218,225,.09);box-shadow:0 0 70px rgba(255,116,23,.07),inset 0 0 65px rgba(255,255,255,.025)}
+.visual-glow{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:rgba(255,116,23,.12);filter:blur(58px);z-index:-1}
+.bearing-hero-art{width:min(100%,440px);overflow:visible;filter:drop-shadow(0 26px 26px rgba(0,0,0,.42));animation:bearing-float 5.5s ease-in-out infinite}
+.bearing-tilt{transform-origin:220px 166px;animation:bearing-spin 32s linear infinite}
+.bearing-balls{transform-origin:220px 166px;animation:bearing-spin-reverse 17s linear infinite}
+@keyframes bearing-spin{to{transform:rotate(360deg)}}
+@keyframes bearing-spin-reverse{to{transform:rotate(-360deg)}}
+@keyframes bearing-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.visual-orbit{position:absolute;border:1px dashed rgba(190,205,212,.16);border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:88%;height:44%;animation:orbit-turn 22s linear infinite}
+.orbit-two{width:78%;height:38%;transform:rotate(35deg);border-color:rgba(255,116,23,.18);animation:orbit-turn 28s linear infinite reverse}
+@keyframes orbit-turn{to{transform:rotate(335deg)}}
+.floating-label{position:absolute;font-size:8px;letter-spacing:1.5px;color:#a8b7be;border:1px solid rgba(191,207,214,.19);background:rgba(11,17,21,.78);backdrop-filter:blur(8px);padding:8px 11px;border-radius:7px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.floating-label span{display:inline-block;width:5px;height:5px;background:#ff7417;border-radius:50%;margin-left:6px;box-shadow:0 0 9px #ff7417}
+.label-top{top:12%;right:2%}.label-bottom{bottom:12%;left:0;color:#9eabb2}.label-bottom b{color:#ff9855}
+.hero-bottomline{grid-area:line;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(210,222,228,.12);padding:17px 3px 0;margin-top:4px;color:#87969e;font-size:10px}
+#searchHub{scroll-margin-top:22px}
+@media(max-width:760px){
+ .hero-premium{grid-template-columns:1fr;grid-template-areas:"visual" "copy" "line";gap:0;padding:24px 8px 17px;text-align:center}
+ .hero-visual{min-height:270px;order:0}
+ .bearing-hero-art{width:min(88%,350px)}
+ .hero-copy{padding:0 4px}
+ .hero-premium .eyebrow,.hero-actions{justify-content:center}
+ .hero-premium h1{font-size:clamp(35px,10vw,49px);margin:10px 0}
+ .hero-premium .hero-copy p{margin:auto;font-size:12px}
+ .hero-bottomline{justify-content:center;gap:8px 18px;font-size:9px}
+ .label-top{right:1%;top:7%}.label-bottom{left:1%;bottom:8%}
+}
+@media(prefers-reduced-motion:reduce){.bearing-hero-art,.bearing-tilt,.bearing-balls,.visual-orbit{animation:none!important}}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -142,8 +187,53 @@ function bankMidyaEnter(){
 </script>
 <main class="wrap" id="siteApp" style="display:none"><header class="top"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="admin-launch" id="adminToggle" type="button">⚙ پنل مدیریت</button><div class="status" id="connectionStatus">● آماده‌سازی بانک آفلاین</div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
-<section class="hero"><div class="eyebrow">PRECISION PARTS FINDER</div><h1>بانک تخصصی <em>بلبرینگ و رولبرینگ</em> و کاسه‌نمد</h1><p>بلبرینگ، رولبرینگ و کاسه‌نمد را با شماره فنی، نام یا ابعاد دقیق پیدا کن.</p></section>
-<section class="search search-hub">
+<section class="hero hero-premium">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="live-dot"></span> PRECISION PARTS INTELLIGENCE</div>
+  <h1>هر قطعه‌ای،<br><em>با یک جستجو</em></h1>
+  <p>مرجع تخصصی جستجوی بلبرینگ، رولبرینگ و کاسه‌نمد؛ بر اساس ابعاد، کد فنی، نام قطعه و مدل خودرو.</p>
+  <div class="hero-actions"><a href="#searchHub" class="hero-cta">شروع جستجو <span>←</span></a><span class="hero-caption">ENGINEERED FOR PRECISION</span></div>
+ </div>
+ <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
+  <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+  <div class="visual-glow"></div>
+  <svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="بلبرینگ صنعتی سه‌بعدی متحرک">
+   <defs>
+    <linearGradient id="steelOuter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fcff"/><stop offset=".18" stop-color="#8f9da5"/><stop offset=".38" stop-color="#e8eef1"/><stop offset=".62" stop-color="#58666e"/><stop offset=".82" stop-color="#c5d0d5"/><stop offset="1" stop-color="#45535b"/></linearGradient>
+    <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#71818a"/><stop offset=".48" stop-color="#182229"/><stop offset="1" stop-color="#a8b5bc"/></linearGradient>
+    <radialGradient id="ballMetal" cx=".3" cy=".24" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#eaf0f3"/><stop offset=".55" stop-color="#87969e"/><stop offset=".78" stop-color="#f2f6f7"/><stop offset="1" stop-color="#4a5961"/></radialGradient>
+    <radialGradient id="centerDark"><stop offset="0" stop-color="#05090c"/><stop offset=".78" stop-color="#11191e"/><stop offset="1" stop-color="#64737b"/></radialGradient>
+    <filter id="bearingShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+   </defs>
+   <ellipse cx="220" cy="292" rx="128" ry="22" fill="#000" opacity=".55" filter="url(#bearingShadow)"/>
+   <g class="bearing-tilt">
+    <circle cx="220" cy="166" r="130" fill="none" stroke="#111a20" stroke-width="31"/>
+    <circle cx="220" cy="166" r="130" fill="none" stroke="url(#steelOuter)" stroke-width="25"/>
+    <circle cx="220" cy="166" r="111" fill="none" stroke="#26343b" stroke-width="5"/>
+    <circle cx="220" cy="166" r="91" fill="none" stroke="url(#steelDark)" stroke-width="22"/>
+    <circle cx="220" cy="166" r="77" fill="url(#centerDark)" stroke="#d6e0e4" stroke-width="4"/>
+    <circle cx="220" cy="166" r="63" fill="#070c10" stroke="#667780" stroke-width="2"/>
+    <g class="bearing-balls">
+     <circle cx="220" cy="72" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="286" cy="99" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="314" cy="166" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="286" cy="233" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="220" cy="260" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="154" cy="233" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="126" cy="166" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+     <circle cx="154" cy="99" r="17" fill="url(#ballMetal)" stroke="#f4f8fa" stroke-width="1.5"/>
+    </g>
+    <circle cx="220" cy="166" r="45" fill="none" stroke="#ff7417" stroke-width="2" stroke-dasharray="3 7" opacity=".8"/>
+    <path d="M220 33 A133 133 0 0 1 349 135" fill="none" stroke="#ff8b3a" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+   </g>
+   <circle cx="220" cy="166" r="8" fill="#ff7417" opacity=".9"/>
+  </svg>
+  <div class="floating-label label-top"><span></span> PRECISION ENGINEERING</div>
+  <div class="floating-label label-bottom">BEARING <b>01</b> / 08</div>
+ </div>
+ <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
+</section>
+<section class="search search-hub" id="searchHub">
  <div class="sh"><b>مرکز جستجوی بانک میدیا</b><small>سه مسیر مستقل برای پیدا کردن قطعه</small></div>
  <div class="search-modes">
   <button class="mode active" data-mode="dimension" type="button">⌖ جستجوی ابعادی</button>
