@@ -195,6 +195,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 }
 @media(max-width:370px){.status-live{max-width:118px;white-space:normal;line-height:1.5}.status-dot{align-self:flex-start;margin-top:3px}}
 
+
+.status-live[data-mode="offline"] .status-dot{background:#ffb34d;box-shadow:0 0 0 4px rgba(255,179,77,.12),0 0 12px #ffb34d}.status-live[data-mode="limited"] .status-dot{background:#e5a84b;box-shadow:0 0 0 4px rgba(229,168,75,.12)}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -846,9 +848,14 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 /* Offline-ready installation: cache the site shell and local catalogs. */
 (function setupOfflineBank(){
  const status=document.getElementById("connectionStatus");
+ const setStatus=(message,mode)=>{
+  const label=status.querySelector(".status-label");
+  if(label)label.textContent=message;else status.textContent=message;
+  status.dataset.mode=mode||"online";
+ };
  const updateStatus=()=>{
-  if(!navigator.onLine){status.textContent="● حالت آفلاین · بانک محلی فعال";return;}
-  status.textContent=navigator.serviceWorker&&navigator.serviceWorker.controller?"● بانک آفلاین آماده است":"● اتصال آنلاین · ذخیره‌سازی آفلاین";
+  if(!navigator.onLine){setStatus("حالت آفلاین · بانک محلی فعال","offline");return;}
+  setStatus(navigator.serviceWorker&&navigator.serviceWorker.controller?"نسخه آفلاین آماده است":"آنلاین · آماده‌سازی نسخه آفلاین","online");
  };
  window.addEventListener("online",updateStatus);
  window.addEventListener("offline",updateStatus);
@@ -862,11 +869,11 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
     });
     navigator.serviceWorker.addEventListener("controllerchange",updateStatus);
    })
-   .catch(()=>{status.textContent=navigator.onLine?"● اتصال آنلاین · ذخیره آفلاین ناموفق":"● آفلاین · فقط اطلاعات بارگذاری‌شده";});
+   .catch(()=>{setStatus(navigator.onLine?"آنلاین · ذخیره آفلاین ناموفق":"آفلاین · فقط اطلاعات بارگذاری‌شده",navigator.onLine?"online":"offline");});
  }else{
-  status.textContent=navigator.onLine?"● اتصال آنلاین · مرورگر بدون پشتیبانی آفلاین":"● مرورگر از حالت آفلاین پشتیبانی نمی‌کند";
+  setStatus(navigator.onLine?"آنلاین · مرورگر بدون پشتیبانی آفلاین":"مرورگر از حالت آفلاین پشتیبانی نمی‌کند","limited");
  }
  updateStatus();
-})();
+})();;
 
 </script></body></html>
