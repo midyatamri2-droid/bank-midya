@@ -421,9 +421,14 @@ function searchCode(){
  showSearchRows(hits,"جستجوی کد");
 }
 function searchPart(){
- const raw=document.getElementById("partQuery").value.trim(),q=normText(raw),terms=q.split(" ").filter(Boolean);
+ const raw=document.getElementById("partQuery").value||"";
+ const clean=s=>normText(s).replace(/[\u200e\u200f\u061c\u2060\ufeff]/g," ").replace(/\s+/g," ").trim();
+ const q=clean(raw),terms=q.split(" ").filter(Boolean);
  if(!terms.length){document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>';return}
- const hits=data.filter(x=>{const hay=normText(x.slice(0,4).join(" "));return terms.every(t=>hay.includes(t))});
+ const hits=data.filter(x=>{
+  const hay=clean(x.join(" "));
+  return terms.every(t=>hay.includes(t));
+ });
  showSearchRows(hits,"نام قطعه و خودرو");
 }
 document.getElementById("search").type="button";
