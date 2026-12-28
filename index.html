@@ -1140,9 +1140,9 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  };
  const tick=now=>{
   const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
+  angle+=speed*dt;
+  // The bearing keeps spinning even while a finger rests on it.
   if(!dragging){
-   angle+=speed*dt;
-   // The bearing always keeps a gentle idle spin; finger input adds momentum.
    speed+=(baseSpeed-speed)*(1-Math.exp(-.32*dt));
    if(speed<baseSpeed)speed=baseSpeed;
   }
