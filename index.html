@@ -215,7 +215,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .bearing-hero-art{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
 .hero-visual.is-dragging .bearing-tilt{animation:none!important;transform:rotate(var(--bearing-angle,0deg))}
-.hero-visual.is-dragging .bearing-balls{animation:none!important;transform:rotate(calc(var(--bearing-angle,0deg) * -1.35))}
+.hero-visual.is-dragging .bearing-balls{animation:none!important;transform:rotate(var(--bearing-balls-angle,0deg))}
 .spin-hint{position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border:1px solid #ff8b3a55;border-radius:30px;background:#0b1115cc;color:#ffd0ad;font:600 10px Vazirmatn;letter-spacing:.1px;pointer-events:none;transition:opacity .25s}
 .hero-visual.is-dragging .spin-hint{opacity:.35}
 @media(prefers-reduced-motion:reduce){.spin-hint{transition:none}}
@@ -1097,7 +1097,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
   return Math.atan2(y-166,x-220)*180/Math.PI;
  };
  const normalize=d=>((d+540)%360)-180;
- const paint=()=>svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+ const paint=()=>{svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");svg.style.setProperty("--bearing-balls-angle",(angle*-1.35).toFixed(2)+"deg");};
  const coast=()=>{
   cancelAnimationFrame(raf);
   const tick=()=>{
