@@ -197,6 +197,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 
 
 .status-live[data-mode="offline"] .status-dot{background:#ffb34d;box-shadow:0 0 0 4px rgba(255,179,77,.12),0 0 12px #ffb34d}.status-live[data-mode="limited"] .status-dot{background:#e5a84b;box-shadow:0 0 0 4px rgba(229,168,75,.12)}
+
+/* Refined motion and web-search actions */
+.web-search-btn{background:linear-gradient(120deg,#ffd0a8,#ff8a36 55%,#e65b08);color:#171b1e;border:1px solid #ffc08f;font-weight:900;min-width:132px;box-shadow:0 8px 24px rgba(255,116,23,.28),inset 0 1px rgba(255,255,255,.55);transition:transform .2s,filter .2s,box-shadow .2s}
+.web-search-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 13px 30px rgba(255,116,23,.38)}
+.bearing-hero-art{filter:drop-shadow(0 26px 30px rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(255,116,23,.12))}
+.bearing-tilt{animation-duration:23s}
+.bearing-balls{animation-duration:10s}
+.visual-glow{animation:glow-pulse 4.5s ease-in-out infinite}
+.hero-visual:after{content:"";position:absolute;inset:10% 7%;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,transparent 0 72%,rgba(255,116,23,.24) 78%,transparent 86%);mask:radial-gradient(circle,transparent 53%,#000 55%,#000 57%,transparent 59%);animation:orbit-turn 15s linear infinite}
+@keyframes glow-pulse{0%,100%{opacity:.42;transform:scale(.94)}50%{opacity:.86;transform:scale(1.08)}}
+@media(max-width:600px){.web-search-btn{flex-basis:100%;order:3;min-width:0}.hero-visual:after{inset:14% 6%}}
+@media(prefers-reduced-motion:reduce){.bearing-hero-art,.bearing-tilt,.bearing-balls,.visual-glow,.hero-visual:after{animation:none!important}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -226,14 +238,14 @@ function bankMidyaEnter(){
  if(welcome)welcome.textContent="خوش آمدید، "+name;
 }
 </script>
-<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
  <div class="hero-copy">
   <div class="eyebrow"><span class="live-dot"></span> PRECISION PARTS INTELLIGENCE</div>
   <h1>هر قطعه‌ای،<br><em>با یک جستجو</em></h1>
   <p>مرجع تخصصی جستجوی بلبرینگ، رولبرینگ و کاسه‌نمد؛ بر اساس ابعاد، کد فنی، نام قطعه و مدل خودرو.</p>
-  <div class="hero-actions"><a href="#searchHub" class="hero-cta">شروع جستجو <span>←</span></a><span class="hero-caption">ENGINEERED FOR PRECISION</span></div>
+  <div class="hero-actions"><span class="hero-caption">ENGINEERED FOR PRECISION</span></div>
  </div>
  <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
   <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
@@ -301,17 +313,32 @@ function bankMidyaEnter(){
  <div class="mode-panel" id="codePanel">
   <div class="advanced-intro">کد حک‌شده، شماره فنی، برند یا نوشته روی بدنه قطعه را وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="codeQuery" autocomplete="off" placeholder="مثلاً HC5RPA ، SKF 6205-2RS1 ، NOK"></div>
-  <div class="buttons"><button class="btn go" id="codeSearch">جستجوی کد</button><button class="btn clear" id="codeWeb">جستجو در وب</button><button class="btn clear" id="codeReset" type="button">پاک کردن</button></div>
+  <div class="buttons"><button class="btn go" id="codeSearch">جستجوی کد</button><button class="btn web-search-btn" id="codeWeb" type="button">⌕ جستجوی وب</button><button class="btn clear" id="codeReset" type="button">پاک کردن</button></div>
   <div class="hints"><span class="chip">کد و حروف انگلیسی</span><span class="chip">شماره فنی سازنده</span><span class="chip">کد کاسه‌نمد</span></div>
  </div>
  <div class="mode-panel" id="partPanel">
   <div class="advanced-intro">نام قطعه یا خودرو را همان‌طور که مشتری می‌گوید وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="partQuery" autocomplete="off" placeholder="مثلاً چرخ جلو ماکسیما یا کاسه‌نمد فرمان ۲۰۶"></div>
-  <div class="buttons"><button class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn clear" id="partWeb">جستجو در اینترنت</button><button class="btn clear" id="partReset">پاک کردن</button></div>
+  <div class="buttons"><button class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn web-search-btn" id="partWeb" type="button">⌕ جستجوی وب</button><button class="btn clear" id="partReset">پاک کردن</button></div>
   <div class="hints"><span class="chip">نام خودرو</span><span class="chip">محل نصب قطعه</span><span class="chip">نام رایج بازار</span></div>
  </div>
 </section>
 
+<section class="admin-panel" id="adminPanel" aria-label="پنل مدیریت بانک">
+<div class="admin-head"><h2>پنل مدیریت بانک میدیا</h2><button class="web-results-close" id="adminClose" type="button">بستن ×</button></div>
+<p class="admin-sub">ثبت اطلاعات تکمیلی و مدیریت رکوردهای افزوده‌شده از همین دستگاه.</p>
+<div class="admin-warning">این نسخه روی GitHub Pages اجرا می‌شود؛ رکوردهای جدید در حافظهٔ همین مرورگر ذخیره می‌شوند و بین دستگاه‌ها همگام‌سازی نمی‌شوند. این پنل ورود امن مدیریتیِ سمت سرور ندارد.</div>
+<div class="admin-grid">
+<div class="admin-field"><label for="adminVehicle">خودرو / کاربرد</label><input id="adminVehicle" placeholder="مثلاً پژو ۲۰۶ یا عمومی"></div>
+<div class="admin-field"><label for="adminName">نام قطعه</label><input id="adminName" placeholder="مثلاً بلبرینگ چرخ جلو"></div>
+<div class="admin-field"><label for="adminKind">گروه قطعه</label><select id="adminKind"><option>بلبرینگ</option><option>رولبرینگ</option><option>کاسه‌نمد</option><option>کف‌گرد</option><option>بلبرینگ یونیت</option></select></div>
+<div class="admin-field"><label for="adminDims">ابعاد (d × D × B)</label><input id="adminDims" placeholder="مثلاً 15 × 35 × 11"></div>
+<div class="admin-field"><label for="adminCode">کد فنی</label><input id="adminCode" placeholder="کد یا شماره روی قطعه"></div>
+<div class="admin-field"><label for="adminBrand">برند</label><input id="adminBrand" placeholder="مثلاً SKF"></div>
+<div class="admin-field"><label for="adminSource">منبع / توضیح</label><input id="adminSource" placeholder="منبع کاتالوگ یا ثبت کاربر"></div></div>
+<div class="admin-actions"><button class="btn go" id="adminSave" type="button">ذخیره رکورد</button><button class="btn clear" id="adminClear" type="button">پاک کردن فرم</button></div>
+<div class="sh"><b>رکوردهای افزوده‌شده از این دستگاه</b><small id="adminLocalCount">۰ رکورد</small></div>
+<div class="admin-list" id="adminLocalList"><div class="admin-empty">هنوز رکوردی از این پنل ثبت نشده است.</div></div></section>
 <section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button">▦ بانک خودروها <span style="float:left;color:#ffad75">−</span></button><div class="vehicle-panel open" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
 
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section>
@@ -710,63 +737,38 @@ const data=[
 ["عمومی","رولبرینگ مخروطی 30213-XL","رولبرینگ","65 × 120 × 23 (B) · 24.75 (T)",65,120,23,"30213-XL","کاتالوگ فنی Schaeffler سری 302-XL","FAG",true,"https://www.schaeffler.com.au/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_241_de_en.pdf"],
 ["عمومی","رولبرینگ مخروطی 30214-XL","رولبرینگ","70 × 125 × 24 (B) · 26.25 (T)",70,125,24,"30214-XL","کاتالوگ فنی Schaeffler سری 302-XL","FAG",true,"https://www.schaeffler.com.au/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_241_de_en.pdf"]
 ];
-// Import open, source-attributed dimensional reference datasets.
-// Cache generation: 2026-12-23 dimensional-search repair.
-let bearingDatabaseLoaded=false;
-let oilSealDatabaseLoaded=false;
-let bearingRecordsAdded=0;
-let oilSealRowsAdded=0;
-function updateDatabaseCount(){
- const parts=[];
- if(bearingDatabaseLoaded)parts.push(bearingRecordsAdded+" رکورد استاندارد بلبرینگ");
- if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
- document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
-}
-fetch("./standard-bearing-sizes.json?v=4",{cache:"no-store"})
- .then(r=>{if(!r.ok)throw new Error("database download failed");return r.json()})
- .then(j=>{
-  const existing=new Set(data.map(x=>String(x[7]||"").toUpperCase()).filter(Boolean));
-  for(const p of (j.records||[])){
-   const code=String(p.designation||"").toUpperCase();
-   if(!code||existing.has(code))continue;
-   const t=String(p.type||"");
-   const kind=/thrust|axial/i.test(t)?"کف‌گرد":/roller|needle|taper|spherical|cylindrical/i.test(t)?"رولبرینگ":/pillow block/i.test(t)?"بلبرینگ یونیت":"بلبرینگ";
-   const asNumber=v=>(v===null||v===undefined||String(v).trim()==="")?null:(Number.isFinite(Number(v))?Number(v):null);
-   const d=asNumber(p.d_mm),D=asNumber(p.D_mm),B=asNumber([p.H_mm,p.T_mm,p.B_mm,p.C_mm].find(v=>v!==null&&v!==undefined&&String(v).trim()!==""));
-   if(d===null&&D===null&&B===null)continue;
-   const dims=[d,D,B].map(v=>v===null?"—":v).join(" × ");
-   data.push(["عمومی",kind+" استاندارد "+code,kind,dims,d,D,B,code,"بانک ابعادی استاندارد MyBearings · ISO/JIS · CC BY 4.0","",true,p.url||""]);
-   existing.add(code);
-   bearingRecordsAdded++;
-  }
-  bearingDatabaseLoaded=true;
-  updateDatabaseCount();
-  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
- })
- .catch(()=>{document.getElementById("count").textContent="بانک پایه فعال است؛ دریافت بانک استاندارد بلبرینگ ناموفق بود";});
-
-// Freely redistributable rotary oil-seal size list (928 source rows).
-fetch("./oil-seal-sizes.csv?v=4",{cache:"no-store"})
- .then(r=>{if(!r.ok)throw new Error("oil seal database download failed");return r.text()})
- .then(csv=>{
-  const seen=new Set(data.filter(x=>x[2]==="کاسه‌نمد"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
-  for(const line of csv.replace(/^\uFEFF/,"").split(/\r?\n/).slice(1)){
-   const cols=line.trim().split(",");
-   if(cols.length<3)continue;
-   const d=Number(cols[0]),D=Number(cols[1]),b=Number(cols[2]);
-   if(![d,D,b].every(Number.isFinite))continue;
-   const key=[d,D,b].join("|");
-   if(seen.has(key))continue;
-   seen.add(key);
-   data.push(["عمومی","کاسه‌نمد استاندارد "+d+" × "+D+" × "+b,"کاسه‌نمد",d+" × "+D+" × "+b,d,D,b,"","فهرست اندازه‌های رایگان Huafluoroseal · 928 ردیف منبع","Huafluoroseal",true,"https://huafluoroseal.com/support/downloads/"]);
-   oilSealRowsAdded++;
-  }
-  oilSealDatabaseLoaded=true;
-  updateDatabaseCount();
-  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
- })
- .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست کاسه‌نمد ناموفق بود";});
+// Core catalogue is embedded in this HTML file; no missing JSON/CSV downloads are required.
+document.getElementById("count").textContent=data.length+" پرونده در بانک · آماده استفاده آفلاین";
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
+
+data.forEach(row=>{while(row.length<12){row.push(row.length===10?false:"");}});
+const ADMIN_STORAGE_KEY="bankMidyaAdminRecordsV1";
+let localAdminRecords=[];
+try{const saved=JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY)||"[]");if(Array.isArray(saved))localAdminRecords=saved.filter(row=>Array.isArray(row)&&row.length>=12);}catch(e){}
+localAdminRecords.forEach(row=>data.push(row));
+function adminEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function persistAdminRecords(){try{localStorage.setItem(ADMIN_STORAGE_KEY,JSON.stringify(localAdminRecords));}catch(e){alert("ذخیره‌سازی مرورگر در دسترس نیست یا فضای آن پر شده است.");}}
+function renderAdminRecords(){
+ const list=document.getElementById("adminLocalList");document.getElementById("adminLocalCount").textContent=localAdminRecords.length+" رکورد";
+ if(!localAdminRecords.length){list.innerHTML='<div class="admin-empty">هنوز رکوردی از این پنل ثبت نشده است.</div>';return;}
+ list.innerHTML=localAdminRecords.map((row,i)=>'<div class="admin-row"><div><strong>'+adminEscape(row[1])+'</strong><small>'+adminEscape(row[0])+' · '+adminEscape(row[2])+' · '+adminEscape(row[3])+'</small></div><div><button type="button" class="del" data-local-delete="'+i+'">حذف</button></div></div>').join("");
+ list.querySelectorAll("[data-local-delete]").forEach(button=>button.addEventListener("click",()=>{
+  const index=Number(button.dataset.localDelete),row=localAdminRecords[index];localAdminRecords.splice(index,1);
+  const dataIndex=data.indexOf(row);if(dataIndex>=0)data.splice(dataIndex,1);
+  persistAdminRecords();renderAdminRecords();document.getElementById("count").textContent=data.length+" پرونده در بانک";
+ }));
+}
+function clearAdminForm(){["adminVehicle","adminName","adminDims","adminCode","adminBrand","adminSource"].forEach(id=>document.getElementById(id).value="");}
+document.getElementById("adminSave").addEventListener("click",()=>{
+ const vehicle=document.getElementById("adminVehicle").value.trim()||"عمومی",name=document.getElementById("adminName").value.trim(),kind=document.getElementById("adminKind").value,dims=document.getElementById("adminDims").value.trim(),code=document.getElementById("adminCode").value.trim(),brand=document.getElementById("adminBrand").value.trim(),source=document.getElementById("adminSource").value.trim()||"ثبت‌شده از پنل مدیریت محلی";
+ if(!name||!dims){alert("نام قطعه و ابعاد را وارد کن.");return;}
+ const numbers=norm(dims).match(/[0-9]+(?:\.[0-9]+)?/g)||[],d=numbers[0]?Number(numbers[0]):null,D=numbers[1]?Number(numbers[1]):null,B=numbers[2]?Number(numbers[2]):null;
+ const row=[vehicle,name,kind,dims,d,D,B,code,source,brand,false,""];localAdminRecords.push(row);data.push(row);persistAdminRecords();renderAdminRecords();document.getElementById("count").textContent=data.length+" پرونده در بانک";clearAdminForm();
+});
+document.getElementById("adminClear").addEventListener("click",clearAdminForm);
+document.getElementById("adminClose").addEventListener("click",()=>document.getElementById("adminPanel").classList.remove("open"));
+document.getElementById("adminMenuLink").addEventListener("click",()=>{document.getElementById("adminPanel").classList.add("open");setTimeout(()=>document.getElementById("adminPanel").scrollIntoView({behavior:"smooth",block:"start"}),0);});
+renderAdminRecords();
 const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/کاسه\s*نمد/g,"کاسه نمد").replace(/فرمون/g,"فرمان").replace(/میل\s*لنگ/g,"میل لنگ").replace(/پلوس\s*ها/g,"پلوس").replace(/[^a-z0-9\u0600-\u06ff. ]/g," ").replace(/\s+/g," ").trim();
 const num=id=>{let s=norm(document.getElementById(id)?.value??"").replace(/[٬,]/g,".").replace(/\s+/g,"");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
 let activeBearingKind="همه";
