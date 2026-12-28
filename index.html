@@ -209,6 +209,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @keyframes glow-pulse{0%,100%{opacity:.42;transform:scale(.94)}50%{opacity:.86;transform:scale(1.08)}}
 @media(max-width:600px){.web-search-btn{flex-basis:100%;order:3;min-width:0}.hero-visual:after{inset:14% 6%}}
 @media(prefers-reduced-motion:reduce){.bearing-hero-art,.bearing-tilt,.bearing-balls,.visual-glow,.hero-visual:after{animation:none!important}}
+
+/* Touch-and-spin bearing interaction */
+.hero-visual{touch-action:pan-y}
+.bearing-hero-art{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
+.hero-visual.is-dragging .bearing-tilt{animation:none!important;transform:rotate(var(--bearing-angle,0deg))}
+.hero-visual.is-dragging .bearing-balls{animation:none!important;transform:rotate(calc(var(--bearing-angle,0deg) * -1.35))}
+.spin-hint{position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border:1px solid #ff8b3a55;border-radius:30px;background:#0b1115cc;color:#ffd0ad;font:600 10px Vazirmatn;letter-spacing:.1px;pointer-events:none;transition:opacity .25s}
+.hero-visual.is-dragging .spin-hint{opacity:.35}
+@media(prefers-reduced-motion:reduce){.spin-hint{transition:none}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -283,6 +293,7 @@ function bankMidyaEnter(){
   </svg>
   <div class="floating-label label-top"><span></span> PRECISION ENGINEERING</div>
   <div class="floating-label label-bottom">BEARING <b>01</b> / 08</div>
+  <div class="spin-hint" id="bearingSpinHint">برای چرخاندن، لمس کن و بکش</div>
  </div>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
@@ -1072,4 +1083,65 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  updateStatus();
 })();
 
+
+/* Interactive bearing: drag with touch or mouse, then let it coast. */
+(function enableBearingSpin(){
+ const visual=document.querySelector(".hero-visual");
+ const svg=visual&&visual.querySelector(".bearing-hero-art");
+ if(!visual||!svg)return;
+ let angle=0,velocity=0,dragging=false,lastPointerAngle=0,lastTime=0,raf=0,manual=false;
+ const pointAngle=e=>{
+  const r=svg.getBoundingClientRect();
+  const x=(e.clientX-r.left)*440/r.width;
+  const y=(e.clientY-r.top)*360/r.height;
+  return Math.atan2(y-166,x-220)*180/Math.PI;
+ };
+ const normalize=d=>((d+540)%360)-180;
+ const paint=()=>svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+ const coast=()=>{
+  cancelAnimationFrame(raf);
+  const tick=()=>{
+   angle+=velocity;
+   velocity*=0.986;
+   paint();
+   if(Math.abs(velocity)>0.025)raf=requestAnimationFrame(tick);
+   else{velocity=0;raf=0;}
+  };
+  if(Math.abs(velocity)>0.025)raf=requestAnimationFrame(tick);
+ };
+ svg.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  manual=true;
+  cancelAnimationFrame(raf);
+  visual.classList.add("is-dragging");
+  dragging=true;
+  lastPointerAngle=pointAngle(e);
+  lastTime=performance.now();
+  svg.setPointerCapture(e.pointerId);
+  e.preventDefault();
+ });
+ svg.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const now=performance.now();
+  const current=pointAngle(e);
+  const delta=normalize(current-lastPointerAngle);
+  const dt=Math.max(8,now-lastTime);
+  angle+=delta;
+  velocity=Math.max(-38,Math.min(38,(delta/dt)*16));
+  lastPointerAngle=current;
+  lastTime=now;
+  paint();
+  e.preventDefault();
+ });
+ const release=e=>{
+  if(!dragging)return;
+  dragging=false;
+  try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}catch(_){}
+  coast();
+ };
+ svg.addEventListener("pointerup",release);
+ svg.addEventListener("pointercancel",release);
+ svg.addEventListener("lostpointercapture",()=>{if(dragging){dragging=false;coast();}});
+ svg.addEventListener("dragstart",e=>e.preventDefault());
+})();
 </script></body></html>
