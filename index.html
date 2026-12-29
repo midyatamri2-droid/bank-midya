@@ -968,7 +968,7 @@ function renderAIResult(data){
   ["کاربرد",Array.isArray(data.applications)?data.applications.join("، "):""],
   ["میزان اطمینان",data.confidence]
  ].filter(x=>String(x[1]||"").trim());
- root.innerHTML='<article class="web-result"><h3>'+esc(data.found?"نتیجه بررسی هوشمند":"تطبیق قطعی پیدا نشد")+'</h3><div class="meta">'+rows.map(x=>'<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>').join("")+'</div><p>'+esc(data.explanation||"")+'</p>'+(links?'<p><b>منابع:</b> '+links+'</p>':'<p>منبع قابل استناد در خروجی دریافت نشد.</p>')+'<span class="flag">پیشنهاد هوش مصنوعی — نیازمند تأیید</span></article>';
+ root.innerHTML='<article class="web-result"><h3>'+esc(data.status==="web_search"?"نتایج جستجوی اینترنتی":(data.found?"نتیجه بررسی هوشمند":"تطبیق قطعی پیدا نشد"))+'</h3><div class="meta">'+rows.map(x=>'<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>').join("")+'</div><p>'+esc(data.explanation||"")+'</p>'+(links?'<p><b>منابع:</b> '+links+'</p>':'<p>منبع قابل استناد در خروجی دریافت نشد.</p>')+'<span class="flag">پیشنهاد هوش مصنوعی — نیازمند تأیید</span></article>';
 }
 async function requestPartsAI(mode,raw){
  const cfg=window.BANK_MIDYA_AI||{};
@@ -981,7 +981,7 @@ async function requestPartsAI(mode,raw){
  const payload=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(payload.error||"سرویس هوش مصنوعی پاسخ نداد.");
  renderAIResult(payload);
- document.getElementById("webResultsStatus").textContent=payload.found?"پاسخ هوشمند برای «"+raw+"» آماده شد. این پاسخ هنوز تأیید نشده است.":"برای «"+raw+"» تطبیق قطعی پیدا نشد؛ نتیجه را با احتیاط بررسی کن.";
+ document.getElementById("webResultsStatus").textContent=payload.status==="web_search"?"نتایج اینترنتی برای «"+raw+"» دریافت شد؛ این نتایج تشخیص قطعی نیستند.":(payload.found?"پاسخ هوشمند برای «"+raw+"» آماده شد. این پاسخ هنوز تأیید نشده است.":"برای «"+raw+"» تطبیق قطعی پیدا نشد؛ نتیجه را با احتیاط بررسی کن.");
  return true;
 }
 async function openPartsWebSearch(mode){
