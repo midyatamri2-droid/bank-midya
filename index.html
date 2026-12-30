@@ -1030,7 +1030,7 @@ async function searchCentralTextCatalog(mode,raw){
  const requestId=++centralTextRequest;
  const cfg=window.BANK_MIDYA_AI||{};
  const root=document.getElementById("results");
- if(!cfg.endpoint||!cfg.anonKey||!root)return;
+ if(String(raw||"").trim().length<2||!cfg.endpoint||!cfg.anonKey||!root)return;
  const loading=document.createElement("div");
  loading.className="empty central-text-loading";
  loading.textContent="در حال جستجو در بانک مرکزی و منابع اینترنتی…";
@@ -1220,7 +1220,7 @@ document.getElementById("codeWeb").onclick=()=>openPartsWebSearch("code");
 document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
 document.getElementById("partSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("partQuery").value);searchPart()};
 document.getElementById("partQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchPart()});
-document.getElementById("partReset").onclick=()=>{document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
+document.getElementById("partReset").onclick=()=>{centralTextRequest++;document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
 document.getElementById("reset").onclick=()=>{dimensionCatalogRequest++;["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("dimensionCount").textContent="پس از جستجو نمایش داده می‌شود";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div>'};
 
 
