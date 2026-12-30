@@ -314,12 +314,12 @@ function bankMidyaEnter(){
 </section>
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>مرکز جستجوی بانک میدیا</b><small>سه مسیر مستقل برای پیدا کردن قطعه</small></div>
- <div class="search-modes">
-  <button class="mode active" data-mode="dimension" type="button">⌖ جستجوی ابعادی</button>
-  <button class="mode" data-mode="code" type="button">⌕ جستجوی کد و نوشته</button>
-  <button class="mode" data-mode="part" type="button">▦ جستجوی نام قطعه و خودرو</button>
+ <div class="search-modes" aria-label="انتخاب نوع جستجو">
+  <button class="mode" data-mode="dimension" type="button" aria-expanded="false" aria-controls="dimensionPanel">⌖ جستجوی ابعادی</button>
+  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel">⌕ جستجوی کد و نوشته</button>
+  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel">▦ جستجوی نام قطعه و خودرو</button>
  </div>
- <div class="mode-panel active" id="dimensionPanel">
+ <div class="mode-panel" id="dimensionPanel">
   <div class="type-tabs" id="bearingTypes">
    <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
    <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
@@ -856,10 +856,20 @@ const normText=s=>norm(s).replace(/[\u200c\s_-]+/g," ").replace(/کاسه\s*نم
 const num=id=>{let s=norm(document.getElementById(id)?.value??"").replace(/[٬,]/g,".").replace(/\s+/g,"");if(/^\d+\/\d+$/.test(s))s=s.replace("/",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)?n:NaN};
 let activeBearingKind="همه";
 const modeButtons=[...document.querySelectorAll(".mode")];
+const modePanels=[...document.querySelectorAll(".mode-panel")];
 modeButtons.forEach(btn=>btn.addEventListener("click",()=>{
- modeButtons.forEach(x=>x.classList.toggle("active",x===btn));
- document.querySelectorAll(".mode-panel").forEach(x=>x.classList.remove("active"));
- document.getElementById(({dimension:"dimensionPanel",code:"codePanel",part:"partPanel"})[btn.dataset.mode]).classList.add("active");
+ const wasOpen=btn.classList.contains("active");
+ modeButtons.forEach(x=>{
+  x.classList.remove("active");
+  x.setAttribute("aria-expanded","false");
+ });
+ modePanels.forEach(x=>x.classList.remove("active"));
+ if(!wasOpen){
+  btn.classList.add("active");
+  btn.setAttribute("aria-expanded","true");
+  const panelId=({dimension:"dimensionPanel",code:"codePanel",part:"partPanel"})[btn.dataset.mode];
+  document.getElementById(panelId)?.classList.add("active");
+ }
 }));
 document.querySelectorAll(".type-tab").forEach(btn=>btn.addEventListener("click",()=>{
  activeBearingKind=btn.dataset.kind;
