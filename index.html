@@ -929,6 +929,43 @@ function showSearchRows(hits,label){
  out.innerHTML=hits.length?hits.map(card).join(""):'<div class="empty">موردی در اطلاعات فعلی بانک پیدا نشد. ممکن است این قطعه هنوز به بانک اضافه نشده باشد.</div>';
  out.scrollIntoView({behavior:"smooth",block:"start"});
 }
+let dimensionCatalogRequest=0;
+async function searchCentralDimensionCatalog(vals){
+ const requestId=++dimensionCatalogRequest;
+ const cfg=window.BANK_MIDYA_AI||{};
+ if(!cfg.endpoint||!cfg.anonKey)return;
+ const partType=activeBearingKind==="همه"?null:(activeBearingKind==="کف‌گرد"?"بلبرینگ کف‌گرد":activeBearingKind);
+ const raw=vals.map(v=>v===null?"":String(v)).join(" × ");
+ const box=document.getElementById("dimensionResults");
+ const loading=document.createElement("div");loading.className="empty";loading.textContent="در حال جستجو در بانک مرکزی اطلاعات…";box.appendChild(loading);
+ try{
+  const response=await fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.anonKey,"Authorization":"Bearer "+cfg.anonKey},body:JSON.stringify({query:raw,mode:"dimension",part_type:partType,catalog_only:true,dimensions:{inner:vals[0],outer:vals[1],width:vals[2]}})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||"پاسخ بانک مرکزی دریافت نشد.");
+  if(requestId!==dimensionCatalogRequest)return;
+  loading.remove();
+  const rows=Array.isArray(payload.matches)?payload.matches:[];
+  const section=document.createElement("section");section.className="central-catalog-results";section.style.marginTop="18px";
+  const heading=document.createElement("div");heading.className="sh";heading.innerHTML="<b>نتایج بانک مرکزی اطلاعات</b><small>"+rows.length+" رکورد تأییدشده</small>";section.appendChild(heading);
+  const list=document.createElement("div");list.className="cards";
+  if(rows.length){
+   list.innerHTML=rows.map(r=>{
+    const title=adminEscape(r.part_code||r.part_name||"بدون کد");
+    const source=adminEscape(r.source_name||"بانک میدیا");
+    const dims=adminEscape(r.dimensions_text||[r.inner_diameter,r.outer_diameter,r.width].filter(v=>v!==null&&v!==undefined).join(" × "));
+    const url=String(r.source_url||"").startsWith("https://")?'<a href="'+adminEscape(r.source_url)+'" target="_blank" rel="noopener">مشاهده منبع</a>':"";
+    return '<article class="item"><div><h3>'+title+'</h3><div class="meta">'+adminEscape(r.part_name||"")+' · '+adminEscape(r.part_type||"")+'<br>برند: '+adminEscape(r.brand||"عمومی / استاندارد")+' · منبع: '+source+(url?' · '+url:"")+'</div><span class="flag verified">تأییدشده در بانک · ابعاد استاندارد</span></div><div class="measure">'+dims+'</div></article>';
+   }).join("");
+  }else{
+   list.innerHTML='<div class="empty">در این گروه و با این ابعاد، رکورد تأییدشده‌ای در بانک مرکزی پیدا نشد.</div>';
+  }
+  section.appendChild(list);box.appendChild(section);
+ }catch(error){
+  if(requestId!==dimensionCatalogRequest)return;
+  loading.textContent="جستجوی بانک مرکزی موقتاً ناموفق بود؛ نتایج محلی همچنان نمایش داده می‌شوند.";
+  console.error("Bank Midya central dimension search:",error);
+ }
+}
 function run(){
  document.getElementById("vehiclePanel")?.classList.remove("open");
  const vals=[num("d"),num("D"),num("b")];
@@ -954,6 +991,7 @@ function run(){
  document.getElementById("dimensionCount").textContent=hits.length+" نتیجه · "+exact.length+" دقیق · "+similar.length+" مشابه";
  const card=({x,near,diffs})=>{const designation=(String(x[7]||"")+" "+String(x[1]||"")).match(/\b\d{3,5}[A-Z]?\b/i);const heading=designation?designation[0]:x[1];const url=String(x[11]||"").startsWith("https://")?x[11]:"";return '<article class="item"><div><h3>'+adminEscape(heading)+'</h3><div class="meta">'+adminEscape(x[1])+' · '+adminEscape(x[0])+' · '+adminEscape(x[2])+'<br>شماره فنی: '+adminEscape(x[7]||"درج نشده")+' · منبع: '+adminEscape(x[8])+(url?' · <a href="'+adminEscape(url)+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+(diffs.length?'<br>'+adminEscape(diffs.join(' · ')):'')+'</div><span class="flag '+(!near&&x[10]?'verified':'')+'">'+(near?'تطبیق نزدیک':'تطبیق دقیق')+' · '+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+adminEscape(x[3])+'</div></article>';};
  document.getElementById("dimensionResults").innerHTML=hits.length?(exact.length?'<div class="sh"><b>نتایج دقیق</b><small>'+exact.length+' مورد</small></div>'+exact.map(card).join(""):'')+(similar.length?'<div class="sh" style="margin-top:20px"><b>ابعاد نزدیک</b><small>حداکثر اختلاف هر بُعد: ۰٫۵ میلی‌متر</small></div>'+similar.map(card).join(""):''):'<div class="empty">در این گروه با این ابعاد نتیجه‌ای پیدا نشد.</div>';
+ searchCentralDimensionCatalog(vals);
 }
 function searchCode(){
  const raw=document.getElementById("codeQuery").value.trim(),q=normText(raw);
