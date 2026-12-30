@@ -1,0 +1,1 @@
+drop function if exists public.search_web_ddg(text);
