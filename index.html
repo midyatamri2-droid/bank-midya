@@ -1285,6 +1285,7 @@ async function requestPartsAI(mode,raw){
   body:JSON.stringify({query:raw,mode})
  });
  const payload=await response.json().catch(()=>({}));
+ if(payload.status==="web_search_unavailable")return false;
  if(!response.ok)throw new Error(payload.error||"سرویس هوش مصنوعی پاسخ نداد.");
  renderAIResult(payload);
  document.getElementById("webResultsStatus").textContent=payload.status==="web_search"?"نتایج اینترنتی برای «"+raw+"» دریافت شد؛ این نتایج تشخیص قطعی نیستند.":(payload.found?"پاسخ هوشمند برای «"+raw+"» آماده شد. این پاسخ هنوز تأیید نشده است.":"برای «"+raw+"» تطبیق قطعی پیدا نشد؛ نتیجه را با احتیاط بررسی کن.");
