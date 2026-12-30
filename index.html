@@ -268,6 +268,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .catalog-copy{display:grid;gap:5px;min-width:0}.catalog-copy b{font-size:12px}.catalog-copy small{font-size:10px;line-height:1.8;color:#aab5ba}.catalog-copy em{font-size:10px;font-style:normal;color:#ffad75;font-weight:800;margin-top:3px}
 .catalog-integration-note{margin-top:13px;padding:10px 12px;border:1px solid #ff9a4e40;background:#ff74170c;border-radius:10px;color:#c5cdd1;font-size:10px;line-height:1.9}.catalog-integration-note b{color:#ffb27e}
 @media(max-width:650px){.global-catalogs{padding:14px}.global-catalogs-head{display:block}.catalog-status{display:inline-block;margin-top:10px}.global-catalog-grid{grid-template-columns:1fr}.global-catalog-card{padding:12px}}
+
+/* Practical workshop tools: detail sheets, favorites, compare and recent queries */
+.workbench{max-width:1050px;margin:18px auto 28px;display:grid;gap:12px}
+.workbench-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.workbench-stat,.workbench-panel{border:1px solid rgba(164,181,190,.2);border-radius:14px;background:linear-gradient(145deg,rgba(29,40,46,.94),rgba(12,18,22,.97));padding:14px}
+.workbench-stat b{display:block;color:#ffad75;font-size:23px;line-height:1.4}.workbench-stat small{color:#aab5ba;font-size:10px}
+.workbench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.workbench-panel h3{margin:0 0 10px;font-size:12px}.workbench-list{display:grid;gap:7px}.workbench-entry{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;background:#ffffff08;border:1px solid #ffffff12;font-size:10px}.workbench-entry button{border:1px solid #ff741755;background:#ff741711;color:#ffb27e;border-radius:7px;padding:5px 8px;font:inherit;cursor:pointer;white-space:nowrap}
+.result-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.result-actions button{border:1px solid #ffffff25;background:#ffffff08;color:#dce4e8;border-radius:8px;padding:6px 9px;font:10px Vazirmatn;cursor:pointer}.result-actions button.is-saved{color:#ffb27e;border-color:#ff7417;background:#ff74171a}
+.part-detail{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;background:#030608d9;backdrop-filter:blur(8px)}.part-detail.open{display:grid}.part-detail-card{width:min(100%,560px);max-height:85vh;overflow:auto;border:1px solid #63727a;border-radius:18px;padding:20px;background:linear-gradient(145deg,#253139,#0d1418);box-shadow:0 25px 90px #000b}.part-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.part-detail-head h2{margin:0;color:#ffad75;font-size:22px}.part-detail-close{border:1px solid #ffffff30;background:#ffffff0b;color:#fff;border-radius:8px;padding:7px 10px;font:12px Vazirmatn}.part-detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.part-detail-specs div{padding:10px;border:1px solid #ffffff16;background:#ffffff08;border-radius:9px}.part-detail-specs small{display:block;color:#9eabb2;font-size:10px}.part-detail-specs b{font-size:12px;overflow-wrap:anywhere}.part-detail-note{font-size:11px;color:#b9c4c9;line-height:2}
+.compare-output{margin-top:10px;padding:10px;border:1px solid #ff741744;border-radius:10px;background:#ff74170c;font-size:10px;line-height:2;overflow-wrap:anywhere}
+@media(max-width:700px){.workbench-grid{grid-template-columns:1fr}.workbench-stats{gap:6px}.workbench-stat{padding:10px 8px}.workbench-stat b{font-size:19px}.workbench-stat small{font-size:9px}.part-detail-specs{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -385,7 +397,23 @@ function bankMidyaEnter(){
  </div>
 </section>
 
-<section class="admin-panel" id="adminPanel" aria-label="پنل مدیریت بانک">
+
+<section class="workbench" id="workbench" aria-label="ابزارهای سریع بانک">
+ <div class="workbench-stats">
+  <div class="workbench-stat"><b id="localTotal">—</b><small>رکورد در کاتالوگ محلی این نسخه</small></div>
+  <div class="workbench-stat"><b id="localVerified">—</b><small>رکورد دارای نشان منبع</small></div>
+  <div class="workbench-stat"><b id="localVehicles">—</b><small>عنوان خودرو در اطلاعات محلی</small></div>
+ </div>
+ <div class="workbench-grid">
+  <section class="workbench-panel"><h3>جستجوهای اخیر</h3><div class="workbench-list" id="recentSearchList"><div class="meta">هنوز جستجویی ثبت نشده است.</div></div></section>
+  <section class="workbench-panel"><h3>قطعات ذخیره‌شده</h3><div class="workbench-list" id="favoriteList"><div class="meta">با انتخاب «ذخیره» کنار نتیجه، قطعه اینجا می‌آید.</div></div></section>
+  <section class="workbench-panel"><h3>مقایسه قطعات</h3><div class="workbench-list" id="compareList"><div class="meta">تا ۳ قطعه را برای مقایسه انتخاب کن.</div></div><div id="compareOutput"></div></section>
+ </div>
+</section>
+<div class="part-detail" id="partDetail" role="dialog" aria-modal="true" aria-labelledby="partDetailTitle">
+ <article class="part-detail-card"><div class="part-detail-head"><h2 id="partDetailTitle">مشخصات قطعه</h2><button class="part-detail-close" id="partDetailClose" type="button">بستن ×</button></div><div class="part-detail-specs" id="partDetailSpecs"></div><p class="part-detail-note" id="partDetailNote"></p></article>
+</div>
+\n<section class="admin-panel" id="adminPanel" aria-label="پنل مدیریت بانک">
 <div class="admin-head"><h2>پنل مدیریت بانک میدیا</h2><button class="web-results-close" id="adminClose" type="button">بستن ×</button></div>
 <p class="admin-sub">ثبت اطلاعات تکمیلی و مدیریت رکوردهای افزوده‌شده از همین دستگاه.</p>
 <div class="admin-warning">این نسخه روی GitHub Pages اجرا می‌شود؛ رکوردهای جدید در حافظهٔ همین مرورگر ذخیره می‌شوند و بین دستگاه‌ها همگام‌سازی نمی‌شوند. این پنل ورود امن مدیریتیِ سمت سرور ندارد.</div>
@@ -925,7 +953,7 @@ function showSearchRows(hits,label){
  document.getElementById("vehiclePanel")?.classList.remove("open");
  const out=document.getElementById("results");
  document.getElementById("count").textContent=hits.length+" نتیجه در "+label;
- const card=x=>{const url=String(x[11]||"").startsWith("https://")?x[11]:"";return '<article class="item"><div><h3>'+adminEscape(x[1])+'</h3><div class="meta">'+adminEscape(x[0])+' · '+adminEscape(x[2])+'<br>شماره فنی: '+adminEscape(x[7]||"درج نشده")+' · منبع: '+adminEscape(x[8])+(url?' · <a href="'+adminEscape(url)+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'دارای منبع داده':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+adminEscape(x[3])+'</div></article>';};
+ const card=x=>{const idx=data.indexOf(x),url=String(x[11]||"").startsWith("https://")?x[11]:"";return '<article class="item"><div><h3>'+adminEscape(x[1])+'</h3><div class="meta">'+adminEscape(x[0])+' · '+adminEscape(x[2])+'<br>شماره فنی: '+adminEscape(x[7]||"درج نشده")+' · منبع: '+adminEscape(x[8])+(url?' · <a href="'+adminEscape(url)+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+'</div><span class="flag '+(x[10]?'verified':'')+'">'+(x[10]?'دارای منبع داده':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span><div class="result-actions"><button type="button" data-detail="'+idx+'">مشخصات کامل</button><button type="button" data-favorite="'+idx+'">☆ ذخیره</button><button type="button" data-compare="'+idx+'">＋ مقایسه</button></div></div><div class="measure">'+adminEscape(x[3])+'</div></article>';};
  out.innerHTML=hits.length?hits.map(card).join(""):'<div class="empty">موردی در اطلاعات فعلی بانک پیدا نشد. ممکن است این قطعه هنوز به بانک اضافه نشده باشد.</div>';
  out.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -989,7 +1017,7 @@ function run(){
  },[]).sort((a,b)=>{const priority=h=>/\b6303\b/i.test(String(h.x[7]||"")+" "+String(h.x[1]||""))?0:1;return priority(a)-priority(b)||(a.near-b.near)||(a.total-b.total)});
  const exact=hits.filter(h=>!h.near),similar=hits.filter(h=>h.near);
  document.getElementById("dimensionCount").textContent=hits.length+" نتیجه · "+exact.length+" دقیق · "+similar.length+" مشابه";
- const card=({x,near,diffs})=>{const designation=(String(x[7]||"")+" "+String(x[1]||"")).match(/\b\d{3,5}[A-Z]?\b/i);const heading=designation?designation[0]:x[1];const url=String(x[11]||"").startsWith("https://")?x[11]:"";return '<article class="item"><div><h3>'+adminEscape(heading)+'</h3><div class="meta">'+adminEscape(x[1])+' · '+adminEscape(x[0])+' · '+adminEscape(x[2])+'<br>شماره فنی: '+adminEscape(x[7]||"درج نشده")+' · منبع: '+adminEscape(x[8])+(url?' · <a href="'+adminEscape(url)+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+(diffs.length?'<br>'+adminEscape(diffs.join(' · ')):'')+'</div><span class="flag '+(!near&&x[10]?'verified':'')+'">'+(near?'تطبیق نزدیک':'تطبیق دقیق')+' · '+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span></div><div class="measure">'+adminEscape(x[3])+'</div></article>';};
+ const card=({x,near,diffs})=>{const idx=data.indexOf(x),designation=(String(x[7]||"")+" "+String(x[1]||"")).match(/\b\d{3,5}[A-Z]?\b/i);const heading=designation?designation[0]:x[1];const url=String(x[11]||"").startsWith("https://")?x[11]:"";return '<article class="item"><div><h3>'+adminEscape(heading)+'</h3><div class="meta">'+adminEscape(x[1])+' · '+adminEscape(x[0])+' · '+adminEscape(x[2])+'<br>شماره فنی: '+adminEscape(x[7]||"درج نشده")+' · منبع: '+adminEscape(x[8])+(url?' · <a href="'+adminEscape(url)+'" target="_blank" rel="noopener">مشاهده کاتالوگ</a>':'')+(diffs.length?'<br>'+adminEscape(diffs.join(' · ')):'')+'</div><span class="flag '+(!near&&x[10]?'verified':'')+'">'+(near?'تطبیق نزدیک':'تطبیق دقیق')+' · '+(x[10]?'دارای منبع کاتالوگ':'ثبت‌شده؛ نیازمند بررسی منبع')+'</span><div class="result-actions"><button type="button" data-detail="'+idx+'">مشخصات کامل</button><button type="button" data-favorite="'+idx+'">☆ ذخیره</button><button type="button" data-compare="'+idx+'">＋ مقایسه</button></div></div><div class="measure">'+adminEscape(x[3])+'</div></article>';};
  document.getElementById("dimensionResults").innerHTML=hits.length?(exact.length?'<div class="sh"><b>نتایج دقیق</b><small>'+exact.length+' مورد</small></div>'+exact.map(card).join(""):'')+(similar.length?'<div class="sh" style="margin-top:20px"><b>ابعاد نزدیک</b><small>حداکثر اختلاف هر بُعد: ۰٫۵ میلی‌متر</small></div>'+similar.map(card).join(""):''):'<div class="empty">در این گروه با این ابعاد نتیجه‌ای پیدا نشد.</div>';
  searchCentralDimensionCatalog(vals);
 }
@@ -1016,10 +1044,10 @@ function searchPart(){
  }
 }
 document.getElementById("search").type="button";
-document.getElementById("search").addEventListener("click",run);
+document.getElementById("search").addEventListener("click",()=>{window.bankMidyaRememberSearch?.(["d","D","b"].map(id=>document.getElementById(id).value).filter(Boolean).join(" × "));run()});
 document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
-document.getElementById("codeSearch").onclick=searchCode;
+document.getElementById("codeSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("codeQuery").value);searchCode()};
 document.getElementById("codeReset").onclick=()=>{document.getElementById("codeQuery").value="";document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>'};
 document.getElementById("codeQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchCode()});
 
@@ -1116,7 +1144,7 @@ async function openPartsWebSearch(mode){
 document.getElementById("webResultsClose").onclick=()=>document.getElementById("webResultsPanel").classList.remove("open");
 document.getElementById("codeWeb").onclick=()=>openPartsWebSearch("code");
 document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
-document.getElementById("partSearch").onclick=searchPart;
+document.getElementById("partSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("partQuery").value);searchPart()};
 document.getElementById("partQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchPart()});
 document.getElementById("partReset").onclick=()=>{document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
 document.getElementById("reset").onclick=()=>{["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("dimensionCount").textContent="پس از جستجو نمایش داده می‌شود";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div>'};
@@ -1338,5 +1366,44 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  svg.addEventListener("lostpointercapture",()=>{if(dragging){dragging=false;pointerId=null;visual.classList.remove("is-dragging")}});
  svg.addEventListener("dragstart",e=>e.preventDefault());
  start();
+})();
+
+/* Local user tools: recent searches, favorites, compare and technical detail sheet */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch(_){return fallback}};
+ let favorites=safeRead("bankMidyaFavorites",[]),recent=safeRead("bankMidyaRecent",[]),compare=[];
+ const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}};
+ const uniqueVehicles=[...new Set(data.map(x=>x[0]).filter(x=>x&&x!=="عمومی"))];
+ $("localTotal").textContent=data.length.toLocaleString("fa-IR");
+ $("localVerified").textContent=data.filter(x=>x[10]===true).length.toLocaleString("fa-IR");
+ $("localVehicles").textContent=uniqueVehicles.length.toLocaleString("fa-IR");
+ const rowButton=(label,idx,action)=>'<div class="workbench-entry"><span>'+adminEscape(label)+'</span><button type="button" data-'+action+'="'+idx+'">بازکردن</button></div>';
+ function renderTools(){
+  $("recentSearchList").innerHTML=recent.length?recent.map((q,i)=>rowButton(q,i,"recent")).join(""):'<div class="meta">هنوز جستجویی ثبت نشده است.</div>';
+  $("favoriteList").innerHTML=favorites.length?favorites.map(i=>data[i]?rowButton(data[i][1],i,"detail"): "").join(""):'<div class="meta">با انتخاب «ذخیره» کنار نتیجه، قطعه اینجا می‌آید.</div>';
+  $("compareList").innerHTML=compare.length?compare.map(i=>data[i]?'<div class="workbench-entry"><span>'+adminEscape(data[i][1])+'</span><button type="button" data-remove-compare="'+i+'">حذف</button></div>':"").join(""):'<div class="meta">تا ۳ قطعه را برای مقایسه انتخاب کن.</div>';
+  $("compareOutput").innerHTML=compare.length>1?'<div class="compare-output">'+compare.map(i=>{const x=data[i];return '<b>'+adminEscape(x[7]||x[1])+'</b> · '+adminEscape(x[3])+' · '+adminEscape(x[2]);}).join("<br>")+'</div>':"";
+ }
+ window.bankMidyaRememberSearch=q=>{const v=String(q||"").trim();if(!v)return;recent=[v,...recent.filter(x=>x!==v)].slice(0,6);save("bankMidyaRecent",recent);renderTools()};
+ function showDetail(i){
+  const x=data[i];if(!x)return;
+  $("partDetailTitle").textContent=x[7]||x[1];
+  const fields=[["نام قطعه",x[1]],["خودرو / گروه",x[0]],["نوع قطعه",x[2]],["کد فنی",x[7]||"ثبت نشده"],["ابعاد",x[3]],["برند",x[9]||"ثبت نشده"],["منبع",x[8]||"نامشخص"],["وضعیت",x[10]?"دارای نشان منبع":"نیازمند بررسی"]];
+  $("partDetailSpecs").innerHTML=fields.map(([k,v])=>'<div><small>'+adminEscape(k)+'</small><b>'+adminEscape(v)+'</b></div>').join("");
+  $("partDetailNote").textContent="این شناسنامه فقط اطلاعات ثبت‌شده در بانک را نمایش می‌دهد؛ ابعاد یا کاربرد ناموجود از روی حدس تکمیل نشده است.";
+  $("partDetail").classList.add("open");
+ }
+ $("partDetailClose").addEventListener("click",()=>$("partDetail").classList.remove("open"));
+ $("partDetail").addEventListener("click",e=>{if(e.target===$("partDetail"))$("partDetail").classList.remove("open")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("partDetail").classList.remove("open")});
+ document.addEventListener("click",e=>{
+  const detail=e.target.closest("[data-detail]");if(detail){showDetail(Number(detail.dataset.detail));return}
+  const fav=e.target.closest("[data-favorite]");if(fav){const i=Number(fav.dataset.favorite);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];save("bankMidyaFavorites",favorites);fav.classList.toggle("is-saved",favorites.includes(i));fav.textContent=favorites.includes(i)?"★ ذخیره شد":"☆ ذخیره";renderTools();return}
+  const cmp=e.target.closest("[data-compare]");if(cmp){const i=Number(cmp.dataset.compare);if(compare.includes(i))compare=compare.filter(x=>x!==i);else if(compare.length<3)compare.push(i);else{$("compareOutput").textContent="برای مقایسه هم‌زمان حداکثر ۳ قطعه انتخاب می‌شود.";return}renderTools();return}
+  const rem=e.target.closest("[data-remove-compare]");if(rem){compare=compare.filter(x=>x!==Number(rem.dataset.removeCompare));renderTools();return}
+  const rec=e.target.closest("[data-recent]");if(rec){const q=recent[Number(rec.dataset.recent)];if(!q)return;$("partQuery").value=q;$("codeQuery").value=q;searchPart();return}
+ });
+ renderTools();
 })();
 </script></body></html>
