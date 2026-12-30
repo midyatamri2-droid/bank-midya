@@ -22,11 +22,11 @@ with source as (
   returning id
 ),
 response as (
-  select replace(replace((extensions.http_get('https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oil-seal-sizes-1.csv')).content, chr(65279), ''), E'\\r','') as csv
+  select replace(replace((extensions.http_get('https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oil-seal-sizes-1.csv')).content, chr(65279), ''), E'\r','') as csv
 ),
 lines as (
   select line from response
-  cross join lateral regexp_split_to_table(csv,E'\\n') with ordinality as x(line,ord)
+  cross join lateral regexp_split_to_table(csv,E'\n') with ordinality as x(line,ord)
   where ord>1 and trim(line)<>''
 ),
 parsed as (
