@@ -16,6 +16,11 @@
 #visitorBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:10px 13px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#c7d0d4;font-size:11px}
 #visitorBar button{background:transparent;color:#ffad75;border:1px solid #ff6a0050;border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
 
+/* Vehicle brand marks */
+.vehicle-car{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px}
+.vehicle-brand-mark{width:27px;height:27px;flex:0 0 27px;display:inline-grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#eef2f4,#9ba9b0);color:#152027;font:900 8px Arial,sans-serif;overflow:hidden}
+.vehicle-brand-mark img{width:21px;height:21px;object-fit:contain;display:block}
+.vehicle-brand-fallback{font-size:8px;font-weight:900;letter-spacing:-.4px}
 /* Vehicle database panel */
 .vehicle-entry{max-width:900px;margin:18px auto 28px}.vehicle-toggle{width:100%;background:linear-gradient(135deg,#303a40,#141a1e);border:1px solid #68757b80;color:#fff;border-radius:14px;padding:15px 18px;font:800 14px Vazirmatn;cursor:pointer;box-shadow:0 12px 30px #0006}.vehicle-panel{display:none;margin-top:12px;padding:18px;background:linear-gradient(145deg,#252d32,#111619);border:1px solid #68757b70;border-radius:18px}.vehicle-panel.open{display:block}.vehicle-cars,.vehicle-cats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.vehicle-car,.vehicle-cat{border:1px solid #59656b;background:#0b0f11;color:#e8edef;border-radius:10px;padding:10px 15px;font:700 12px Vazirmatn;cursor:pointer}.vehicle-car.active,.vehicle-cat.active{border-color:var(--orange);background:#ff6a001b;color:#ffb27e}.vehicle-search{display:flex;gap:9px;margin:14px 0}.vehicle-search input{flex:1;min-width:0;background:#0b0f11;border:1px solid #424c52;border-radius:11px;padding:12px;color:#fff;font:14px Vazirmatn;outline:0}.vehicle-search input:focus{border-color:var(--orange)}.vehicle-note{font-size:11px;color:#aab5ba;line-height:1.9}.vehicle-results{display:grid;gap:9px;margin-top:12px}
 
@@ -379,7 +384,7 @@ function bankMidyaEnter(){
 <div class="admin-actions"><button class="btn go" id="adminSave" type="button">ذخیره رکورد</button><button class="btn clear" id="adminClear" type="button">پاک کردن فرم</button></div>
 <div class="sh"><b>رکوردهای افزوده‌شده از این دستگاه</b><small id="adminLocalCount">۰ رکورد</small></div>
 <div class="admin-list" id="adminLocalList"><div class="admin-empty">هنوز رکوردی از این پنل ثبت نشده است.</div></div></section>
-<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button">▦ بانک خودروها <span style="float:left;color:#ffad75">−</span></button><div class="vehicle-panel open" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
+<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button" aria-expanded="false" aria-controls="vehiclePanel">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
 
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section>
 
@@ -1055,7 +1060,7 @@ document.getElementById("reset").onclick=()=>{["d","D","b"].forEach(id=>document
 
 // Vehicle-specific catalog and search
 const vehiclePanel=document.getElementById("vehiclePanel");
-document.getElementById("vehicleToggle").addEventListener("click",()=>{vehiclePanel.classList.toggle("open");document.getElementById("vehicleToggle").querySelector("span").textContent=vehiclePanel.classList.contains("open")?"−":"＋"});
+document.getElementById("vehicleToggle").addEventListener("click",()=>{const open=vehiclePanel.classList.toggle("open");const toggle=document.getElementById("vehicleToggle");toggle.querySelector("span").textContent=open?"−":"＋";toggle.setAttribute("aria-expanded",String(open));});
 const hyundaiVehicleCatalog=[
  {name:"هیوندای توسان",detail:"نسل‌ها: JM · LM / ix35 · TL · NX4. سال و موتور هر خودرو باید هنگام تطبیق قطعه مشخص شود. منبع معرفی مدل‌های بازار ایران: KoreaStor؛ مرجع قطعات اصلی: Hyundai Mobis WPC."},
  {name:"هیوندای سانتافه",detail:"نسل‌ها: CM · DM · TM · MX5. قطعات هر نسل و موتور جداگانه بررسی می‌شوند؛ منبع معرفی مدل‌های بازار ایران: KoreaStor؛ مرجع قطعات اصلی: Hyundai Mobis WPC."},
@@ -1066,8 +1071,30 @@ const hyundaiVehicleCatalog=[
 const vehicleNames=[...new Set(data.map(x=>x[0]).filter(x=>x!=="عمومی"))];
 let activeVehicle="",activeVehicleKind="";
 const vehicleCars=document.getElementById("vehicleCars");
-vehicleNames.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="vehicle-car";b.textContent=name;b.addEventListener("click",()=>selectVehicle(name,b));vehicleCars.appendChild(b)});
-hyundaiVehicleCatalog.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="vehicle-car";b.textContent=item.name;b.addEventListener("click",()=>selectVehicle(item.name,b,item.detail));vehicleCars.appendChild(b)});
+const vehicleBrandInfo=[
+ {key:"peugeot",label:"PEUGEOT",url:"https://cdn.simpleicons.org/peugeot/17232a",test:/پژو/},
+ {key:"renault",label:"RENAULT",url:"https://cdn.simpleicons.org/renault/17232a",test:/رنو/},
+ {key:"saipa",label:"SAIPA",url:"",test:/پراید|تیبا/},
+ {key:"ikco",label:"IKCO",url:"",test:/سمند|پیکان|آریسان|روا|آردی|دنا|رانا/},
+ {key:"citroen",label:"CITROËN",url:"https://cdn.simpleicons.org/citroen/17232a",test:/زانتیا/},
+ {key:"hyundai",label:"HYUNDAI",url:"https://cdn.simpleicons.org/hyundai/17232a",test:/هیوندای/}
+];
+function addVehicleButton(name,detail=""){
+ const b=document.createElement("button");b.type="button";b.className="vehicle-car";
+ const brand=vehicleBrandInfo.find(x=>x.test.test(name));
+ const mark=document.createElement("span");mark.className="vehicle-brand-mark";
+ if(brand&&brand.url){
+  const img=document.createElement("img");img.src=brand.url;img.alt=brand.label+" logo";
+  img.onerror=()=>{mark.textContent="";const fallback=document.createElement("span");fallback.className="vehicle-brand-fallback";fallback.textContent=brand.label;mark.appendChild(fallback);};
+  mark.appendChild(img);
+ }else{
+  const fallback=document.createElement("span");fallback.className="vehicle-brand-fallback";fallback.textContent=brand?brand.label:"AUTO";mark.appendChild(fallback);
+ }
+ const label=document.createElement("span");label.textContent=name;
+ b.append(mark,label);b.addEventListener("click",()=>selectVehicle(name,b,detail));vehicleCars.appendChild(b);
+}
+vehicleNames.forEach(name=>addVehicleButton(name));
+hyundaiVehicleCatalog.forEach(item=>addVehicleButton(item.name,item.detail));
 function selectVehicle(name,button,detail=""){activeVehicle=name;activeVehicleKind="";document.querySelectorAll(".vehicle-car").forEach(x=>x.classList.toggle("active",x===button));document.getElementById("vehicleWorkspace").style.display="block";document.getElementById("vehicleTitle").textContent="خودرو انتخاب‌شده: "+name+(detail?" · "+detail:" · قطعات ثبت‌شده به ترتیب گروه و نام نمایش داده می‌شوند.");document.getElementById("vehicleQuery").value="";document.querySelectorAll(".vehicle-cat").forEach(x=>x.classList.remove("active"));showVehicleResults("","")}
 function showVehicleResults(kind,query=""){
  activeVehicleKind=kind;
