@@ -1119,7 +1119,6 @@ function searchPart(){
 }
 document.getElementById("search").type="button";
 document.getElementById("search").addEventListener("click",()=>{window.bankMidyaRememberSearch?.(["d","D","b"].map(id=>document.getElementById(id).value).filter(Boolean).join(" × "));run()});
-document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("codeQuery").value);searchCode()};
 document.getElementById("codeReset").onclick=()=>{centralTextRequest++;document.getElementById("codeQuery").value="";document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>'};
