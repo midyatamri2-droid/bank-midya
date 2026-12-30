@@ -1147,7 +1147,7 @@ document.getElementById("partWeb").onclick=()=>openPartsWebSearch("part");
 document.getElementById("partSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("partQuery").value);searchPart()};
 document.getElementById("partQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchPart()});
 document.getElementById("partReset").onclick=()=>{document.getElementById("partQuery").value="";document.getElementById("results").innerHTML='<div class="empty">نام قطعه یا خودرو را وارد کن.</div>'};
-document.getElementById("reset").onclick=()=>{["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("dimensionCount").textContent="پس از جستجو نمایش داده می‌شود";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div>'};
+document.getElementById("reset").onclick=()=>{dimensionCatalogRequest++;["d","D","b"].forEach(id=>document.getElementById(id).value="");document.getElementById("dimensionCount").textContent="پس از جستجو نمایش داده می‌شود";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div>'};
 
 
 // Vehicle-specific catalog and search
