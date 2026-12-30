@@ -1211,7 +1211,7 @@ async function openPartsWebSearch(mode){
   status.textContent="نتایج جستجو برای «"+raw+"»";
  }catch(error){
   if(requestId!==webSearchRequest)return;
-  status.textContent="دریافت خودکار نتایج در حال حاضر ممکن نشد. اتصال اینترنت یا دسترسی سرویس جستجو را بررسی کن و دوباره تلاش کن.";
+  status.textContent=String(error?.message||"دریافت خودکار نتایج در حال حاضر ممکن نشد. اتصال اینترنت یا دسترسی سرویس جستجو را بررسی کن و دوباره تلاش کن.");
   list.innerHTML="";
  }
 }
