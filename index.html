@@ -1024,11 +1024,84 @@ function run(){
  document.getElementById("dimensionResults").innerHTML=hits.length?(exact.length?'<div class="sh"><b>نتایج دقیق</b><small>'+exact.length+' مورد</small></div>'+exact.map(card).join(""):'')+(similar.length?'<div class="sh" style="margin-top:20px"><b>ابعاد نزدیک</b><small>حداکثر اختلاف هر بُعد: ۰٫۵ میلی‌متر</small></div>'+similar.map(card).join(""):''):'<div class="empty">در این گروه با این ابعاد نتیجه‌ای پیدا نشد.</div>';
  searchCentralDimensionCatalog(vals);
 }
+let centralTextRequest=0;
+async function searchCentralTextCatalog(mode,raw){
+ const requestId=++centralTextRequest;
+ const cfg=window.BANK_MIDYA_AI||{};
+ const root=document.getElementById("results");
+ if(!cfg.endpoint||!cfg.anonKey||!root)return;
+ const loading=document.createElement("div");
+ loading.className="empty central-text-loading";
+ loading.textContent="در حال جستجو در بانک مرکزی و منابع اینترنتی…";
+ root.appendChild(loading);
+ try{
+  const response=await fetch(cfg.endpoint,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":cfg.anonKey,"Authorization":"Bearer "+cfg.anonKey},
+   body:JSON.stringify({query:raw,mode})
+  });
+  const payload=await response.json().catch(()=>({}));
+  if(requestId!==centralTextRequest)return;
+  loading.remove();
+  if(!response.ok)throw new Error(payload.error||"پاسخ موتور جستجو دریافت نشد.");
+  const section=document.createElement("section");
+  section.className="central-text-results";
+  section.style.marginTop="18px";
+  const heading=document.createElement("div");
+  heading.className="sh";
+  const rows=Array.isArray(payload.matches)?payload.matches:[];
+  heading.innerHTML="<b>"+(payload.status==="catalog_match"?"نتایج بانک مرکزی اطلاعات":"نتایج جستجوی اینترنتی")+"</b><small>"+(payload.status==="catalog_match"?rows.length+" رکورد تأییدشده":"نیازمند بررسی منبع")+"</small>";
+  section.appendChild(heading);
+  const list=document.createElement("div");
+  list.className="cards";
+  if(rows.length){
+   list.innerHTML=rows.map(r=>{
+    const title=adminEscape(r.part_code||r.part_name||"بدون کد");
+    const dims=adminEscape(r.dimensions_text||[r.inner_diameter,r.outer_diameter,r.width].filter(v=>v!==null&&v!==undefined).join(" × "));
+    const source=adminEscape(r.source_name||"بانک میدیا");
+    const vehicle=adminEscape([r.vehicle,r.application].filter(Boolean).join(" · "));
+    const url=String(r.source_url||"").startsWith("https://")?'<a href="'+adminEscape(r.source_url)+'" target="_blank" rel="noopener noreferrer">مشاهده منبع</a>':"";
+    return '<article class="item"><div><h3>'+title+'</h3><div class="meta">'+adminEscape(r.part_name||"")+' · '+adminEscape(r.part_type||"")+'<br>برند: '+adminEscape(r.brand||"عمومی / استاندارد")+(vehicle?"<br>کاربرد: "+vehicle:"")+"<br>منبع: "+source+(url?" · "+url:"")+'</div><span class="flag verified">رکورد تأییدشده در بانک</span></div><div class="measure">'+dims+'</div></article>';
+   }).join("");
+  }else if(payload.status==="web_search"){
+   const explanation=String(payload.explanation||"نتیجه وبی برای نمایش دریافت نشد.");
+   const textBlock=document.createElement("div");
+   textBlock.className="empty";
+   textBlock.style.whiteSpace="pre-wrap";
+   textBlock.textContent=explanation;
+   list.appendChild(textBlock);
+   const sources=Array.isArray(payload.sources)?payload.sources:[];
+   if(sources.length){
+    const sourceBox=document.createElement("div");
+    sourceBox.className="empty";
+    sourceBox.innerHTML="<b>منابع برای بررسی</b><div style='margin-top:8px;display:grid;gap:7px'>"+sources.map(s=>{
+     const url=String(s.url||"");
+     if(!url.startsWith("https://"))return "";
+     return '<a href="'+adminEscape(url)+'" target="_blank" rel="noopener noreferrer">'+adminEscape(s.title||"منبع اینترنتی")+'</a>';
+    }).join("")+"</div>";
+    list.appendChild(sourceBox);
+   }
+   const caution=document.createElement("div");
+   caution.className="empty";
+   caution.textContent="این موارد از وب آمده‌اند و معادل یا کاربرد قطعی محسوب نمی‌شوند؛ پیش از فروش باید با کاتالوگ سازنده یا نمونه فیزیکی تطبیق داده شوند.";
+   list.appendChild(caution);
+  }else{
+   list.innerHTML='<div class="empty">در بانک تأییدشده رکوردی مطابق این عبارت پیدا نشد.</div>';
+  }
+  section.appendChild(list);
+  root.appendChild(section);
+ }catch(error){
+  if(requestId!==centralTextRequest)return;
+  loading.textContent="جستجوی مرکزی/اینترنتی ناموفق بود؛ نتایج محلی بالا باقی مانده‌اند. "+String(error.message||"");
+  console.error("Bank Midya central text search:",error);
+ }
+}
 function searchCode(){
  const raw=document.getElementById("codeQuery").value.trim(),q=normText(raw);
  if(!q){document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>';return}
  const hits=data.filter(x=>normText([x[1],x[2],x[7],x[8],x[9]||""].join(" ")).includes(q)||q.split(" ").every(t=>normText([x[1],x[2],x[7],x[8],x[9]||""].join(" ")).includes(t)));
  showSearchRows(hits,"جستجوی کد");
+ searchCentralTextCatalog("code",raw);
 }
 function searchPart(){
  const raw=document.getElementById("partQuery").value||"";
@@ -1039,19 +1112,16 @@ function searchPart(){
   const hay=clean(x.join(" "));
   const matched=terms.filter(t=>hay.includes(t)).length;
   return {x,matched,all:matched===terms.length};
- }).filter(r=>r.matched>0).sort((a,b)=>(b.all-a.all)||(b.matched-a.matched));
+ }).filter(r=>r.all).sort((a,b)=>(b.matched-a.matched));
  showSearchRows(scored.map(r=>r.x),"نام قطعه و خودرو");
- if(scored.length&&!scored[0].all){
-  const note=document.createElement("div");note.className="empty";note.textContent="نتایج نزدیک بر اساس واژه‌های واردشده؛ لازم نیست نام کامل ثبت‌شده را بدانی.";
-  document.getElementById("results").prepend(note);
- }
+ searchCentralTextCatalog("part",raw);
 }
 document.getElementById("search").type="button";
 document.getElementById("search").addEventListener("click",()=>{window.bankMidyaRememberSearch?.(["d","D","b"].map(id=>document.getElementById(id).value).filter(Boolean).join(" × "));run()});
 document.getElementById("q")?.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 ["d","D","b"].forEach(id=>document.getElementById(id).onkeydown=e=>{if(e.key==="Enter")run()});
 document.getElementById("codeSearch").onclick=()=>{window.bankMidyaRememberSearch?.(document.getElementById("codeQuery").value);searchCode()};
-document.getElementById("codeReset").onclick=()=>{document.getElementById("codeQuery").value="";document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>'};
+document.getElementById("codeReset").onclick=()=>{centralTextRequest++;document.getElementById("codeQuery").value="";document.getElementById("count").textContent=data.length+" پرونده در بانک";document.getElementById("results").innerHTML='<div class="empty">کد یا نوشته روی قطعه را وارد کن.</div>'};
 document.getElementById("codeQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchCode()});
 
 let webSearchRequest=0;
