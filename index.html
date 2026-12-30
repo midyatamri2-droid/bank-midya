@@ -966,7 +966,7 @@ async function searchCentralDimensionCatalog(vals){
  const partType=activeBearingKind==="همه"?null:(activeBearingKind==="کف‌گرد"?"بلبرینگ کف‌گرد":activeBearingKind);
  const raw=vals.map(v=>v===null?"":String(v)).join(" × ");
  const box=document.getElementById("dimensionResults");
- const loading=document.createElement("div");loading.className="empty";loading.textContent="در حال جستجو در بانک مرکزی اطلاعات…";box.appendChild(loading);
+ const loading=document.createElement("div");loading.className="empty central-catalog-loading";loading.textContent="در حال جستجو در بانک مرکزی اطلاعات…";box.appendChild(loading);
  try{
   const response=await fetch(cfg.endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.anonKey,"Authorization":"Bearer "+cfg.anonKey},body:JSON.stringify({query:raw,mode:"dimension",part_type:partType,catalog_only:true,dimensions:{inner:vals[0],outer:vals[1],width:vals[2]}})});
   const payload=await response.json().catch(()=>({}));
@@ -974,6 +974,8 @@ async function searchCentralDimensionCatalog(vals){
   if(requestId!==dimensionCatalogRequest)return;
   loading.remove();
   const rows=Array.isArray(payload.matches)?payload.matches:[];
+  if(rows.length){box.innerHTML="";}
+  else if(box.querySelector(".cards .item")){return;}
   const section=document.createElement("section");section.className="central-catalog-results";section.style.marginTop="18px";
   const heading=document.createElement("div");heading.className="sh";heading.innerHTML="<b>نتایج بانک مرکزی اطلاعات</b><small>"+rows.length+" رکورد تأییدشده</small>";section.appendChild(heading);
   const list=document.createElement("div");list.className="cards";
