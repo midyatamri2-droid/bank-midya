@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "بانک میدیا | جستجوی قطعات خودرو",
+  "short_name": "بانک میدیا",
+  "description": "جستجوی ابعادی، کد فنی و نام قطعات خودرو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d10",
+  "theme_color": "#101315",
+  "icons": [
+    {
+      "src": "./bankmidya-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
