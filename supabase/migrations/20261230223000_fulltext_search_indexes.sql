@@ -16,7 +16,7 @@ $function$;
 
 create index if not exists parts_catalog_search_document_gin_idx
 on public.parts_catalog using gin (
-  to_tsvector('simple', public.normalize_part_search_text(concat_ws(' ',part_name,part_code,brand,vehicle,application)))
+  to_tsvector('simple', public.normalize_part_search_text(coalesce(part_name,'') || ' ' || coalesce(part_code,'') || ' ' || coalesce(brand,'') || ' ' || coalesce(vehicle,'') || ' ' || coalesce(application,'')))
 )
 where verification_status='verified';
 
@@ -81,7 +81,7 @@ as $function$
   join public.catalog_sources s on s.id=p.source_id and s.enabled=true and s.license_status in ('open','licensed')
   cross join q
   cross join lateral (
-    select public.normalize_part_search_text(concat_ws(' ',p.part_name,p.part_code,p.brand,p.vehicle,p.application)) as search_text
+    select public.normalize_part_search_text(coalesce(p.part_name,'') || ' ' || coalesce(p.part_code,'') || ' ' || coalesce(p.brand,'') || ' ' || coalesce(p.vehicle,'') || ' ' || coalesce(p.application,'')) as search_text
   ) normalized
   where p.verification_status='verified'
     and (p_part_type is null or p_part_type='' or
@@ -97,7 +97,7 @@ as $function$
         or exists(select 1 from public.part_aliases a where a.part_id=p.id and a.verification_status='verified' and a.normalized_alias=q.code and exists(select 1 from public.catalog_sources a_s where a_s.id=a.source_id and a_s.enabled=true and a_s.license_status in ('open','licensed')))
         or exists(select 1 from public.part_cross_references x where x.part_id=p.id and x.verification_status='verified' and x.normalized_cross_reference=q.code and exists(select 1 from public.catalog_sources x_s where x_s.id=x.source_id and x_s.enabled=true and x_s.license_status in ('open','licensed')))))
       or (p_mode='part' and q.phrase<>'' and
-        to_tsvector('simple',public.normalize_part_search_text(concat_ws(' ',p.part_name,p.part_code,p.brand,p.vehicle,p.application)))
+        to_tsvector('simple',public.normalize_part_search_text(coalesce(p.part_name,'') || ' ' || coalesce(p.part_code,'') || ' ' || coalesce(p.brand,'') || ' ' || coalesce(p.vehicle,'') || ' ' || coalesce(p.application,'')))
         @@ plainto_tsquery('simple',q.phrase))
     )
   order by
