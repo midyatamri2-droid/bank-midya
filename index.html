@@ -252,6 +252,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .mode-panel{padding:16px;border:1px solid rgba(255,116,23,.22);border-radius:16px;background:rgba(5,10,13,.28)}
 @media(max-width:700px){.search-modes{grid-template-columns:1fr;gap:8px}.search-modes .mode{min-height:68px;padding:11px 13px}.mode-panel{padding:12px}}
 
+
+/* Official global catalog references */
+.global-catalogs{max-width:900px;margin:18px auto 28px;padding:20px;border:1px solid rgba(164,181,190,.24);border-radius:18px;background:linear-gradient(145deg,rgba(29,40,46,.98),rgba(12,18,22,.98));box-shadow:0 20px 55px rgba(0,0,0,.25)}
+.global-catalogs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.catalog-eyebrow{font-size:9px;letter-spacing:2px;color:#ff9855;font-weight:800}
+.global-catalogs-head h2{font-size:18px;margin:5px 0}
+.global-catalogs-head p{font-size:11px;line-height:1.9;color:#aab5ba;margin:0}
+.catalog-status{font-size:9px;color:#a9d8bd;border:1px solid #3c8b6255;background:#2b9c6612;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.global-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.global-catalog-card{display:flex;gap:11px;align-items:flex-start;padding:14px 12px;border:1px solid #3b4a52;border-radius:13px;background:linear-gradient(145deg,#172127,#0b1115);text-decoration:none;color:#f4f6f7;transition:.2s}
+.global-catalog-card:hover{transform:translateY(-2px);border-color:#ff8a3c;box-shadow:0 10px 24px #0005}
+.catalog-brand{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:10px;background:#e8eef1;color:#172127;font:900 12px Arial,sans-serif}
+.skf-mark{color:#fff;background:#cf142b}.nsk-mark{color:#fff;background:#153b69}
+.catalog-copy{display:grid;gap:5px;min-width:0}.catalog-copy b{font-size:12px}.catalog-copy small{font-size:10px;line-height:1.8;color:#aab5ba}.catalog-copy em{font-size:10px;font-style:normal;color:#ffad75;font-weight:800;margin-top:3px}
+.catalog-integration-note{margin-top:13px;padding:10px 12px;border:1px solid #ff9a4e40;background:#ff74170c;border-radius:10px;color:#c5cdd1;font-size:10px;line-height:1.9}.catalog-integration-note b{color:#ffb27e}
+@media(max-width:650px){.global-catalogs{padding:14px}.global-catalogs-head{display:block}.catalog-status{display:inline-block;margin-top:10px}.global-catalog-grid{grid-template-columns:1fr}.global-catalog-card{padding:12px}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -281,7 +297,7 @@ function bankMidyaEnter(){
  if(welcome)welcome.textContent="خوش آمدید، "+name;
 }
 </script>
-<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><a class="menu-link" href="#globalCatalogs"><span class="menu-icon">◎</span><span><b>کاتالوگ‌های جهانی</b><small>مراجع تخصصی بلبرینگ و قطعات</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
  <div class="hero-copy">
@@ -385,6 +401,16 @@ function bankMidyaEnter(){
 <div class="sh"><b>رکوردهای افزوده‌شده از این دستگاه</b><small id="adminLocalCount">۰ رکورد</small></div>
 <div class="admin-list" id="adminLocalList"><div class="admin-empty">هنوز رکوردی از این پنل ثبت نشده است.</div></div></section>
 <section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button" aria-expanded="false" aria-controls="vehiclePanel">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
+
+<section class="global-catalogs" id="globalCatalogs">
+ <div class="global-catalogs-head"><div><span class="catalog-eyebrow">GLOBAL TECHNICAL REFERENCES</span><h2>کاتالوگ‌های مرجع جهانی</h2><p>برای بررسی شماره فنی، ابعاد و کاربرد قطعات از منابع رسمی سازندگان استفاده کن.</p></div><span class="catalog-status">دسترسی مستقیم به وب‌سایت رسمی</span></div>
+ <div class="global-catalog-grid">
+  <a class="global-catalog-card" href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer"><span class="catalog-brand tecdoc-mark">TD</span><span class="catalog-copy"><b>TecDoc / TecAlliance</b><small>کاتالوگ خودرو، تطبیق قطعه با خودرو، شماره فنی و ارتباط قطعات</small><em>باز کردن کاتالوگ ↗</em></span></a>
+  <a class="global-catalog-card" href="https://productselect.skf.com/" target="_blank" rel="noopener noreferrer"><span class="catalog-brand skf-mark">SKF</span><span class="catalog-copy"><b>SKF Product Select</b><small>انتخاب بلبرینگ و محصولات بر اساس شماره یا مشخصات و ابعاد</small><em>باز کردن ابزار SKF ↗</em></span></a>
+  <a class="global-catalog-card" href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer"><span class="catalog-brand nsk-mark">NSK</span><span class="catalog-copy"><b>NSK Online Catalog</b><small>جستجوی بلبرینگ بر اساس designation یا نوع و مشاهده ابعاد و مشخصات فنی</small><em>باز کردن کاتالوگ NSK ↗</em></span></a>
+ </div>
+ <div class="catalog-integration-note"><b>وضعیت اتصال داده:</b> این نسخه لینک رسمی منابع را در خود بانک قرار می‌دهد؛ نمایش خودکار داده‌های آن‌ها داخل نتایج بانک، به دسترسی API و مجوز هر شرکت نیاز دارد. هنوز اتصال API فعال نشده است.</div>
+</section>
 
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section>
 
