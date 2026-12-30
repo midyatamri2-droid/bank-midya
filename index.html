@@ -233,6 +233,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .lube-drop{pointer-events:none;animation:lube-eject 1.05s cubic-bezier(.12,.6,.22,1) forwards;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 2px #ff9b24)}
 @keyframes lube-eject{0%{opacity:0;transform:translate(0,0) scale(.55)}12%{opacity:.98}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
 @media(prefers-reduced-motion:reduce){.lube-drop{animation-duration:1.2s}}
+
+/* Search hub: three clear entry buttons, panels open only on selection */
+.search-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.search-modes .mode{display:flex;align-items:center;gap:12px;text-align:right;min-height:78px;padding:13px 15px;border-radius:15px}
+.search-modes .mode-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(255,116,23,.12);border:1px solid rgba(255,116,23,.28);color:#ff9855;font-size:25px;line-height:1}
+.search-modes .mode-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.search-modes .mode-copy b{font:800 13px Vazirmatn;color:#f2f5f6}
+.search-modes .mode-copy small{font:400 10px/1.7 Vazirmatn;color:#9eabb2}
+.search-modes .mode-arrow{color:#ff9855;font-size:19px;transition:transform .2s}
+.search-modes .mode.active .mode-arrow{transform:rotate(45deg)}
+.search-modes .mode.active .mode-copy b{color:#ffb27e}
+.mode-panel{padding:16px;border:1px solid rgba(255,116,23,.22);border-radius:16px;background:rgba(5,10,13,.28)}
+@media(max-width:700px){.search-modes{grid-template-columns:1fr;gap:8px}.search-modes .mode{min-height:68px;padding:11px 13px}.mode-panel{padding:12px}}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -315,9 +329,9 @@ function bankMidyaEnter(){
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>مرکز جستجوی بانک میدیا</b><small>سه مسیر مستقل برای پیدا کردن قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
-  <button class="mode" data-mode="dimension" type="button" aria-expanded="false" aria-controls="dimensionPanel">⌖ جستجوی ابعادی</button>
-  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel">⌕ جستجوی کد و نوشته</button>
-  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel">▦ جستجوی نام قطعه و خودرو</button>
+  <button class="mode" data-mode="dimension" type="button" aria-expanded="false" aria-controls="dimensionPanel"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
  </div>
  <div class="mode-panel" id="dimensionPanel">
   <div class="type-tabs" id="bearingTypes">
