@@ -972,7 +972,7 @@ function run(){
  if(vals.some(v=>Number.isNaN(v))){document.getElementById("dimensionCount").textContent="ورودی نامعتبر";document.getElementById("dimensionResults").innerHTML='<div class="empty">ابعاد را فقط به‌صورت عدد وارد کن؛ برای اعشار از نقطه یا ممیز استفاده کن.</div>';return}
  if(!vals.some(v=>v!==null)){document.getElementById("dimensionCount").textContent="جستجوی ابعادی";document.getElementById("dimensionResults").innerHTML='<div class="empty">حداقل یکی از ابعاد را وارد کن.</div>';return}
  const hits=data.reduce((out,x)=>{
-  if(activeBearingKind!=="همه"&&x[2]!==activeBearingKind&&!(activeBearingKind==="بلبرینگ"&&x[2]==="بلبرینگ یونیت"))return out;
+  if(activeBearingKind!=="همه"&&x[2]!==activeBearingKind&&!(activeBearingKind==="بلبرینگ"&&x[2]==="بلبرینگ یونیت")&&!(activeBearingKind==="کف‌گرد"&&x[2]==="بلبرینگ کف‌گرد"))return out;
   let near=false,total=0,diffs=[],valid=true;
   for(let i=0;i<3;i++){
    if(vals[i]===null)continue;
