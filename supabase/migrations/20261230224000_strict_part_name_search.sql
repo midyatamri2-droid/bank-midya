@@ -39,7 +39,7 @@ as $function$
       )) as phrase
   ),
   tokens as (
-    select array_remove(regexp_split_to_array(q.phrase, '\\s+'), '') as words from q
+    select array_remove(regexp_split_to_array(q.phrase, '\s+'), '') as words from q
   )
   select
     p.id,p.part_type,p.part_name,p.part_code,p.brand,
