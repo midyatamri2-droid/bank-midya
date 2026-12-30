@@ -997,6 +997,8 @@ fetch("./oil-seal-sizes.csv?v=4",{cache:"no-store"})
    if(cols.length<3)continue;
    const d=Number(cols[0]),D=Number(cols[1]),b=Number(cols[2]);
    if(![d,D,b].every(Number.isFinite))continue;
+   // Hold suspicious small-bore rows until the source corrects the width values.
+   if(d<30&&b>(D-d))continue;
    const key=[d,D,b].join("|");
    if(seen.has(key))continue;
    seen.add(key);
