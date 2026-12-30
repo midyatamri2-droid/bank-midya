@@ -1,4 +1,4 @@
-const CACHE_NAME = "bank-midya-offline-v16";
+const CACHE_NAME = "bank-midya-offline-v17";
 const APP_FILES = ["./", "./index.html", "./sw.js", "./ai-config.js", "./manifest.webmanifest", "./bankmidya-icon.svg", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
 
 self.addEventListener("install", event => {
