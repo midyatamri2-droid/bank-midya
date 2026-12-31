@@ -20,6 +20,14 @@ function getPublicKey() {
     return keys.default || Object.values(keys)[0] || "";
   } catch { return ""; }
 }
+function getServerKey() {
+  try {
+    const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
+    const secret = keys.default || Object.values(keys)[0] || "";
+    if (typeof secret === "string" && secret) return secret;
+  } catch {}
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+}
 async function searchCatalog(raw: string, mode: string, partType: string | null = null, dimensions: any = null) {
   const base = Deno.env.get("SUPABASE_URL");
   const key = getPublicKey();
@@ -126,12 +134,15 @@ Deno.serve(async (req: Request) => {
     } catch (e) { console.error("catalog lookup failed",e); }
     const queries=buildQueries(raw,mode);
     const base=Deno.env.get("SUPABASE_URL");
-    const key=getPublicKey();
-    if(!base||!key)throw new Error("Supabase public configuration unavailable");
+    const key=getServerKey();
+    if(!base||!key)throw new Error("Supabase server credentials unavailable");
+    const rpcHeaders:Record<string,string>={apikey:key,"Content-Type":"application/json",Accept:"application/json"};
+    // Legacy service-role JWTs also work as Bearer tokens; new sb_secret keys belong only in apikey.
+    if(key.startsWith("eyJ"))rpcHeaders.Authorization="Bearer "+key;
     const responses=await Promise.allSettled(queries.map(async q=>{
       const upstream=await fetch(base+"/rest/v1/rpc/search_web_ddg",{
         method:"POST",
-        headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Accept:"application/json"},
+        headers:rpcHeaders,
         body:JSON.stringify({p_query_encoded:encodeURIComponent(q)}),
         signal:AbortSignal.timeout(20_000)
       });
