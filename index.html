@@ -1796,7 +1796,6 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  ];
  roomLights.forEach(([p,c,intensity])=>{const l=new THREE.PointLight(c,intensity,20);l.position.copy(p);envScene.add(l)});
  const env=pmrem.fromScene(envScene,.04).texture;scene.environment=env;
- const key=new THREE.AreaLight if(false){}; 
  const hemi=new THREE.HemisphereLight(0xeaf5ff,0x26313a,2.1);scene.add(hemi);
  const lights=[[ -4,5,7,1250,0xeaf4ff],[4,2,5,950,0xffd5a0],[0,-4,4,800,0xffffff],[-1,0,-5,650,0x9db5c8]];
  lights.forEach(([x,y,z,power,color])=>{const l=new THREE.PointLight(color,power/180,30);l.position.set(x,y,z);scene.add(l)});
