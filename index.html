@@ -205,6 +205,36 @@
 <div class="status status-live footer-status" id="connectionStatus"><span class="status-dot"></span><span class="status-label">نسخه آفلاین آماده است</span></div>
 <footer class="foot">BANK MIDYA · پایگاه تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد خودرو<small style="display:block;margin-top:9px;line-height:2">© میدیا تمری | طراحی و توسعه بانک میدیا. کلیه حقوق محفوظ است؛ کپی‌برداری بدون اجازه ممنوع و قابل پیگرد قانونی است.</small></footer></main>
 <script src="./ai-config.js?v=2"></script>
-<script src="./app.js?v=20270114"></script>\n<script type="module" src="./account-auth.js?v=20270114"></script>
+<script src="./app.js?v=20270114"></script>
+<script>
+/* Keep guest entry and login-tab navigation independent from external module/CDN loading. */
+(function(){
+ const guestForm=document.getElementById("guestForm"),guestName=document.getElementById("guestName");
+ const memberTab=document.getElementById("memberTab"),guestTab=document.getElementById("guestTab");
+ const memberForm=document.getElementById("entryForm"),gateError=document.getElementById("gateError");
+ function setMode(member){
+  if(!guestForm||!memberForm)return;
+  guestForm.hidden=member;memberForm.hidden=!member;
+  guestTab?.classList.toggle("active",!member);memberTab?.classList.toggle("active",member);
+  guestTab?.setAttribute("aria-selected",String(!member));memberTab?.setAttribute("aria-selected",String(member));
+  if(gateError){gateError.textContent="";gateError.style.display="none";}
+ }
+ guestTab?.addEventListener("click",()=>setMode(true));
+ memberTab?.addEventListener("click",()=>setMode(true));
+ guestTab?.addEventListener("click",()=>setMode(false));
+ guestForm?.addEventListener("submit",function(e){
+  e.preventDefault();
+  const name=(guestName?.value||"").trim();
+  if(name.length<2){guestName?.setCustomValidity("نام باید حداقل دو حرف باشد.");guestName?.reportValidity();return;}
+  guestName?.setCustomValidity("");
+  sessionStorage.setItem("bankMidyaGuestName",name);
+  if(typeof window.bankMidyaShowVisitor==="function")window.bankMidyaShowVisitor({name,full_name:name,member:false});
+  else {const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");if(gate)gate.style.display="none";if(app)app.style.display="block";}
+ });
+ const guest=sessionStorage.getItem("bankMidyaGuestName");
+ if(guest&&typeof window.bankMidyaShowVisitor==="function")window.bankMidyaShowVisitor({name:guest,full_name:guest,member:false});
+})();
+</script>
+<script type="module" src="./account-auth.js?v=20270115"></script>
 
 </body></html>
