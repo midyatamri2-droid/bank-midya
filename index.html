@@ -412,29 +412,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .menu-wrap{right:12px!important}
 }
 
-/* Bearing sits beneath the interface like a raised part under the iPhone glass.
-   Mobile target zone: left edge to screen centre, starting below the volume-up area
-   and ending around the vertical midpoint. Keep the upper-left corner clear. */
-#siteApp>.hero-visual{
- position:absolute!important;top:112px!important;left:-385px!important;
- width:790px!important;height:646px!important;min-height:0!important;
- display:block!important;visibility:visible!important;opacity:.92!important;
- z-index:1!important;overflow:visible!important;pointer-events:none!important;
+/* Oversized bearing is cropped inside the hero only, and scrolls with the page. */
+.hero-premium{position:relative!important;overflow:hidden!important;isolation:isolate}
+.hero-premium>.hero-visual{
+ position:absolute!important;top:-34px!important;left:-385px!important;
+ width:790px!important;height:430px!important;min-height:0!important;
+ margin:0!important;max-width:none!important;display:block!important;
+ visibility:visible!important;opacity:.92!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;
  filter:drop-shadow(18px 26px 28px rgba(0,0,0,.72));
 }
-#siteApp>.hero-visual>.bearing-hero-art{
+.hero-premium>.hero-visual>.bearing-hero-art{
  display:block!important;visibility:visible!important;opacity:1!important;
  width:100%!important;height:auto!important;position:absolute!important;
  left:0!important;top:0!important;max-width:none!important;
  filter:drop-shadow(10px 16px 18px rgba(0,0,0,.78)) drop-shadow(0 0 20px rgba(255,116,23,.15))!important;
  pointer-events:auto!important;touch-action:none!important;
 }
-#siteApp>.hero-visual>.visual-glow,#siteApp>.hero-visual>.visual-orbit,
-#siteApp>.hero-visual:after{display:none!important}
-#siteApp>.wrap{position:relative!important;z-index:2!important}
+.hero-premium>.hero-visual>.visual-glow,.hero-premium>.hero-visual>.visual-orbit,
+.hero-premium>.hero-visual:after{display:none!important}
+.hero-premium>.hero-copy,.hero-premium>.hero-bottomline{position:relative!important;z-index:2!important}
 @media(max-width:600px){
- #siteApp>.hero-visual{top:112px!important;left:-385px!important;width:790px!important;height:646px!important}
- #siteApp>.hero-visual>.bearing-hero-art{width:100%!important;left:0!important;top:0!important}
+ .hero-premium>.hero-visual{top:-22px!important;left:-385px!important;width:790px!important;height:390px!important}
+ .hero-premium>.hero-visual>.bearing-hero-art{width:100%!important;left:0!important;top:0!important}
 }
 </style></head><body>
 <div id="entryGate">
@@ -1922,8 +1922,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  start();
 })();
 
-/* Keep the original animated bearing attached to the visible app shell. */
-(()=>{const visual=document.querySelector(".hero-visual"),app=document.getElementById("siteApp");if(visual&&app)app.prepend(visual);})();
+/* Keep the bearing inside its hero section so it scrolls naturally and never covers lower content. */
 
 /* Local user tools: recent searches, favorites, compare and technical detail sheet */
 (()=>{
