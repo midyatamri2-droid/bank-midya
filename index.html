@@ -982,6 +982,42 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
  .midya-ball.b1{right:3%;top:7%}
 }
 
+
+/* FINAL SIZE FIX: make the rotating bearing the dominant hero element */
+.hero-premium>.hero-bearing-overlay{
+  width:min(100%,590px)!important;
+  max-width:590px!important;
+  height:500px!important;
+  min-height:500px!important;
+  justify-self:center!important;
+}
+.hero-premium .hero-bearing-overlay .hero-visual{
+  width:100%!important;height:100%!important;min-height:0!important;
+}
+.hero-premium .hero-bearing-overlay .bearing-hero-art{
+  width:100%!important;height:100%!important;max-width:none!important;
+}
+@media(max-width:760px){
+  .hero-premium{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"visual" "copy" "line"!important;
+  }
+  .hero-premium>.hero-bearing-overlay{
+    width:min(96vw,480px)!important;
+    max-width:480px!important;
+    height:410px!important;
+    min-height:410px!important;
+    margin:0 auto 6px!important;
+  }
+}
+@media(max-width:420px){
+  .hero-premium>.hero-bearing-overlay{
+    width:96vw!important;
+    height:370px!important;
+    min-height:370px!important;
+  }
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
