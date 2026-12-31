@@ -1,1 +1,0 @@
-CI parses the stylesheet with PostCSS and reports duplicate selectors, repeated declarations, !important usage, inline styles, and duplicate IDs.
