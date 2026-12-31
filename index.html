@@ -438,6 +438,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .bearing-corner .lube-drop{animation:lube-fly .75s ease-out forwards}
 @keyframes lube-fly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(max-width:600px){.bearing-corner{width:116px;height:112px;right:9px;bottom:9px;border-radius:14px}.bearing-corner-visual{height:102px;inset:10px 0 0}.bearing-corner-label{font-size:6px;top:6px;left:7px}}
+
+/* Integrated hero bearing: overlaps the headline and scrolls with the page */
+.hero-premium{position:relative;isolation:isolate;overflow:visible}
+.hero-bearing-overlay{position:absolute;z-index:5;right:3.5%;top:-82px;width:min(43vw,440px);height:min(36vw,360px);border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;backdrop-filter:none;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(0,0,0,.62))}
+.hero-bearing-overlay .hero-visual{position:absolute;inset:0;width:100%;height:100%;min-height:0!important;display:block;isolation:isolate;overflow:visible}
+.hero-bearing-overlay .bearing-hero-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:none!important;touch-action:pan-y;pointer-events:auto;cursor:grab}
+.hero-bearing-overlay .bearing-tilt{transform-origin:220px 166px;animation:none!important;transform:rotate(var(--bearing-angle,0deg))}
+.hero-bearing-overlay .bearing-balls{transform-origin:220px 166px;animation:none!important;transform:rotate(var(--bearing-balls-angle,0deg))}
+.hero-bearing-overlay .lube-drop{font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.7px;paint-order:stroke;stroke:rgba(9,13,16,.55);stroke-width:1.6px;animation:number-fly .9s cubic-bezier(.15,.7,.25,1) forwards}
+@keyframes number-fly{0%{opacity:0;transform:translate(0,0) scale(.65) rotate(-8deg)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.18) rotate(18deg)}}
+@media(max-width:700px){.hero-bearing-overlay{right:-7%;top:-48px;width:280px;height:235px;opacity:.76}.hero-premium{padding-top:46px}.hero-premium .hero-copy{padding-top:58px}.hero-premium h1{position:relative;z-index:2}}
+@media(min-width:701px){.hero-premium .hero-copy{padding-top:70px}.hero-premium h1{position:relative;z-index:2}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -461,10 +473,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
    <span class="hero-caption">ENGINEERED FOR PRECISION</span>
   </div>
  </div>
- <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
-</section>
-
-<div class="bearing-corner" aria-label="بلبرینگ ساده متحرک"><div class="bearing-corner-label">BANK MIDYA</div><div class="hero-visual bearing-corner-visual"><svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="بلبرینگ صنعتی سه‌بعدی متحرک">
+ <div class="hero-bearing-overlay" aria-label="بلبرینگ ساده متحرک"><div class="hero-visual bearing-corner-visual"><svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="بلبرینگ صنعتی سه‌بعدی متحرک">
    <defs>
     <linearGradient id="steelOuter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fcff"/><stop offset=".18" stop-color="#8f9da5"/><stop offset=".38" stop-color="#e8eef1"/><stop offset=".62" stop-color="#58666e"/><stop offset=".82" stop-color="#c5d0d5"/><stop offset="1" stop-color="#45535b"/></linearGradient>
     <linearGradient id="steelDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#71818a"/><stop offset=".48" stop-color="#182229"/><stop offset="1" stop-color="#a8b5bc"/></linearGradient>
@@ -496,6 +505,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
    <circle cx="220" cy="166" r="8" fill="#ff7417" opacity=".9"/>
   <g id="bearingLubeSpray" aria-hidden="true"></g>
    </svg></div></div>
+ <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
+</section>
+
+
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>جستجوی تخصصی قطعات</b><small>اول ابعاد، بعد کد فنی یا نام قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
@@ -1799,13 +1812,14 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
    const power=55+Math.min(190,speed*.30);
    const distance=power+Math.random()*75;
    const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance;
-   const drop=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
-   const size=2.8+Math.random()*3.8+Math.min(3,speed/220);
-   drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
-   drop.setAttribute("rx",size.toFixed(1));drop.setAttribute("ry",(size*(.55+Math.random()*.35)).toFixed(1));
-   drop.setAttribute("fill",Math.random()>.35?"#ff9b24":"#d98224");
+   const drop=document.createElementNS("http://www.w3.org/2000/svg","text");
+   const size=10+Math.random()*9+Math.min(5,speed/150);
+   drop.setAttribute("x",x.toFixed(1));drop.setAttribute("y",y.toFixed(1));
+   drop.setAttribute("font-size",size.toFixed(1));
+   drop.setAttribute("fill",Math.random()>.28?"#ff9b24":"#f4f6f7");
    drop.setAttribute("opacity",".98");
    drop.setAttribute("class","lube-drop");
+   drop.textContent=String(Math.floor(Math.random()*10))+String(Math.floor(Math.random()*10))+(Math.random()>.55?String(Math.floor(Math.random()*10)):"");
    drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
    drop.addEventListener("animationend",()=>drop.remove(),{once:true});
    spray.appendChild(drop);
