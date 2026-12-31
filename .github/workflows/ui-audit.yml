@@ -15,7 +15,7 @@ jobs:
           node-version: 20
       - name: Install Chromium and Playwright
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright pngjs
           npx playwright install chromium webkit
           sudo npx playwright install-deps webkit
       - name: Run local app
