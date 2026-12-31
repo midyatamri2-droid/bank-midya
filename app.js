@@ -1149,7 +1149,8 @@ document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key=
 const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");
 window.bankMidyaShowVisitor=function(v){
  gate.style.display="none";app.style.display="block";
- document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.full_name||v.name||"عضو بانک میدیا");
+ document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.full_name||v.name||"مهمان");
+ const accountLink=document.getElementById("visitorProfileToggle");if(accountLink){accountLink.style.display=v.member?"inline-flex":"none";accountLink.textContent="حساب بانک ↗";}
  if(!window.bankMidyaIncomingSearchHandled){
   const incoming=new URLSearchParams(window.location.search).get("q");
   if(incoming&&incoming.trim()){
@@ -1163,7 +1164,7 @@ window.bankMidyaShowVisitor=function(v){
   }
  }
 };
-window.bankMidyaHideVisitor=function(){gate.style.display="grid";app.style.display="none";};
+window.bankMidyaHideVisitor=function(){gate.style.display="grid";app.style.display="none";const accountLink=document.getElementById("visitorProfileToggle");if(accountLink)accountLink.style.display="inline-flex";sessionStorage.removeItem("bankMidyaGuestName");};
 /* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
  const visual=document.querySelector(".hero-visual");
