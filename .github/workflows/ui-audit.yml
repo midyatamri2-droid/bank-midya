@@ -20,6 +20,8 @@ jobs:
           sudo npx playwright install-deps webkit
       - name: Run static HTML and CSS audit
         run: node tests/static-audit.mjs
+      - name: Audit safely superseded CSS declarations
+        run: node tests/css-dedupe-audit.mjs
       - name: Run local app
         run: |
           python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
