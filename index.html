@@ -1340,7 +1340,7 @@ async function requestPartsAI(mode,raw){
   }catch(error){console.warn("Catalog suggestions unavailable:",error);}
  }
  if(payload.suggested_matches?.length)payload.status="suggestions";
- if(payload.part_name==="نتیجه قطعی پیدا نشد")payload.part_name="نیازمند بررسی تکمیلی";
+ if(payload.part_name==="نتیجه قطعی پیدا نشد"){payload.part_name="نیازمند بررسی تکمیلی";payload.status="needs_review";payload.explanation="این کد یا مشخصات هنوز به یک قطعه قابل تأیید وصل نشده است. جستجوی تکمیلی باید با کدهای جایگزین، نام سازنده، عکس یا اندازه‌گیری نمونه ادامه پیدا کند؛ هیچ شماره‌ای حدسی و قطعی اعلام نمی‌شود.";}
  renderAIResult(payload);
  document.getElementById("webResultsStatus").textContent=payload.status==="web_search"?"نتایج اینترنتی برای «"+raw+"» دریافت شد؛ موارد وب نیازمند بررسی هستند.":(payload.status==="suggestions"?"چند مورد نزدیک از بانک پیدا شد؛ پیش از سفارش با نمونه یا کاتالوگ تطبیق بده.":(payload.found?"اطلاعات کاتالوگی برای «"+raw+"» بازیابی شد.":"تطبیق قطعی هنوز ثبت نشده؛ جستجوی تکمیلی و بررسی نمونه لازم است."));
  return true;
