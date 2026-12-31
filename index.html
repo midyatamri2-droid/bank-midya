@@ -208,5 +208,38 @@
 <div class="status status-live footer-status" id="connectionStatus"><span class="status-dot"></span><span class="status-label">نسخه آفلاین آماده است</span></div>
 <footer class="foot">BANK MIDYA · پایگاه تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد خودرو<small style="display:block;margin-top:9px;line-height:2">© میدیا تمری | طراحی و توسعه بانک میدیا. کلیه حقوق محفوظ است؛ کپی‌برداری بدون اجازه ممنوع و قابل پیگرد قانونی است.</small></footer></main>
 <script src="./ai-config.js?v=2"></script>
-<script src="./app.js?v=20270109"></script>
+<script src="./app.js?v=20270110"></script>
+<script>
+/* Profile controls are isolated from the main app script so a separate feature error cannot disable them. */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const toggle=$("visitorProfileToggle"),panel=$("visitorProfilePanel"),edit=$("visitorEditName"),exit=$("visitorExit");
+ if(!toggle||!panel||!edit||!exit)return;
+ toggle.addEventListener("click",()=>{
+  const opening=panel.hidden;
+  panel.hidden=!opening;
+  toggle.setAttribute("aria-expanded",String(opening));
+ });
+ edit.addEventListener("click",()=>{
+  let current={name:$("visitorProfileName")?.textContent||""};
+  try{current=JSON.parse(localStorage.getItem("bankMidyaVisitor")||"null")||current;}catch(_){}
+  const next=window.prompt("نام جدید خود را وارد کنید:",current.name||"");
+  if(next===null)return;
+  const name=next.trim();
+  if(name.length<2){window.alert("نام باید حداقل دو حرف داشته باشد.");return;}
+  try{localStorage.setItem("bankMidyaVisitor",JSON.stringify({name}));}catch(_){}
+  $("visitorProfileName").textContent=name;
+  panel.hidden=true;
+  toggle.setAttribute("aria-expanded","false");
+ });
+ exit.addEventListener("click",()=>{
+  try{localStorage.removeItem("bankMidyaVisitor");}catch(_){}
+  $("siteApp").style.display="none";
+  $("entryGate").style.display="grid";
+  $("visitorName").value="";
+  panel.hidden=true;
+  toggle.setAttribute("aria-expanded","false");
+ });
+})();
+</script>
 </body></html>
