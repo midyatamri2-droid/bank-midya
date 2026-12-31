@@ -412,10 +412,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .menu-wrap{right:12px!important}
 }
 
-/* Hard guarantee: show the original SVG bearing in the upper-left corner. */
-#siteApp>.hero-visual{position:fixed!important;top:0!important;left:0!important;width:360px!important;height:330px!important;min-height:0!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:80!important;overflow:visible!important;pointer-events:auto!important}
-#siteApp>.hero-visual>.bearing-hero-art{display:block!important;visibility:visible!important;opacity:1!important;width:680px!important;height:auto!important;position:absolute!important;left:-260px!important;top:-180px!important;max-width:none!important}
-@media(max-width:600px){#siteApp>.hero-visual{width:330px!important;height:300px!important}#siteApp>.hero-visual>.bearing-hero-art{width:620px!important;left:-238px!important;top:-168px!important}}
+/* Bearing placement: fully visible, enlarged, upper-left; clear of status bar. */
+#siteApp>.hero-visual{position:fixed!important;top:62px!important;left:8px!important;width:390px!important;height:320px!important;min-height:0!important;display:block!important;visibility:visible!important;opacity:1!important;z-index:24!important;overflow:visible!important;pointer-events:auto!important}
+#siteApp>.hero-visual>.bearing-hero-art{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;position:absolute!important;left:0!important;top:0!important;max-width:none!important}
+#siteApp>.hero-visual>.visual-glow,#siteApp>.hero-visual>.visual-orbit,#siteApp>.hero-visual:after{display:none!important}
+@media(max-width:600px){#siteApp>.hero-visual{top:64px!important;left:0!important;width:min(78vw,340px)!important;height:280px!important}#siteApp>.hero-visual>.bearing-hero-art{width:100%!important;left:0!important;top:0!important}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
