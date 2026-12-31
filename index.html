@@ -1458,6 +1458,30 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
  #searchHub .buttons > button.btn{min-height:42px!important;font-size:10px!important}
 }
 
+
+/* Dimension category buttons: explicit site palette */
+html body #siteApp #searchHub #bearingTypes > button.type-tab{
+ background-color:#202b31!important;
+ background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
+ color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
+ border:1px solid #53636b!important;border-radius:10px!important;
+ font-weight:800!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.2)!important;
+}
+html body #siteApp #searchHub #bearingTypes > button.type-tab.active{
+ background-color:#3a281d!important;
+ background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
+ color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;
+ border:1px solid #ff8a3d!important;
+}
+html body #siteApp #searchHub .buttons > button#search{
+ background:#ff8a3d!important;background-image:linear-gradient(120deg,#ffad69,#ff7417)!important;
+ color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ff9a54!important;font-weight:900!important;
+}
+html body #siteApp #searchHub .buttons > button#reset{
+ background:#202b31!important;background-image:linear-gradient(145deg,#2b3941,#151e23)!important;
+ color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -1531,11 +1555,11 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
    <div class="field"><label id="thirdDimensionLabel">عرض · B (mm)</label><input id="b" inputmode="decimal" placeholder="مثلاً 11"></div>
   </div>
   <div class="type-tabs" id="bearingTypes">
-   <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
-   <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
-   <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
-   <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
-   <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
+   <button class="type-tab active" data-kind="همه" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">همه قطعات</button>
+   <button class="type-tab" data-kind="بلبرینگ" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">بلبرینگ</button>
+   <button class="type-tab" data-kind="رولبرینگ" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">رولبرینگ</button>
+   <button class="type-tab" data-kind="کف‌گرد" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">بلبرینگ کف‌گرد</button>
+   <button class="type-tab" data-kind="کاسه‌نمد" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">کاسه‌نمد</button>
   </div>
   <div class="buttons"><button class="btn go" id="search">جستجوی ابعادی</button><button class="btn clear" id="reset">پاک کردن</button></div>
   <div class="hints"><span class="chip">ورود اعداد فارسی یا لاتین</span><span class="chip">نتایج دقیق و مشابه جداگانه</span><span class="chip">ابعاد بر حسب میلی‌متر</span></div>
