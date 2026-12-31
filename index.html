@@ -2877,5 +2877,54 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.warn("Bank Midya offline mode could not start:", error));
   }, { once: true });
 }
-</script><!-- deploy-retry: 2026-12-30 -->
+</script>/* Enforce the intended colors on the two affected UI areas (including iOS WebKit). */
+(function enforceSearchAndContactColors(){
+ const apply=()=>{
+  const contact=document.querySelector("#siteApp .top-tools a.header-contact");
+  if(contact){
+   contact.style.setProperty("-webkit-appearance","none","important");
+   contact.style.setProperty("appearance","none","important");
+   contact.style.setProperty("background","linear-gradient(145deg,#26343b,#121a1f)","important");
+   contact.style.setProperty("background-color","#172229","important");
+   contact.style.setProperty("color","#f5f7f8","important");
+   contact.style.setProperty("-webkit-text-fill-color","#f5f7f8","important");
+   contact.style.setProperty("border","1px solid #ff7417","important");
+  }
+  document.querySelectorAll("#siteApp #searchHub button.mode").forEach(el=>{
+   const active=el.classList.contains("active");
+   el.style.setProperty("-webkit-appearance","none","important");
+   el.style.setProperty("appearance","none","important");
+   el.style.setProperty("background",active?"linear-gradient(145deg,#57351f,#20282c)":"linear-gradient(145deg,#2b3941,#151e23)","important");
+   el.style.setProperty("background-color",active?"#3a281d":"#202b31","important");
+   el.style.setProperty("color",active?"#ffc092":"#f2f5f7","important");
+   el.style.setProperty("-webkit-text-fill-color",active?"#ffc092":"#f2f5f7","important");
+   el.style.setProperty("border","1px solid "+(active?"#ff8a3d":"#53636b"),"important");
+  });
+  document.querySelectorAll("#siteApp #searchHub button.type-tab").forEach(el=>{
+   const active=el.classList.contains("active");
+   el.style.setProperty("-webkit-appearance","none","important");
+   el.style.setProperty("appearance","none","important");
+   el.style.setProperty("background",active?"linear-gradient(145deg,#57351f,#20282c)":"linear-gradient(145deg,#2b3941,#151e23)","important");
+   el.style.setProperty("background-color",active?"#3a281d":"#202b31","important");
+   el.style.setProperty("color",active?"#ffc092":"#f2f5f7","important");
+   el.style.setProperty("-webkit-text-fill-color",active?"#ffc092":"#f2f5f7","important");
+   el.style.setProperty("border","1px solid "+(active?"#ff8a3d":"#53636b"),"important");
+  });
+  document.querySelectorAll("#siteApp #searchHub .buttons button").forEach(el=>{
+   const primary=el.id==="search"||el.classList.contains("go");
+   el.style.setProperty("-webkit-appearance","none","important");
+   el.style.setProperty("appearance","none","important");
+   el.style.setProperty("background",primary?"linear-gradient(120deg,#ffad69,#ff7417)":"linear-gradient(145deg,#2b3941,#151e23)","important");
+   el.style.setProperty("background-color",primary?"#ff8a3d":"#202b31","important");
+   el.style.setProperty("color",primary?"#171b1e":"#f2f5f7","important");
+   el.style.setProperty("-webkit-text-fill-color",primary?"#171b1e":"#f2f5f7","important");
+   el.style.setProperty("border","1px solid "+(primary?"#ff9a54":"#53636b"),"important");
+  });
+ };
+ apply();
+ document.addEventListener("click",e=>{if(e.target.closest("#searchHub"))requestAnimationFrame(apply);},true);
+ const hub=document.getElementById("searchHub");
+ if(hub&&window.MutationObserver)new MutationObserver(apply).observe(hub,{subtree:true,attributes:true,attributeFilter:["class"]});
+})();
+<!-- deploy-retry: 2026-12-30 -->
 </body></html>
