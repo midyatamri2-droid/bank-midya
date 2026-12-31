@@ -1,1 +1,0 @@
-Workflow formatting normalized before enabling the PostCSS audit job.
