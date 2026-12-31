@@ -412,28 +412,28 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .menu-wrap{right:12px!important}
 }
 
-/* Half-bearing: 214px visible from the left edge, full vertical sweep to the volume-button-height zone. Keep the SVG animation and oil spray intact. */
+/* Oversized half-bearing: scale the real SVG up dramatically; keep it in the hero scroll layer, behind text, with spin/oil interaction untouched. */
 .hero-premium{position:relative!important;overflow:hidden!important;isolation:isolate}
 .hero-premium>.hero-visual{
- position:absolute!important;top:-80px!important;left:-373px!important;
- width:730px!important;height:600px!important;min-height:0!important;
+ position:absolute!important;top:-333px!important;left:-750px!important;
+ width:1500px!important;height:1230px!important;min-height:0!important;
  margin:0!important;max-width:none!important;display:block!important;
- visibility:visible!important;opacity:.96!important;z-index:0!important;
+ visibility:visible!important;opacity:.98!important;z-index:0!important;
  overflow:visible!important;pointer-events:none!important;
- filter:drop-shadow(18px 26px 28px rgba(0,0,0,.72));
+ filter:drop-shadow(22px 30px 34px rgba(0,0,0,.76));
 }
 .hero-premium>.hero-visual>.bearing-hero-art{
  display:block!important;visibility:visible!important;opacity:1!important;
  width:100%!important;height:auto!important;position:absolute!important;
  left:0!important;top:0!important;max-width:none!important;
- filter:drop-shadow(10px 16px 18px rgba(0,0,0,.78)) drop-shadow(0 0 20px rgba(255,116,23,.15))!important;
+ filter:drop-shadow(14px 20px 24px rgba(0,0,0,.82)) drop-shadow(0 0 28px rgba(255,116,23,.18))!important;
  pointer-events:auto!important;touch-action:none!important;
 }
 .hero-premium>.hero-visual>.visual-glow,.hero-premium>.hero-visual>.visual-orbit,
 .hero-premium>.hero-visual:after{display:none!important}
 .hero-premium>.hero-copy,.hero-premium>.hero-bottomline{position:relative!important;z-index:2!important}
 @media(max-width:600px){
- .hero-premium>.hero-visual{top:-80px!important;left:-373px!important;width:730px!important;height:600px!important}
+ .hero-premium>.hero-visual{top:-333px!important;left:-750px!important;width:1500px!important;height:1230px!important}
  .hero-premium>.hero-visual>.bearing-hero-art{width:100%!important;left:0!important;top:0!important}
 }
 </style></head><body>
