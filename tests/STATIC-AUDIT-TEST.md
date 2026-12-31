@@ -1,0 +1,1 @@
+Static audit regexes are verified to parse embedded styles and detect duplicate IDs.
