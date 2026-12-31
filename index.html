@@ -396,6 +396,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .bearing-hero-art{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 24px 34px rgba(0,0,0,.56))}.bearing-hero-art canvas{display:block;width:100%;height:100%;outline:0}.bearing-oil-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
 @media(max-width:600px){.hero-visual{min-height:330px!important;width:100%;max-width:430px;margin-inline:auto}.bearing-hero-art{width:100%;height:100%}}
+
+/* Larger, sharper bearing presentation — keep the model anchored in place. */
+.hero-premium>.hero-visual{max-width:530px!important;min-height:455px!important}
+.hero-premium>.hero-visual>.bearing-hero-art{width:min(100%,510px)!important;max-width:510px!important}
+.bearing-hero-art{filter:drop-shadow(0 30px 38px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(176,197,208,.10))}
+.bearing-hero-art canvas{image-rendering:auto}
+@media(max-width:760px){
+ .hero-premium>.hero-visual{min-height:410px!important;max-width:100%!important}
+ .hero-premium>.hero-visual>.bearing-hero-art{width:min(98vw,440px)!important;max-width:440px!important}
+}
+@media(max-width:600px){
+ .hero-visual{min-height:410px!important;max-width:460px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -1778,7 +1792,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  const scene=new THREE.Scene();
  scene.background=null;
  const camera=new THREE.PerspectiveCamera(32,440/360,.1,100);
- camera.position.set(0,0,8.7);camera.lookAt(0,0,0);
+ camera.position.set(0,0,8.0);camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.25));
  renderer.setSize(host.clientWidth||440,host.clientHeight||360,false);
