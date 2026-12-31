@@ -1,0 +1,1 @@
+The browser audit runs against both the checked-out HTML and the public GitHub Pages deployment to detect differences between source and published output.
