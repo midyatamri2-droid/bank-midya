@@ -412,13 +412,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .menu-wrap{right:12px!important}
 }
 
-/* Oversized bearing is cropped inside the hero only, and scrolls with the page. */
+/* Half-bearing fills the left 214px zone, cropped at the phone edge; stays in hero flow and keeps spin/oil interaction. */
 .hero-premium{position:relative!important;overflow:hidden!important;isolation:isolate}
 .hero-premium>.hero-visual{
- position:absolute!important;top:-34px!important;left:-385px!important;
- width:790px!important;height:430px!important;min-height:0!important;
+ position:absolute!important;top:-80px!important;left:-365px!important;
+ width:730px!important;height:300px!important;min-height:0!important;
  margin:0!important;max-width:none!important;display:block!important;
- visibility:visible!important;opacity:.92!important;z-index:0!important;
+ visibility:visible!important;opacity:.96!important;z-index:0!important;
  overflow:hidden!important;pointer-events:none!important;
  filter:drop-shadow(18px 26px 28px rgba(0,0,0,.72));
 }
@@ -433,7 +433,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .hero-premium>.hero-visual:after{display:none!important}
 .hero-premium>.hero-copy,.hero-premium>.hero-bottomline{position:relative!important;z-index:2!important}
 @media(max-width:600px){
- .hero-premium>.hero-visual{top:-22px!important;left:-385px!important;width:790px!important;height:390px!important}
+ .hero-premium>.hero-visual{top:-80px!important;left:-365px!important;width:730px!important;height:300px!important}
  .hero-premium>.hero-visual>.bearing-hero-art{width:100%!important;left:0!important;top:0!important}
 }
 </style></head><body>
