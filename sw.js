@@ -32,6 +32,8 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Never serve or store the worker script through its own runtime cache.
+  if (url.pathname.endsWith("/sw.js")) return;
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
