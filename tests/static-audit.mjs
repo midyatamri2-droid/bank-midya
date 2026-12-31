@@ -51,3 +51,4 @@ const report = {
 };
 console.log("BANK_MIDYA_STATIC_AUDIT", JSON.stringify(report, null, 2));
 if (duplicateIds.length) throw new Error("Duplicate HTML ids: " + duplicateIds.join(", "));
+if (missingButtonTypes) throw new Error("Buttons missing explicit type=button/submit: " + missingButtonTypes);
