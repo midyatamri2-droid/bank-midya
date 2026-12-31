@@ -23,3 +23,7 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/browser-audit.mjs
+      - name: Audit the live GitHub Pages deployment
+        env:
+          BASE_URL: https://midyatamri2-droid.github.io/bank-midya
+        run: node tests/browser-audit.mjs
