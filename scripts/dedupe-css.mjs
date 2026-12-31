@@ -45,7 +45,25 @@ root.walkRules(rule => {
     if (!(rule.nodes || []).some(node => node.type === "comment")) rule.remove();
   }
 });
+let mergedRules = 0;
+function mergeAdjacentRules(container) {
+  if (!container.nodes) return;
+  for (let i = 0; i < container.nodes.length - 1;) {
+    const current = container.nodes[i];
+    const next = container.nodes[i + 1];
+    if (current.type === "rule" && next.type === "rule" && current.selector === next.selector) {
+      for (const node of [...(next.nodes || [])]) current.append(node.clone());
+      next.remove();
+      mergedRules++;
+    } else {
+      if (current.type === "atrule") mergeAdjacentRules(current);
+      i++;
+    }
+  }
+  for (const node of container.nodes) if (node.type === "atrule") mergeAdjacentRules(node);
+}
+mergeAdjacentRules(root);
 const updatedStyle = "<style>" + root.toString() + "</style>";
 const updatedHtml = html.replace(match[0], updatedStyle);
 if (updatedHtml !== html) fs.writeFileSync(file, updatedHtml);
-console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, beforeBytes: Buffer.byteLength(html), afterBytes: Buffer.byteLength(updatedHtml) }));
+console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, mergedRules, beforeBytes: Buffer.byteLength(html), afterBytes: Buffer.byteLength(updatedHtml) }));
