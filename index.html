@@ -758,6 +758,59 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
  .main-menu.open{transform:translateY(0) scale(1)}
 }
 
+
+/* Compact hero: prioritize the search workspace */
+.hero-premium{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 172px!important;
+ grid-template-areas:none!important;
+ align-items:center!important;
+ gap:12px!important;
+ max-width:940px!important;
+ min-height:164px!important;
+ padding:12px 18px!important;
+ margin:8px auto 4px!important;
+ text-align:right!important;
+}
+.hero-premium .hero-copy{
+ grid-column:1!important;grid-row:1!important;
+ padding:0!important;min-width:0;
+}
+.hero-premium h1{
+ font-size:clamp(25px,3.2vw,38px)!important;
+ line-height:1.45!important;
+ margin:0 0 5px!important;
+ letter-spacing:-.7px!important;
+}
+.hero-premium .hero-copy p{
+ font-size:11px!important;line-height:1.8!important;
+ max-width:520px!important;margin:0!important;
+}
+.hero-premium .hero-actions{display:none!important}
+.hero-premium .hero-bearing-overlay{
+ position:relative!important;grid-column:2!important;grid-row:1!important;
+ inset:auto!important;width:172px!important;height:140px!important;
+ min-width:0!important;opacity:1!important;pointer-events:auto!important;
+}
+.hero-premium .hero-visual{position:absolute!important;inset:0!important}
+.hero-premium .bearing-hero-art{width:100%!important;height:100%!important}
+.search-hub{margin-top:5px!important}
+.search{margin-top:8px!important}
+@media(max-width:600px){
+ .hero-premium{
+  grid-template-columns:minmax(0,1fr) 104px!important;
+  min-height:112px!important;
+  gap:5px!important;
+  padding:8px 7px!important;
+  margin:4px auto 2px!important;
+ }
+ .hero-premium h1{font-size:clamp(20px,5.5vw,27px)!important;line-height:1.5!important;margin:0 0 3px!important}
+ .hero-premium .hero-copy p{font-size:9px!important;line-height:1.65!important}
+ .hero-premium .hero-bearing-overlay{width:104px!important;height:100px!important}
+ .search-hub{margin-top:3px!important}
+ .search{margin-top:6px!important;padding:12px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -773,7 +826,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
 <section class="hero hero-premium">
  <div class="hero-copy">
   
-  <h1>هر قطعه‌ای،<br><em>با یک جستجو</em></h1>
+  <h1>قطعه‌تو هوشمندانه<br><em>پیدا کن!</em></h1>
   <p>مرجع تخصصی جستجوی بلبرینگ، رولبرینگ و کاسه‌نمد؛ بر اساس ابعاد، کد فنی، نام قطعه و مدل خودرو.</p>
   <div class="hero-actions">
    <a class="hero-cta" href="./shop.html">ورود به فروشگاه <span>←</span></a>
