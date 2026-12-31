@@ -36,10 +36,14 @@ for (const selector of selectors) {
 }
 console.log("BANK_MIDYA_BROWSER_AUDIT", JSON.stringify({ results, errors }, null, 2));
 if (results.length !== 10) throw new Error("Expected 10 dimensional search controls, got " + results.length);
-const white = results.filter(x =>
-  (x.backgroundColor === "rgb(255, 255, 255)" || x.backgroundColor === "rgba(0, 0, 0, 0)") &&
+const invalid = results.filter(x =>
+  ["rgb(255, 255, 255)", "rgb(239, 239, 239)", "rgba(0, 0, 0, 0)"].includes(x.backgroundColor) &&
   x.backgroundImage === "none"
 );
-if (white.length) throw new Error("White/transparent controls detected: " + JSON.stringify(white));
+if (invalid.length) throw new Error("Native white/transparent controls detected: " + JSON.stringify(invalid));
+const required = results.filter(x => x.selector === "#search" || x.selector === "#reset");
+if (required.length !== 2 || required.some(x => x.backgroundImage === "none")) {
+  throw new Error("Primary search/reset button gradients missing: " + JSON.stringify(required));
+}
 if (errors.length) throw new Error("Browser JavaScript errors: " + errors.join(" | "));
 await browser.close();
