@@ -743,7 +743,7 @@ body{
  border-radius:12px!important;transition:transform .18s,filter .18s,border-color .18s!important;
 }
 .btn.go{background:linear-gradient(135deg,#ff7c24,#e95b00)!important;box-shadow:0 8px 22px rgba(255,106,0,.17)!important}
-.btn.clear,.type-tab{border:1px solid rgba(165,188,198,.2)!important;background:rgba(255,255,255,.045)!important;color:#d9e1e5!important}
+.btn.clear{border:1px solid rgba(165,188,198,.2)!important;background:rgba(255,255,255,.045)!important;color:#d9e1e5!important}
 .type-tab.active{border-color:rgba(255,106,0,.65)!important;background:rgba(255,106,0,.13)!important;color:#ffad75!important}
 .chip{background:rgba(255,255,255,.045)!important;border:1px solid rgba(160,184,195,.13)!important;color:#9eafb8!important}
 .cards{gap:12px!important}
@@ -1373,114 +1373,39 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
   background:linear-gradient(145deg,#34454e,#192329)!important;
   border-color:#ff9a54!important;transform:translateY(-1px);
 }
-#searchHub .search-modes button.mode,
-#searchHub #bearingTypes button.type-tab,
-#searchHub .buttons button.btn{
-  -webkit-appearance:none!important;appearance:none!important;
-  background-color:#172229!important;
-  background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
-  color:#e8eef1!important;
-  border:1px solid #46565e!important;
-  border-radius:11px!important;
-  font-family:Vazirmatn,sans-serif!important;font-weight:800!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.055),0 5px 13px rgba(0,0,0,.16)!important;
-  text-shadow:none!important;
-}
-#searchHub .search-modes button.mode .mode-copy b{color:#f0f4f6!important;font-weight:900!important}
-#searchHub .search-modes button.mode .mode-copy small{color:#aab8bf!important}
-#searchHub .search-modes button.mode.active,
-#searchHub #bearingTypes button.type-tab.active{
-  background-color:#34251d!important;
-  background-image:linear-gradient(145deg,rgba(255,116,23,.25),#1a2227)!important;
-  color:#ffb27e!important;border-color:#ff7417!important;
-  box-shadow:inset 0 0 0 1px rgba(255,116,23,.2),0 6px 16px rgba(0,0,0,.2)!important;
-}
-#searchHub .search-modes button.mode.active .mode-copy b{color:#ffb27e!important}
-#searchHub .search-modes button.mode:hover,
-#searchHub #bearingTypes button.type-tab:hover{
-  background-image:linear-gradient(145deg,#34454e,#192329)!important;
-  border-color:#ff8a3d!important;color:#fff!important;
-}
-#searchHub .buttons button.btn.go{
-  background-image:linear-gradient(120deg,#ff9a4e,#ff7417 65%,#e65b08)!important;
-  background-color:#ff7417!important;color:#171b1e!important;border-color:#ff8a3d!important;
-  font-weight:900!important;
-}
-#searchHub .buttons button.btn.clear,
-#searchHub .buttons button.btn.web-search-btn{
-  background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
-  background-color:#172229!important;color:#e8eef1!important;
-}
-@media(max-width:600px){#siteApp .top-premium .top-tools a.header-contact{min-height:36px!important;padding:6px 9px!important;gap:6px!important;font-size:10px!important}
-#siteApp .top-premium .top-tools a.header-contact b{font-size:10px!important}}
-
-
-/* BANK MIDYA — one final, authoritative search-control theme */
-#searchHub .search-modes > button.mode,
-#searchHub #bearingTypes > button.type-tab,
-#searchHub .buttons > button.btn{
+/* Single source of truth for search controls — graphite/steel with copper accent */
+#siteApp #searchHub .search-modes > button.mode,
+#siteApp #searchHub #bearingTypes > button.type-tab,
+#siteApp #searchHub .buttons > button.btn{
  -webkit-appearance:none!important;appearance:none!important;
- background:#202b31!important;
- background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
- color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
- border:1px solid #53636b!important;border-radius:11px!important;
- font-family:Vazirmatn,sans-serif!important;font-weight:800!important;
- text-shadow:none!important;opacity:1!important;
- box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important;
-}
-#searchHub .search-modes > button.mode .mode-copy b,
-#searchHub .search-modes > button.mode .mode-icon{color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important}
-#searchHub .search-modes > button.mode .mode-copy small{color:#b8c4ca!important;-webkit-text-fill-color:#b8c4ca!important}
-#searchHub .search-modes > button.mode.active,
-#searchHub #bearingTypes > button.type-tab.active{
- background:#3a281d!important;background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
- color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;border-color:#ff8a3d!important;
- box-shadow:inset 0 0 0 1px rgba(255,138,61,.24),0 5px 15px rgba(0,0,0,.22)!important;
-}
-#searchHub .search-modes > button.mode.active .mode-copy b,
-#searchHub .search-modes > button.mode.active .mode-icon{color:#ffc092!important;-webkit-text-fill-color:#ffc092!important}
-#searchHub .buttons > button.btn.go{
- background:#ff8a3d!important;background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
- color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border-color:#ff9a54!important;font-weight:900!important;
-}
-#searchHub .buttons > button.btn.clear,
-#searchHub .buttons > button.btn.web-search-btn{
- background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
- color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border-color:#53636b!important;
-}
-#searchHub .search-modes > button.mode:hover,
-#searchHub #bearingTypes > button.type-tab:hover,
-#searchHub .buttons > button.btn:hover{border-color:#ff9a54!important;filter:brightness(1.12)!important}
-#searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
-@media(max-width:600px){
- #searchHub .search-modes > button.mode{min-height:58px!important}
- #searchHub #bearingTypes > button.type-tab{min-height:38px!important}
- #searchHub .buttons > button.btn{min-height:42px!important;font-size:10px!important}
-}
-
-
-/* Dimension category buttons: explicit site palette */
-html body #siteApp #searchHub #bearingTypes > button.type-tab{
  background-color:#202b31!important;
  background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
  color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
- border:1px solid #53636b!important;border-radius:10px!important;
- font-weight:800!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 12px rgba(0,0,0,.2)!important;
+ border:1px solid #53636b!important;border-radius:11px!important;
+ font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
+ text-shadow:none!important;opacity:1!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important;
 }
-html body #siteApp #searchHub #bearingTypes > button.type-tab.active{
+#siteApp #searchHub .search-modes > button.mode.active,
+#siteApp #searchHub #bearingTypes > button.type-tab.active{
  background-color:#3a281d!important;
  background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
  color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;
- border:1px solid #ff8a3d!important;
+ border-color:#ff8a3d!important;
 }
-html body #siteApp #searchHub .buttons > button#search{
- background:#ff8a3d!important;background-image:linear-gradient(120deg,#ffad69,#ff7417)!important;
- color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ff9a54!important;font-weight:900!important;
+#siteApp #searchHub .buttons > button#search{
+ background-color:#ff8a3d!important;
+ background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
+ color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;
+ border-color:#ff9a54!important;font-weight:900!important;
 }
-html body #siteApp #searchHub .buttons > button#reset{
- background:#202b31!important;background-image:linear-gradient(145deg,#2b3941,#151e23)!important;
- color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;
+#siteApp #searchHub .buttons > button#reset{
+ background-color:#202b31!important;
+ background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
+ color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
+ border-color:#53636b!important;
 }
+#siteApp #searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
 
 </style></head><body>
 <div id="entryGate">
@@ -1555,11 +1480,11 @@ html body #siteApp #searchHub .buttons > button#reset{
    <div class="field"><label id="thirdDimensionLabel">عرض · B (mm)</label><input id="b" inputmode="decimal" placeholder="مثلاً 11"></div>
   </div>
   <div class="type-tabs" id="bearingTypes">
-   <button class="type-tab active" data-kind="همه" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">همه قطعات</button>
-   <button class="type-tab" data-kind="بلبرینگ" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">بلبرینگ</button>
-   <button class="type-tab" data-kind="رولبرینگ" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">رولبرینگ</button>
-   <button class="type-tab" data-kind="کف‌گرد" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">بلبرینگ کف‌گرد</button>
-   <button class="type-tab" data-kind="کاسه‌نمد" type="button" style="background:#202b31;background-image:linear-gradient(145deg,#2b3941,#151e23);color:#f2f5f7;-webkit-text-fill-color:#f2f5f7;border:1px solid #53636b;border-radius:10px;font-weight:800">کاسه‌نمد</button>
+   <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
+   <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
+   <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
+   <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
+   <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
   </div>
   <div class="buttons"><button class="btn go" id="search">جستجوی ابعادی</button><button class="btn clear" id="reset">پاک کردن</button></div>
   <div class="hints"><span class="chip">ورود اعداد فارسی یا لاتین</span><span class="chip">نتایج دقیق و مشابه جداگانه</span><span class="chip">ابعاد بر حسب میلی‌متر</span></div>
@@ -2791,48 +2716,6 @@ const gate=document.getElementById("entryGate"),app=document.getElementById("sit
 const entryForm=document.getElementById("entryForm");
 const nameInput=document.getElementById("visitorName");
 const gateError=document.getElementById("gateError");
-/* Final runtime theme layer: appended after every static stylesheet so search controls cannot inherit browser-white button styling. */
-function ensureSearchControlTheme(){
- if(document.getElementById("bankMidyaSearchThemeRuntime"))return;
- const style=document.createElement("style");
- style.id="bankMidyaSearchThemeRuntime";
- style.textContent=`
-  #siteApp #searchHub .search-modes > button.mode,
-  #siteApp #searchHub #bearingTypes > button.type-tab,
-  #siteApp #searchHub .buttons > button.btn{
-   -webkit-appearance:none!important;appearance:none!important;
-   background-color:#202b31!important;
-   background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
-   color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
-   border:1px solid #53636b!important;border-radius:11px!important;
-   font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
-   text-shadow:none!important;opacity:1!important;
-   box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important;
-  }
-  #siteApp #searchHub .search-modes > button.mode.active,
-  #siteApp #searchHub #bearingTypes > button.type-tab.active{
-   background-color:#3a281d!important;
-   background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
-   color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;
-   border-color:#ff8a3d!important;
-   box-shadow:inset 0 0 0 1px rgba(255,138,61,.24),0 5px 15px rgba(0,0,0,.22)!important;
-  }
-  #siteApp #searchHub .buttons > button#search{
-   background-color:#ff8a3d!important;
-   background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
-   color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;
-   border-color:#ff9a54!important;font-weight:900!important;
-  }
-  #siteApp #searchHub .buttons > button#reset{
-   background-color:#202b31!important;
-   background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
-   color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
-   border-color:#53636b!important;
-  }
-  #siteApp #searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
- `;
- document.head.appendChild(style);
-}
 function showVisitor(v){
  ensureSearchControlTheme();
  gate.style.display="none";app.style.display="block";
