@@ -393,8 +393,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .hero-premium>.hero-bottomline{justify-content:center!important}
 }
 .hero-visual{position:relative;aspect-ratio:440/360}
-.bearing-photo{position:absolute;z-index:1;left:50%;top:50%;width:min(94%,410px);height:94%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--bearing-angle,0deg));transform-origin:center;filter:drop-shadow(0 20px 25px rgba(0,0,0,.5));pointer-events:none;user-select:none;-webkit-user-drag:none}
-.bearing-hero-art{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab}
+.bearing-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute;z-index:10;left:50%;top:50%;width:min(94%,410px);height:94%;object-fit:contain;transform:translate(-50%,-50%) rotate(var(--bearing-angle,0deg));transform-origin:center;filter:drop-shadow(0 20px 25px rgba(0,0,0,.5));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.bearing-hero-art{position:absolute;z-index:11;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
 #bearingLubeSpray{pointer-events:none}
 @media(max-width:600px){.hero-visual{min-height:0!important;width:100%;max-width:430px;margin-inline:auto}.bearing-photo{width:min(94%,390px);height:96%}.bearing-hero-art{width:100%;height:100%}}
@@ -443,7 +443,7 @@ function bankMidyaEnter(){
  <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
   <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
   <div class="visual-glow"></div>
-  <img class="bearing-photo" src="./E46F3B38-45EC-4E42-A94F-80A042E26574.png" alt="بلبرینگ صنعتی واقعی" draggable="false">
+  <img class="bearing-photo" src="/bank-midya/E46F3B38-45EC-4E42-A94F-80A042E26574.png" alt="بلبرینگ صنعتی واقعی" draggable="false">
   <svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="افکت چرخش و پاشش روغن بلبرینگ">
    <defs>
     <radialGradient id="oilDroplet" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#ffd36a"/><stop offset=".48" stop-color="#f59a24"/><stop offset=".78" stop-color="#b95a10"/><stop offset="1" stop-color="#6f310b"/></radialGradient>
