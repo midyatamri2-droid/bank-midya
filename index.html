@@ -811,6 +811,86 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
  .search{margin-top:6px!important;padding:12px!important}
 }
 
+
+/* BANK MIDYA — clean compact hero layout (single final authority) */
+.hero-premium{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 230px!important;
+ grid-template-areas:none!important;
+ align-items:center!important;
+ gap:16px!important;
+ min-height:205px!important;
+ max-width:100%!important;
+ margin:8px 0 10px!important;
+ padding:14px 20px!important;
+ text-align:right!important;
+ border:1px solid rgba(145,163,173,.28)!important;
+ border-radius:20px!important;
+ background:radial-gradient(ellipse at 18% 50%,rgba(255,106,0,.10),transparent 42%),linear-gradient(115deg,#182126,#101619 72%)!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.05)!important;
+ overflow:hidden!important;
+}
+.hero-premium:before{content:none!important}
+.hero-premium:after{display:none!important}
+.hero-premium>.hero-copy{
+ grid-column:1!important;grid-row:1!important;grid-area:auto!important;
+ min-width:0!important;max-width:none!important;padding:0!important;
+ position:relative!important;z-index:3!important;
+}
+.hero-premium .eyebrow{display:none!important}
+.hero-premium h1{
+ margin:0 0 5px!important;
+ font-size:clamp(27px,3.8vw,42px)!important;
+ line-height:1.42!important;letter-spacing:-.8px!important;
+}
+.hero-premium h1 em{
+ background:linear-gradient(100deg,#ff6a00,#ffb27b)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+.hero-premium .hero-copy p{
+ max-width:560px!important;margin:0!important;
+ color:#b8c4ca!important;font-size:12px!important;line-height:1.9!important;
+}
+.hero-premium .hero-actions{
+ display:flex!important;justify-content:flex-start!important;align-items:center!important;
+ flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;margin-top:10px!important;
+}
+.hero-premium .hero-cta{font-size:10px!important;padding:7px 11px!important}
+.hero-premium>.hero-bearing-overlay{
+ grid-column:2!important;grid-row:1!important;grid-area:auto!important;
+ position:relative!important;inset:auto!important;
+ width:100%!important;height:178px!important;min-height:0!important;max-width:230px!important;
+ margin:0!important;opacity:1!important;transform:none!important;
+ overflow:visible!important;pointer-events:none!important;filter:drop-shadow(0 12px 16px #0008)!important;
+}
+.hero-premium .hero-bearing-overlay .hero-visual{
+ position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-width:none!important;margin:0!important;
+ display:block!important;overflow:visible!important;opacity:1!important;
+}
+.hero-premium .hero-bearing-overlay .bearing-hero-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;overflow:visible!important;pointer-events:auto!important;
+}
+.hero-premium .hero-bottomline{display:none!important}
+.search-hub{margin:0 auto 14px!important;scroll-margin-top:12px}
+@media(max-width:600px){
+ .hero-premium{
+  grid-template-columns:minmax(0,1fr) 112px!important;
+  gap:4px!important;min-height:132px!important;
+  margin:4px 0 7px!important;padding:8px 8px!important;
+  border-radius:15px!important;
+ }
+ .hero-premium>.hero-copy{padding:0 2px!important}
+ .hero-premium h1{font-size:clamp(20px,5.7vw,27px)!important;line-height:1.48!important;margin:0 0 3px!important}
+ .hero-premium .hero-copy p{font-size:9px!important;line-height:1.65!important}
+ .hero-premium .hero-actions{gap:5px!important;margin-top:6px!important}
+ .hero-premium .hero-cta{font-size:8px!important;padding:6px 7px!important;gap:4px!important}
+ .hero-premium>.hero-bearing-overlay{width:112px!important;height:108px!important;max-width:112px!important}
+ .hero-premium .hero-bottomline{display:none!important}
+ .search-hub{margin:0 auto 10px!important;padding:12px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
