@@ -4,8 +4,6 @@ window.bankMidyaSupabase=supabase;
 const gate=document.getElementById("entryGate");
 if(gate){
  const guestForm=document.getElementById("guestForm"),guestName=document.getElementById("guestName"),memberTab=document.getElementById("memberTab"),guestTab=document.getElementById("guestTab"),memberForm=document.getElementById("entryForm"),nameInput=document.getElementById("visitorName"),password=document.getElementById("visitorPassword"),error=document.getElementById("gateError"),submit=document.getElementById("entrySubmit");
- const setMode=member=>{guestForm.hidden=member;memberForm.hidden=!member;guestTab.classList.toggle("active",!member);memberTab.classList.toggle("active",member);guestTab.setAttribute("aria-selected",String(!member));memberTab.setAttribute("aria-selected",String(member));error.style.display="none";};
- guestTab.addEventListener("click",()=>setMode(false));memberTab.addEventListener("click",()=>setMode(true));
  const fail=msg=>{error.textContent=msg;error.style.display="block";submit.disabled=false;submit.textContent="ورود به حساب";};
  const memberEmail=name=>{const encoded=Array.from(name.trim().normalize("NFC").split(" ").filter(Boolean).join(" ")).map(ch=>ch.codePointAt(0).toString(16)).join("-");return "member-"+encoded+"@members.bankmidya.invalid";};
  async function enter(session){
