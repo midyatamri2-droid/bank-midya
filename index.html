@@ -2717,7 +2717,6 @@ const entryForm=document.getElementById("entryForm");
 const nameInput=document.getElementById("visitorName");
 const gateError=document.getElementById("gateError");
 function showVisitor(v){
- ensureSearchControlTheme();
  gate.style.display="none";app.style.display="block";
  document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name;
  if(!window.bankMidyaIncomingSearchHandled){
