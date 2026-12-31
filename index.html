@@ -924,6 +924,45 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
  .hero-premium .hero-cta{font-size:8px!important;padding:5px 6px!important}
 }
 
+
+/* BANK MIDYA MECHANICAL WORLD — spring, balls & retaining hardware */
+.hero-premium{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);grid-template-areas:"copy visual" "line line";direction:rtl;gap:8px 26px;padding:38px 12px 18px;min-height:490px}
+.hero-copy{grid-area:copy;max-width:570px}
+.hero-bearing-overlay{grid-area:visual;position:relative!important;display:grid;place-items:center;width:100%!important;height:390px!important;max-width:none!important;overflow:visible!important;isolation:isolate}
+.hero-visual.bearing-corner-visual{position:relative!important;width:min(100%,440px)!important;height:350px!important;max-width:none!important;inset:auto!important;transform:none!important;display:grid;place-items:center}
+.bearing-hero-art{width:100%!important;height:100%!important;max-width:440px;overflow:visible;filter:drop-shadow(0 22px 24px #0009)}
+.mechanical-orbit{position:absolute;inset:5% 4%;pointer-events:none;z-index:-1}
+.mechanical-orbit:before,.mechanical-orbit:after{content:"";position:absolute;border:1px solid rgba(183,198,205,.18);border-radius:50%;inset:7% 9%;transform:rotate(-18deg) scaleY(.55)}
+.mechanical-orbit:after{inset:0 2%;border-color:rgba(255,116,23,.28);transform:rotate(26deg) scaleY(.72)}
+.midya-spring{position:absolute;width:118px;height:300px;left:1%;top:9%;transform:rotate(23deg);opacity:.9;filter:drop-shadow(0 8px 8px #0009)}
+.midya-spring path{fill:none;stroke:#71818a;stroke-width:11;stroke-linecap:round}
+.midya-spring .spring-highlight{stroke:#e5edf0;stroke-width:3;opacity:.85}
+.midya-ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 29% 24%,#fff 0 5%,#e8eef1 14%,#aebbc2 34%,#58666e 62%,#dce4e8 78%,#39464d 100%);box-shadow:inset -4px -5px 8px #10171b,0 8px 18px #0009,0 0 14px #cbd6dc30;animation:ballFloat 5s ease-in-out infinite}
+.midya-ball.b1{width:27px;height:27px;right:5%;top:12%}
+.midya-ball.b2{width:17px;height:17px;left:11%;bottom:16%;animation-delay:-1.6s}
+.midya-ball.b3{width:12px;height:12px;right:15%;bottom:9%;animation-delay:-3s}
+.midya-washer{position:absolute;width:64px;height:64px;border:9px solid #87969e;border-radius:50%;box-shadow:inset 0 0 0 3px #e4ebee,0 9px 18px #0009;background:radial-gradient(circle,#11191e 0 38%,#52616a 41% 53%,#12191e 57%);left:2%;bottom:8%;transform:rotateX(58deg) rotateZ(-20deg);opacity:.9}
+.midya-washer:after{content:"";position:absolute;inset:-5px;border:2px solid #dce4e8;border-radius:50%;opacity:.5}
+.midya-label{position:absolute;z-index:3;font-size:9px;letter-spacing:1.5px;color:#aab8bf;border:1px solid #91a1aa38;background:#0a1116b8;border-radius:30px;padding:6px 10px;backdrop-filter:blur(8px)}
+.midya-label.spring-label{left:0;top:3%}
+.midya-label.ball-label{right:0;bottom:2%}
+@keyframes ballFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-11px,0)}}
+.hero-bottomline{grid-area:line}
+@media(max-width:760px){
+ .hero-premium{grid-template-columns:1fr;grid-template-areas:"visual" "copy" "line";padding:16px 2px 12px;gap:0;min-height:0;text-align:center}
+ .hero-bearing-overlay{height:285px!important;margin:0 auto -2px;max-width:390px!important}
+ .hero-visual.bearing-corner-visual{width:min(100%,340px)!important;height:270px!important}
+ .midya-spring{width:82px;height:220px;left:0;top:9%}
+ .midya-washer{width:48px;height:48px;border-width:7px;left:3%;bottom:7%}
+ .midya-ball.b1{width:20px;height:20px}
+ .hero-copy{padding:0 12px 8px;margin:auto}
+ .hero-premium h1{font-size:clamp(34px,9vw,48px);margin:7px 0}
+ .hero-premium .hero-copy p{margin:auto;font-size:12px}
+ .hero-actions{justify-content:center;margin-top:15px}
+ .hero-bottomline{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.midya-ball{animation:none}}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -979,6 +1018,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
    <circle cx="220" cy="166" r="8" fill="#ff7417" opacity=".9"/>
   <g id="bearingLubeSpray" aria-hidden="true"></g>
    </svg></div></div>
+ <div class="mechanical-orbit" aria-hidden="true"></div>
+  <svg class="midya-spring" viewBox="0 0 120 300" aria-hidden="true"><path d="M60 4 C8 17 112 31 60 45 S8 73 60 87 S112 115 60 129 S8 157 60 171 S112 199 60 213 S8 241 60 255 S112 283 60 296"/><path class="spring-highlight" d="M60 4 C8 17 112 31 60 45 S8 73 60 87 S112 115 60 129 S8 157 60 171 S112 199 60 213 S8 241 60 255 S112 283 60 296"/></svg>
+  <span class="midya-ball b1" aria-hidden="true"></span><span class="midya-ball b2" aria-hidden="true"></span><span class="midya-ball b3" aria-hidden="true"></span>
+  <span class="midya-washer" aria-hidden="true"></span>
+  <span class="midya-label spring-label">PRECISION SPRING</span><span class="midya-label ball-label">STEEL BALLS · 01</span>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
 
