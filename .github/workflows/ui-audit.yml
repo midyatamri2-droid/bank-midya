@@ -28,6 +28,14 @@ jobs:
         run: |
           python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
           echo $! >/tmp/bankmidya-server.pid
+      - name: Capture published action-button baseline
+        env:
+          BASE_URL: https://midyatamri2-droid.github.io/bank-midya
+        run: node tests/button-fingerprint.mjs capture /tmp/live-buttons.json
+      - name: Capture candidate action-button styles
+        run: node tests/button-fingerprint.mjs capture /tmp/candidate-buttons.json
+      - name: Verify action-button refactor preserves appearance
+        run: node tests/button-fingerprint.mjs compare /tmp/live-buttons.json /tmp/candidate-buttons.json
       - name: Capture pre-cleanup style fingerprint
         run: node tests/style-fingerprint.mjs capture /tmp/before-styles.json
       - name: Remove safely superseded CSS declarations

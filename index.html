@@ -1126,6 +1126,37 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 #siteApp #searchHub .buttons > #reset:hover{border-color:#ff9148!important}
 #siteApp #searchHub button:focus-visible{outline:2px solid #ff9a54!important;outline-offset:3px!important}
 
+
+/* Unified appearance for all action buttons: one authoritative source */
+#siteApp #searchHub .buttons > button#codeSearch,
+#siteApp #searchHub .buttons > button#partSearch,
+#siteApp #adminSave,#siteApp #vehicleSearchBtn{
+  -webkit-appearance:none!important;appearance:none!important;
+  background-color:#ff812b!important;
+  background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;
+  color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;
+  border:1px solid #ffb071!important;border-radius:11px!important;
+  font-weight:900!important;opacity:1!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
+}
+#siteApp #searchHub .buttons > button#codeWeb,
+#siteApp #searchHub .buttons > button#partWeb{
+  -webkit-appearance:none!important;appearance:none!important;
+  background-color:#172229!important;background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
+  color:#edf2f4!important;
+  border:1px solid #52636c!important;font-weight:800!important;
+  box-shadow:0 4px 12px #0005!important;
+}
+#siteApp #searchHub .buttons > button#codeReset,
+#siteApp #searchHub .buttons > button#partReset,
+#siteApp #adminClear{
+  -webkit-appearance:none!important;appearance:none!important;
+  background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
+  color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
+  border:1px solid #53656e!important;border-radius:11px!important;
+  font-weight:800!important;opacity:1!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
+}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -1212,13 +1243,13 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
  <div class="mode-panel" id="codePanel">
   <div class="advanced-intro">کد حک‌شده، شماره فنی، برند یا نوشته روی بدنه قطعه را وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="codeQuery" autocomplete="off" placeholder="مثلاً HC5RPA ، SKF 6205-2RS1 ، NOK"></div>
-  <div class="buttons"><button type="button" class="btn go" id="codeSearch" style="appearance:none!important;-webkit-appearance:none!important;background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ffb071!important;border-radius:11px!important;font-weight:900!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">جستجوی کد</button><button class="btn web-search-btn" id="codeWeb" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">⌕ جستجوی وب + هوش مصنوعی</button><button class="btn clear" id="codeReset" type="button" style="appearance:none!important;-webkit-appearance:none!important;background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;border:1px solid #53656e!important;border-radius:11px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">پاک کردن</button></div>
+  <div class="buttons"><button type="button" class="btn go" id="codeSearch">جستجوی کد</button><button class="btn web-search-btn" id="codeWeb" type="button">⌕ جستجوی وب + هوش مصنوعی</button><button class="btn clear" id="codeReset" type="button">پاک کردن</button></div>
   <div class="hints"><span class="chip">کد و حروف انگلیسی</span><span class="chip">شماره فنی سازنده</span><span class="chip">کد کاسه‌نمد</span></div>
  </div>
  <div class="mode-panel" id="partPanel">
   <div class="advanced-intro">نام قطعه یا خودرو را همان‌طور که مشتری می‌گوید وارد کن.</div>
   <div class="query"><span class="glass">⌕</span><input id="partQuery" autocomplete="off" placeholder="مثلاً چرخ جلو ماکسیما یا کاسه‌نمد فرمان ۲۰۶"></div>
-  <div class="buttons"><button type="button" class="btn go" id="partSearch" style="appearance:none!important;-webkit-appearance:none!important;background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ffb071!important;border-radius:11px!important;font-weight:900!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">جستجوی نام قطعه</button><button class="btn web-search-btn" id="partWeb" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">⌕ جستجوی وب</button><button type="button" class="btn clear" id="partReset" style="appearance:none!important;-webkit-appearance:none!important;background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;border:1px solid #53656e!important;border-radius:11px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">پاک کردن</button></div>
+  <div class="buttons"><button type="button" class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn web-search-btn" id="partWeb" type="button">⌕ جستجوی وب</button><button type="button" class="btn clear" id="partReset">پاک کردن</button></div>
   <div class="hints"><span class="chip">نام خودرو</span><span class="chip">محل نصب قطعه</span><span class="chip">نام رایج بازار</span></div>
  </div>
 </section>
@@ -1247,10 +1278,10 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 <div class="admin-field"><label for="adminCode">کد فنی</label><input id="adminCode" placeholder="کد یا شماره روی قطعه"></div>
 <div class="admin-field"><label for="adminBrand">برند</label><input id="adminBrand" placeholder="مثلاً SKF"></div>
 <div class="admin-field"><label for="adminSource">منبع / توضیح</label><input id="adminSource" placeholder="منبع کاتالوگ یا ثبت کاربر"></div></div>
-<div class="admin-actions"><button class="btn go" id="adminSave" type="button" style="appearance:none!important;-webkit-appearance:none!important;background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ffb071!important;border-radius:11px!important;font-weight:900!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">ذخیره رکورد</button><button class="btn clear" id="adminClear" type="button" style="appearance:none!important;-webkit-appearance:none!important;background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;border:1px solid #53656e!important;border-radius:11px!important;font-weight:800!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">پاک کردن فرم</button></div>
+<div class="admin-actions"><button class="btn go" id="adminSave" type="button">ذخیره رکورد</button><button class="btn clear" id="adminClear" type="button">پاک کردن فرم</button></div>
 <div class="sh"><b>رکوردهای افزوده‌شده از این دستگاه</b><small id="adminLocalCount">۰ رکورد</small></div>
 <div class="admin-list" id="adminLocalList"><div class="admin-empty">هنوز رکوردی از این پنل ثبت نشده است.</div></div></section>
-<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button" aria-expanded="false" aria-controls="vehiclePanel">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button" style="appearance:none!important;-webkit-appearance:none!important;background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ffb071!important;border-radius:11px!important;font-weight:900!important;box-shadow:0 5px 14px rgba(0,0,0,.24)!important;">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
+<section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button" aria-expanded="false" aria-controls="vehiclePanel">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
 
 <section class="global-catalogs" id="globalCatalogs">
  <button class="vehicle-toggle global-catalog-toggle" id="globalCatalogsToggle" type="button" aria-expanded="false" aria-controls="globalCatalogsPanel">◎ کاتالوگ‌های جهانی <span style="float:left;color:#ffad75">＋</span></button>
