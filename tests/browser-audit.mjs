@@ -74,10 +74,13 @@ if (diagnosticResponse?.ok()) {
     status: document.querySelector("#status")?.textContent,
     rows: document.querySelectorAll("#results tr").length,
     cache: document.querySelector("#cache")?.textContent,
-    worker: document.querySelector("#worker")?.textContent
+    worker: document.querySelector("#worker")?.textContent,
+    sampleButtons: [...document.querySelectorAll(".sample")].map(el => getComputedStyle(el).backgroundColor)
   }));
   console.log("DEVICE_DIAGNOSTIC", JSON.stringify(diagnosticReport));
-  if (!diagnosticReport.status?.includes("بررسی CSS موفق") || diagnosticReport.rows !== 10) {
+  if (!diagnosticReport.status?.includes("بررسی CSS موفق") || diagnosticReport.rows !== 10 ||
+      diagnosticReport.sampleButtons.length !== 2 ||
+      diagnosticReport.sampleButtons.some(x => ["rgb(255, 255, 255)", "rgb(239, 239, 239)"].includes(x))) {
     throw new Error("On-device diagnostic page failed: " + JSON.stringify(diagnosticReport));
   }
 } else {
