@@ -76,8 +76,8 @@ iframe{position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visib
   status.textContent=bad.length?"در این مرورگر، "+bad.length+" کنترل رنگ پس‌زمینهٔ غیرمنتظره دارد.":"بررسی CSS موفق: "+all.length+" کنترل رنگ گرافیتی/مسی دارند.";
   const swText=await frame.contentWindow.fetch("./sw.js",{cache:"no-store"}).then(r=>r.text());
   cache.textContent=swText.match(/CACHE_NAME\s*=\s*["']([^"']+)/)?.[1]||"نسخهٔ کش پیدا نشد";
-  const regs=await frame.contentWindow.navigator.serviceWorker?.getRegistrations?.()||[];
-  worker.textContent=frame.contentWindow.navigator.serviceWorker?.controller?.scriptURL||regs.map(r=>r.active?.scriptURL||r.waiting?.scriptURL||r.installing?.scriptURL).filter(Boolean).join(" · ")||"سرویس‌ورکر ثبت نشده است";
+  const controller=frame.contentWindow.navigator.serviceWorker?.controller;
+  worker.textContent=controller?.scriptURL||"در این بارگذاری هنوز سرویس‌ورکر کنترل‌کنندهٔ فعال نیست؛ نسخهٔ کش بالا از فایل sw.js خوانده شده است.";
  }catch(e){status.textContent="بررسی کامل نشد: "+e.message;cache.textContent="—";worker.textContent="—";}
 })();
 </script>
