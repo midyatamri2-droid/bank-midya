@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><meta name="description" content="بانک میدیا؛ جستجوی ابعادی، کد فنی و نام قطعات خودرو."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بانک میدیا"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg"><title>بانک میدیا | جستجوی قطعات</title>
+<html lang="fa" dir="rtl"><head>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><meta name="description" content="بانک میدیا؛ جستجوی ابعادی، کد فنی و نام قطعات خودرو."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بانک میدیا"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg"><title>بانک میدیا | جستجوی قطعات</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 :root{--bg:#0b0e10;--panel:#171c20;--line:#394248;--muted:#a0abb0;--orange:#ff6a00}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b454b,#171c20 42%,#090b0d 85%);color:#f4f6f7;font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}.wrap{max-width:1050px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding:8px 0 20px}.brand{display:flex;gap:12px;align-items:center}.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#fff,#879399 50%,#30383d);display:grid;place-items:center;color:#111;font-weight:900;font-size:26px;box-shadow:0 8px 25px #0009}.brand b{font-size:20px}.brand b span{color:var(--orange)}.tag{font-size:10px;color:#aab4b9;letter-spacing:1.5px}.status{font-size:11px;color:#ffad75;border:1px solid #ff6a0050;border-radius:30px;padding:7px 12px}.hero{text-align:center;padding:55px 0 22px}.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(29px,5vw,47px);margin:10px 0;font-weight:900}.hero h1 em{font-style:normal;color:var(--orange)}.hero p{color:var(--muted);font-size:14px;margin:0}.search{max-width:900px;margin:25px auto;background:linear-gradient(145deg,#252d32,#111619);border:1px solid #68757b70;border-radius:22px;padding:22px;box-shadow:0 25px 65px #0009,inset 0 1px #fff2;position:relative}.search:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--orange),#e3eaed,transparent)}.sh{display:flex;justify-content:space-between;margin-bottom:15px}.sh small{color:var(--muted)}.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field{background:#0b0f11;border:1px solid #424c52;border-radius:12px;padding:10px 13px}.field:focus-within,.query:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px #ff6a0020}.field label{display:block;color:#aeb8bd;font-size:11px}.field input,.query input{width:100%;background:none;border:0;outline:0;color:white;font:600 17px Vazirmatn}.field input::placeholder,.query input::placeholder{color:#69757a;font-size:13px}.or{text-align:center;color:#849096;font-size:11px;margin:14px}.query{display:flex;gap:10px;align-items:center;background:#0b0f11;border:1px solid #424c52;border-radius:12px;padding:12px 14px}.query input{font-size:14px}.glass{color:var(--orange);font-size:22px}.buttons{display:flex;gap:10px;margin-top:15px}.btn{border:0;border-radius:11px;padding:12px 23px;font:800 13px Vazirmatn;cursor:pointer}.go{background:linear-gradient(135deg,#ff913e,#ff5c00);color:#161616}.clear{background:#ffffff0b;border:1px solid #ffffff25;color:#e3e8ea}.hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.chip{font-size:10px;color:#b5c0c5;background:#ffffff0a;border:1px solid #ffffff18;border-radius:30px;padding:5px 9px}.results{max-width:900px;margin:28px auto}.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.rh h2{font-size:16px;margin:0}.count{font-size:11px;color:var(--muted)}.cards{display:grid;gap:10px}.item{background:linear-gradient(110deg,#1d2428,#111619);border:1px solid #374147;border-radius:14px;padding:15px 17px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.item h3{margin:0 0 5px;font-size:14px}.meta{font-size:11px;color:#aab5ba;line-height:1.9}.measure{direction:ltr;white-space:nowrap;background:#ffffff10;border:1px solid #ffffff20;border-radius:8px;padding:6px 9px;font:13px ui-monospace,monospace}.flag{display:inline-block;margin-top:6px;font-size:10px;padding:3px 8px;border-radius:20px;color:#ffb27e;background:#ff6a0018;border:1px solid #ff6a0040}.verified{color:#8de0b0;background:#2b9c6618;border-color:#2b9c6640}.empty{text-align:center;padding:30px;color:#aab4b9;border:1px dashed #465158;border-radius:14px;font-size:13px}.foot{text-align:center;color:#667177;font-size:10px;margin-top:45px}
@@ -409,6 +413,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 @media(max-width:600px){
  .hero-visual{min-height:410px!important;max-width:460px!important}
 }
+
+
+/* Immediate premium loading silhouette while WebGL boots. */
+#bearing3DHost{background:
+ radial-gradient(ellipse at 50% 50%,transparent 0 23%,rgba(226,237,243,.92) 23.5% 27%,rgba(72,88,98,.98) 28% 31%,rgba(185,199,207,.96) 32% 38%,rgba(31,43,51,.98) 39% 42%,transparent 43%),
+ radial-gradient(ellipse at 50% 50%,rgba(143,161,172,.15),transparent 68%);
+ background-repeat:no-repeat;background-position:center;background-size:82% 82%;
+}
+#bearing3DHost canvas{opacity:0;transition:opacity .22s ease}
+#bearing3DHost.bearing-3d-ready canvas{opacity:1}
+#bearing3DHost.bearing-3d-ready{background:none}
 
 </style></head><body>
 <div id="entryGate">
@@ -1789,11 +1804,13 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  let THREE;
  try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");}
  catch(e){host.classList.add("bearing-3d-unavailable");return;}
+ host.classList.add("bearing-3d-loading");
  const scene=new THREE.Scene();
  scene.background=null;
  const camera=new THREE.PerspectiveCamera(32,440/360,.1,100);
  camera.position.set(0,0,8.0);camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+ host.classList.remove("bearing-3d-loading");host.classList.add("bearing-3d-ready");
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.25));
  renderer.setSize(host.clientWidth||440,host.clientHeight||360,false);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
