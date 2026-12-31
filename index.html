@@ -393,11 +393,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .hero-premium>.hero-bottomline{justify-content:center!important}
 }
 .hero-visual{position:relative;aspect-ratio:440/360}
-.bearing-photo{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2;grid-area:1/1;width:min(96%,400px);height:auto;max-height:96%;object-fit:contain;transform:rotate(var(--bearing-angle,0deg));transform-origin:center;filter:drop-shadow(0 20px 25px rgba(0,0,0,.5));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.bearing-hero-art{filter:drop-shadow(0 18px 26px rgba(0,0,0,.42))}.bearing-hero-art #bearingAssembly{transform-origin:220px 166px;transform:perspective(900px) rotateY(var(--bearing-y,0deg))}.bearing-hero-art #bearingBallTrack{transform-origin:220px 166px;transform:rotate(var(--bearing-balls-angle,0deg))}
 .bearing-hero-art{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
 #bearingLubeSpray{pointer-events:none}
-@media(max-width:600px){.hero-visual{min-height:330px!important;width:100%;max-width:430px;margin-inline:auto}.bearing-photo{width:min(96%,400px);max-height:96%}.bearing-hero-art{width:100%;height:100%}}
+@media(max-width:600px){.hero-visual{min-height:330px!important;width:100%;max-width:430px;margin-inline:auto}.bearing-hero-art{width:100%;height:100%}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -443,13 +443,39 @@ function bankMidyaEnter(){
  <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
   <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
   <div class="visual-glow"></div>
-  <img class="bearing-photo" src="/bank-midya/E46F3B38-45EC-4E42-A94F-80A042E26574.png" alt="بلبرینگ صنعتی واقعی" draggable="false">
+  
   <svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="افکت چرخش و پاشش روغن بلبرینگ">
    <defs>
     <radialGradient id="oilDroplet" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#ffd36a"/><stop offset=".48" stop-color="#f59a24"/><stop offset=".78" stop-color="#b95a10"/><stop offset="1" stop-color="#6f310b"/></radialGradient>
     <filter id="oilSpark" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/><feSpecularLighting in="blur" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff1bd" result="shine"><fePointLight x="-30" y="-40" z="70"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="shineCut"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shineCut"/></feMerge></filter>
    </defs>
    <rect x="0" y="0" width="440" height="360" fill="transparent" pointer-events="all"/>
+   <defs>
+    <linearGradient id="steelOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".13" stop-color="#687985"/><stop offset=".28" stop-color="#f4fbff"/><stop offset=".48" stop-color="#29343c"/><stop offset=".68" stop-color="#c5d3d9"/><stop offset=".84" stop-color="#53636d"/><stop offset="1" stop-color="#f8ffff"/></linearGradient>
+    <linearGradient id="steelInner" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faffff"/><stop offset=".2" stop-color="#56636c"/><stop offset=".42" stop-color="#dce8ed"/><stop offset=".62" stop-color="#303b43"/><stop offset=".82" stop-color="#b9c9d0"/><stop offset="1" stop-color="#faffff"/></linearGradient>
+    <radialGradient id="ballSteel" cx="30%" cy="24%" r="75%"><stop stop-color="#fff"/><stop offset=".2" stop-color="#dce8ed"/><stop offset=".48" stop-color="#64747d"/><stop offset=".72" stop-color="#f7ffff"/><stop offset="1" stop-color="#34414a"/></radialGradient>
+    <radialGradient id="darkRace"><stop offset=".65" stop-color="#101820"/><stop offset=".82" stop-color="#83939c"/><stop offset="1" stop-color="#eaf4f8"/></radialGradient>
+   </defs>
+   <g id="bearingAssembly">
+    <ellipse cx="220" cy="180" rx="151" ry="137" fill="#000" opacity=".3" transform="translate(0 13)"/>
+    <circle cx="220" cy="166" r="137" fill="url(#steelOuter)" stroke="#d7e4e9" stroke-width="3"/>
+    <circle cx="220" cy="166" r="111" fill="#101820" stroke="#667781" stroke-width="5"/>
+    <circle cx="220" cy="166" r="91" fill="url(#darkRace)" stroke="#dbe7eb" stroke-width="4"/>
+    <circle cx="220" cy="166" r="73" fill="#0b1218" stroke="#7d8c94" stroke-width="5"/>
+    <g id="bearingBallTrack">
+     <g fill="url(#ballSteel)" stroke="#f4fbff" stroke-width="1.5">
+      <circle cx="220" cy="70" r="17"/><circle cx="288" cy="98" r="17"/><circle cx="316" cy="166" r="17"/><circle cx="288" cy="234" r="17"/>
+      <circle cx="220" cy="262" r="17"/><circle cx="152" cy="234" r="17"/><circle cx="124" cy="166" r="17"/><circle cx="152" cy="98" r="17"/>
+     </g>
+     <g fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"><circle cx="220" cy="70" r="9"/><circle cx="288" cy="98" r="9"/><circle cx="316" cy="166" r="9"/><circle cx="288" cy="234" r="9"/><circle cx="220" cy="262" r="9"/><circle cx="152" cy="234" r="9"/><circle cx="124" cy="166" r="9"/><circle cx="152" cy="98" r="9"/></g>
+    </g>
+    <circle cx="220" cy="166" r="72" fill="none" stroke="url(#steelInner)" stroke-width="23"/>
+    <circle cx="220" cy="166" r="59" fill="#080e13" stroke="#d7e3e8" stroke-width="3"/>
+    <circle cx="220" cy="166" r="42" fill="#121d25" stroke="#586a75" stroke-width="3"/>
+    <circle cx="220" cy="166" r="29" fill="#070c10" stroke="#c4d2d8" stroke-width="2"/>
+    <path d="M92 120 A137 137 0 0 1 348 120" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>
+    <path d="M107 247 A137 137 0 0 0 333 247" fill="none" stroke="#0a1116" stroke-opacity=".8" stroke-width="5"/>
+   </g>
    <g id="bearingLubeSpray" aria-hidden="true"></g>
   </svg>
   <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
@@ -1787,9 +1813,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  };
  const normalize=d=>((d+540)%360)-180;
  const paint=()=>{
-  const photo=visual.querySelector(".bearing-photo");
-  if(photo)photo.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
-  svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+  svg.style.setProperty("--bearing-y",(Math.sin(angle*Math.PI/180)*24).toFixed(2)+"deg");
   svg.style.setProperty("--bearing-balls-angle",(angle*-1.35).toFixed(2)+"deg");
   visual.classList.toggle("is-fast",speed>150);
  };
