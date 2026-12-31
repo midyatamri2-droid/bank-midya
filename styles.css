@@ -1304,3 +1304,13 @@ html body #siteApp button:disabled{
 .midcoin-aura{width:76%;background:#e7a944;opacity:.22;filter:blur(58px)}
 .midcoin-particle{color:#ffd58a;text-shadow:0 0 10px #e69c30,0 1px 2px #3d2208}
 @media(max-width:600px){.midcoin-scene{width:174px;height:174px}.midcoin{width:138px;height:138px}.midcoin-face b{font-size:19px}.midcoin-hint{bottom:12%;font-size:8px}}
+
+
+/* MID COIN final cohesion: identical minted faces and a continuous thick edge */
+.midcoin{width:158px;height:158px;transform-style:preserve-3d}
+.midcoin-edge{inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#5a3710 0deg 1.2deg,#e8c879 1.2deg 2.3deg,#9a6420 2.3deg 3.4deg,#f4d995 3.4deg 4deg);box-shadow:0 0 0 2px #4a2d10,0 0 0 4px #d2a34d,0 0 0 6px #f4d995,0 0 0 8px #694318,0 14px 26px #000b}
+.midcoin-face{inset:5px;transform:translateZ(9px);background:radial-gradient(circle at 34% 23%,#fff3c4 0,#e9c879 15%,#b47b2d 38%,#754514 60%,#d7a94f 78%,#f7dfa0 100%)}
+.midcoin-back{transform:rotateY(180deg) translateZ(9px);background:radial-gradient(circle at 34% 23%,#fff3c4 0,#e9c879 15%,#b47b2d 38%,#754514 60%,#d7a94f 78%,#f7dfa0 100%)}
+.midcoin-scene{perspective:1250px}
+.midcoin-hint{letter-spacing:.1px}
+@media(max-width:600px){.midcoin{width:138px;height:138px}.midcoin-face{transform:translateZ(8px)}.midcoin-back{transform:rotateY(180deg) translateZ(8px)}}
