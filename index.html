@@ -963,6 +963,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
 }
 @media(prefers-reduced-motion:reduce){.midya-ball{animation:none}}
 
+
+/* Revision: oversized bearing, remove spring decoration */
+.midya-spring,.midya-label.spring-label{display:none!important}
+.hero-premium{grid-template-columns:minmax(0,.82fr) minmax(390px,1.18fr);min-height:540px}
+.hero-bearing-overlay{height:490px!important}
+.hero-visual.bearing-corner-visual{width:min(100%,570px)!important;height:465px!important}
+.bearing-hero-art{max-width:570px!important}
+.mechanical-orbit{inset:1% -2%}
+.midya-washer{left:0;bottom:5%}
+.midya-ball.b1{right:1%;top:9%}
+@media(max-width:760px){
+ .hero-premium{grid-template-columns:1fr;min-height:0}
+ .hero-bearing-overlay{height:370px!important;max-width:100%!important;margin:0 auto}
+ .hero-visual.bearing-corner-visual{width:min(100%,410px)!important;height:365px!important}
+ .bearing-hero-art{max-width:410px!important}
+ .midya-washer{left:2%;bottom:4%}
+ .midya-ball.b1{right:3%;top:7%}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
