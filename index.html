@@ -38,8 +38,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b454b,#171c20 42%
 .glass{color:var(--orange);font-size:22px}
 .buttons{display:flex;gap:10px;margin-top:15px}
 .btn{border:0;border-radius:11px;padding:12px 23px;font:800 13px Vazirmatn;cursor:pointer}
-.go{background:linear-gradient(135deg,#ff913e,#ff5c00);color:#161616}
-.clear{background:#ffffff0b;border:1px solid #ffffff25;color:#e3e8ea}
 .hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .chip{font-size:10px;color:#b5c0c5;background:#ffffff0a;border:1px solid #ffffff18;border-radius:30px;padding:5px 9px}
 .results{max-width:900px;margin:28px auto}
@@ -199,8 +197,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .field:focus-within,.query:focus-within,.vehicle-search input:focus{border-color:#ff8a3c;box-shadow:0 0 0 3px rgba(255,116,23,.12)}
 .btn{transition:transform .18s,filter .18s,box-shadow .18s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.go{background:linear-gradient(120deg,#ff9a4e,#ff7417 65%,#e65b08);box-shadow:0 8px 22px rgba(255,116,23,.18)}
-.clear{background:rgba(255,255,255,.045);border-color:rgba(220,228,232,.17)}
 .item,.web-result{background:linear-gradient(115deg,rgba(30,41,47,.96),rgba(14,20,24,.98));border-color:rgba(155,174,183,.2);transition:transform .2s,border-color .2s,box-shadow .2s}
 .item:hover,.web-result:hover{transform:translateY(-2px);border-color:rgba(255,116,23,.48);box-shadow:0 12px 30px rgba(0,0,0,.24)}
 .measure{background:rgba(255,255,255,.055);border-color:rgba(220,228,232,.18)}
@@ -742,9 +738,6 @@ body{
 .btn,.type-tab,.chip{
  border-radius:12px!important;transition:transform .18s,filter .18s,border-color .18s!important;
 }
-.btn.go{background:linear-gradient(135deg,#ff7c24,#e95b00)!important;box-shadow:0 8px 22px rgba(255,106,0,.17)!important}
-.btn.clear{border:1px solid rgba(165,188,198,.2)!important;background:rgba(255,255,255,.045)!important;color:#d9e1e5!important}
-.type-tab.active{border-color:rgba(255,106,0,.65)!important;background:rgba(255,106,0,.13)!important;color:#ffad75!important}
 .chip{background:rgba(255,255,255,.045)!important;border:1px solid rgba(160,184,195,.13)!important;color:#9eafb8!important}
 .cards{gap:12px!important}
 .cards>.item,.item,.part-detail-specs>div{
@@ -1205,6 +1198,42 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 .type-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
 .type-tab{min-width:0!important;min-height:40px!important;padding:7px 6px!important;border:1px solid var(--ui-border)!important;border-radius:9px!important;background:#182229!important;color:#dce4e8!important;font-size:10px!important;line-height:1.5!important;box-shadow:none!important}
 .type-tab.active{border-color:rgba(255,116,23,.65)!important;background:rgba(255,116,23,.12)!important;color:#ffb27e!important;box-shadow:inset 0 0 0 1px rgba(255,116,23,.1)!important}
+#siteApp #searchHub #bearingTypes > button.type-tab{
+ -webkit-appearance:none!important;appearance:none!important;background:#202b31!important;
+ background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;
+ -webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:10px!important;
+ font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;text-shadow:none!important;
+ opacity:1!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important
+}
+#siteApp #searchHub #bearingTypes > button.type-tab.active{
+ background:#3a281d!important;background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
+ color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;border-color:#ff8a3d!important
+}
+#siteApp #searchHub .search-modes > button.mode{
+ -webkit-appearance:none!important;appearance:none!important;background:#202b31!important;
+ background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;
+ -webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;
+ font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;text-shadow:none!important;opacity:1!important
+}
+#siteApp #searchHub .search-modes > button.mode.active{
+ background:#3a281d!important;background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
+ color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;border-color:#ff8a3d!important
+}
+#siteApp #searchHub .buttons > button.btn{
+ -webkit-appearance:none!important;appearance:none!important;border-radius:11px!important;
+ font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;text-shadow:none!important;
+ opacity:1!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important
+}
+#siteApp #searchHub .buttons > button#search{
+ background:#ff8a3d!important;background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
+ color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border-color:#ff9a54!important;font-weight:900!important
+}
+#siteApp #searchHub .buttons > button#reset,
+#siteApp #searchHub .buttons > button.btn.web-search-btn{
+ background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
+ color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important
+}
+#siteApp #searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
 .buttons{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:12px 0 0!important}
 .btn{min-height:var(--ui-control-h)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:10px 16px!important;border-radius:10px!important;font:800 11px Vazirmatn,system-ui,sans-serif!important;line-height:1.4!important;box-shadow:none!important;transition:background .18s ease,border-color .18s ease,transform .18s ease!important}
 .btn:hover{transform:translateY(-1px)!important}
@@ -1373,39 +1402,6 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
   background:linear-gradient(145deg,#34454e,#192329)!important;
   border-color:#ff9a54!important;transform:translateY(-1px);
 }
-/* Single source of truth for search controls — graphite/steel with copper accent */
-#siteApp #searchHub .search-modes > button.mode,
-#siteApp #searchHub #bearingTypes > button.type-tab,
-#siteApp #searchHub .buttons > button.btn{
- -webkit-appearance:none!important;appearance:none!important;
- background-color:#202b31!important;
- background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
- color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
- border:1px solid #53636b!important;border-radius:11px!important;
- font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
- text-shadow:none!important;opacity:1!important;
- box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important;
-}
-#siteApp #searchHub .search-modes > button.mode.active,
-#siteApp #searchHub #bearingTypes > button.type-tab.active{
- background-color:#3a281d!important;
- background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
- color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;
- border-color:#ff8a3d!important;
-}
-#siteApp #searchHub .buttons > button#search{
- background-color:#ff8a3d!important;
- background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
- color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;
- border-color:#ff9a54!important;font-weight:900!important;
-}
-#siteApp #searchHub .buttons > button#reset{
- background-color:#202b31!important;
- background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
- color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
- border-color:#53636b!important;
-}
-#siteApp #searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
 
 </style></head><body>
 <div id="entryGate">
