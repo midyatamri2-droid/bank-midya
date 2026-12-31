@@ -1,0 +1,1 @@
+The browser audit workflow includes a PostCSS structural audit before running Chromium and WebKit checks.
