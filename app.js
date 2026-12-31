@@ -1210,7 +1210,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  nameInput.value="";
 });
 
-/* MID COIN test interaction: tap/hold accelerates the coin and sprays numbers. */
+/* MID COIN: slow premium rotation with gentle touch boost and smooth inertia. */
 (function initMidCoinTest(){
  const overlay=document.querySelector(".hero-bearing-overlay");
  const toggle=document.getElementById("midcoinTestToggle");
@@ -1219,51 +1219,55 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  const coin=document.getElementById("midcoin");
  const particles=document.getElementById("midcoinParticles");
  if(!overlay||!toggle||!stage||!touch||!coin||!particles)return;
- let active=false,angle=0,speed=42,boost=false,last=0,raf=0,burstTimer=0;
- const draw=()=>{coin.style.transform="rotateY("+angle+"deg) rotateX(-8deg)";};
+ let active=false,angle=0,speed=18,targetSpeed=18,boost=false,last=0,raf=0,burstTimer=0;
+ const draw=()=>{coin.style.transform="rotateY("+angle+"deg) rotateX(-4deg)";};
  const tick=now=>{
   const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  // Smoothly approach the target speed; the coin never snaps or stops abruptly.
+  speed+=(targetSpeed-speed)*(1-Math.exp(-(boost?2.2:1.15)*dt));
   angle+=speed*dt;
-  if(!boost)speed+=(42-speed)*(1-Math.exp(-1.8*dt));
   draw();raf=requestAnimationFrame(tick);
  };
  const start=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}};
  const burst=()=>{
   if(!active)return;
-  const count=boost?12:7;
+  const count=boost?8:5;
   for(let i=0;i<count;i++){
    const p=document.createElement("span");p.className="midcoin-particle";
    p.textContent=Math.random()>.28?String(Math.floor(Math.random()*10)):("+"+String(1+Math.floor(Math.random()*9)));
-   const a=Math.random()*Math.PI*2,d=70+Math.random()*110;
+   const a=Math.random()*Math.PI*2,d=58+Math.random()*88;
    p.style.setProperty("--mx",(Math.cos(a)*d)+"px");p.style.setProperty("--my",(Math.sin(a)*d)+"px");
-   p.style.setProperty("--mr",(Math.random()*100-50)+"deg");
-   p.style.fontSize=(10+Math.random()*9)+"px";
+   p.style.setProperty("--mr",(Math.random()*80-40)+"deg");
+   p.style.fontSize=(9+Math.random()*7)+"px";
    particles.appendChild(p);p.addEventListener("animationend",()=>p.remove(),{once:true});
   }
-  while(particles.childElementCount>65)particles.firstElementChild.remove();
+  while(particles.childElementCount>55)particles.firstElementChild.remove();
  };
  const show=on=>{
   active=on;overlay.classList.toggle("midcoin-test-active",on);
   toggle.setAttribute("aria-pressed",String(on));
   toggle.textContent=on?"بازگشت به بلبرینگ":"نمایش تست MID COIN";
-  if(on){speed=42;start();}
-  else{boost=false;clearInterval(burstTimer);burstTimer=0;speed=42;}
+  if(on){targetSpeed=18;start();}
+  else{boost=false;clearInterval(burstTimer);burstTimer=0;targetSpeed=18;}
  };
  toggle.addEventListener("click",()=>show(!active));
  const press=e=>{
   if(!active)return;
-  boost=true;speed=520;burst();
-  clearInterval(burstTimer);burstTimer=setInterval(burst,190);
+  boost=true;targetSpeed=155;burst();
+  clearInterval(burstTimer);burstTimer=setInterval(burst,260);
   if(e&&e.cancelable)e.preventDefault();
  };
- const release=()=>{boost=false;clearInterval(burstTimer);burstTimer=0;speed=Math.max(125,speed*.55);};
+ const release=()=>{
+  if(!boost)return;
+  boost=false;clearInterval(burstTimer);burstTimer=0;targetSpeed=18;
+ };
  touch.addEventListener("pointerdown",press);
- ["pointerup","pointercancel","pointerleave"].forEach(name=>touch.addEventListener(name,release));
- touch.addEventListener("click",()=>{if(!boost){speed=390;burst();}});
- touch.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();speed=390;burst();}});
+ ["pointerup","pointercancel","pointerleave","lostpointercapture"].forEach(name=>touch.addEventListener(name,release));
+ touch.addEventListener("click",()=>{if(!boost){targetSpeed=78;burst();window.setTimeout(()=>{if(!boost)targetSpeed=18;},650);}});
+ touch.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();targetSpeed=78;burst();window.setTimeout(()=>{if(!boost)targetSpeed=18;},650);}});
  start();
 })();
-
+ 
 /* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
  const visual=document.querySelector(".hero-visual");
