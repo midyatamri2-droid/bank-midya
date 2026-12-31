@@ -373,6 +373,7 @@ function bankMidyaEnter(){
    <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
    <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
    <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
+   <button class="type-tab" data-kind="اورینگ" type="button">اورینگ</button>
   </div>
   <div class="dims">
    <div class="field"><label>قطر داخلی · d (mm)</label><input id="d" inputmode="decimal" placeholder="مثلاً 15"></div>
@@ -958,10 +959,13 @@ let bearingDatabaseLoaded=false;
 let oilSealDatabaseLoaded=false;
 let bearingRecordsAdded=0;
 let oilSealRowsAdded=0;
+let oRingDatabaseLoaded=false;
+let oRingRowsAdded=0;
 function updateDatabaseCount(){
  const parts=[];
  if(bearingDatabaseLoaded)parts.push(bearingRecordsAdded+" رکورد استاندارد بلبرینگ");
  if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
+ if(oRingDatabaseLoaded)parts.push(oRingRowsAdded+" اندازه اورینگ");
  document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
 }
 fetch("./standard-bearing-sizes.json?v=4",{cache:"no-store"})
@@ -1009,7 +1013,31 @@ fetch("./oil-seal-sizes.csv?v=4",{cache:"no-store"})
   updateDatabaseCount();
   if(num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
+
  .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست کاسه‌نمد ناموفق بود";});
+
+// Freely redistributable O-ring dimensional list: cord, inside diameter and outside diameter.
+fetch("./o-ring-sizes.csv?v=1",{cache:"no-store"})
+ .then(r=>{if(!r.ok)throw new Error("O-ring database download failed");return r.text()})
+ .then(csv=>{
+  const seen=new Set(data.filter(x=>x[2]==="اورینگ"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
+  for(const line of csv.replace(/^\\uFEFF/,"").split(/\\r?\\n/).slice(1)){
+   const cols=line.trim().split(",");
+   if(cols.length<3)continue;
+   const cs=Number(cols[0]),id=Number(cols[1]),od=Number(cols[2]);
+   if(![cs,id,od].every(Number.isFinite)||Math.abs(od-(id+2*cs))>0.02)continue;
+   const key=[id,od,cs].join("|");
+   if(seen.has(key))continue;
+   seen.add(key);
+   data.push(["عمومی","اورینگ استاندارد "+id+" × "+od+" × "+cs,"اورینگ",id+" × "+od+" × "+cs+" (ID × OD × CS)",id,od,cs,"","فهرست ابعادی رایگان Huafluoroseal · 6,330 ردیف منبع","Huafluoroseal",true,"https://huafluoroseal.com/support/downloads/"]);
+   oRingRowsAdded++;
+  }
+  oRingDatabaseLoaded=true;
+  updateDatabaseCount();
+  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
+ })
+ .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست اورینگ ناموفق بود";});
+
 const norm=s=>String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[٫٬]/g,".").replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase().trim();
 
 data.forEach(row=>{while(row.length<12){row.push(row.length===10?false:"");}});
@@ -1062,7 +1090,7 @@ modeButtons.forEach(btn=>btn.addEventListener("click",()=>{
 document.querySelectorAll(".type-tab").forEach(btn=>btn.addEventListener("click",()=>{
  activeBearingKind=btn.dataset.kind;
  document.querySelectorAll(".type-tab").forEach(x=>x.classList.toggle("active",x===btn));
- document.getElementById("thirdDimensionLabel").textContent=activeBearingKind==="رولبرینگ"?"ارتفاع / عرض · T (mm)":activeBearingKind==="کف‌گرد"?"ارتفاع · H (mm)":"عرض / ضخامت · B (mm)";
+ document.getElementById("thirdDimensionLabel").textContent=activeBearingKind==="رولبرینگ"?"ارتفاع / عرض · T (mm)":activeBearingKind==="کف‌گرد"?"ارتفاع · H (mm)":activeBearingKind==="اورینگ"?"قطر مقطع · CS (mm)":"عرض / ضخامت · B (mm)";
 }));
 function showSearchRows(hits,label){
  document.getElementById("vehiclePanel")?.classList.remove("open");
@@ -1137,7 +1165,7 @@ function run(){
    if(delta>0.5){valid=false;break}
    if(delta>0.01)near=true;
    total+=delta;
-   if(delta>0.01)diffs.push(["d","D",x[2]==="رولبرینگ"?"T":x[2]==="کف‌گرد"?"H":"B"][i]+": "+delta.toFixed(2)+" mm اختلاف");
+   if(delta>0.01)diffs.push(["d","D",x[2]==="اورینگ"?"CS":x[2]==="رولبرینگ"?"T":x[2]==="کف‌گرد"?"H":"B"][i]+": "+delta.toFixed(2)+" mm اختلاف");
   }
   if(valid)out.push({x,near,total,diffs});
   return out;
