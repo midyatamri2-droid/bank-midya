@@ -1236,3 +1236,20 @@ html body #siteApp button:disabled{
   opacity:.55!important;
   filter:grayscale(.2)!important;
 }
+
+
+/* Profile dropdown and subscription summary */
+#visitorBar{position:relative;flex-wrap:wrap}
+#visitorBar .visitor-actions{display:flex;align-items:center;gap:8px;margin-right:auto}
+#visitorProfilePanel{position:absolute;z-index:80;top:calc(100% + 7px);right:0;width:min(330px,calc(100vw - 28px));padding:16px;display:grid;gap:10px;border:1px solid #46545b;border-radius:14px;background:linear-gradient(145deg,#202b31,#10171b);box-shadow:0 18px 42px #000b;color:#eef3f5}
+#visitorProfilePanel[hidden]{display:none!important}
+#visitorProfilePanel>strong{font-size:14px;color:#fff}
+#visitorProfilePanel>span{font-size:13px;font-weight:800;color:#ffad75}
+#visitorProfilePanel>small{font-size:10px;color:#9eabb2}
+.profile-subscription{display:grid;gap:8px;padding:11px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08}
+.profile-subscription>b{font-size:12px;color:#ffad75;margin-bottom:2px}
+.profile-subscription>div{display:flex;justify-content:space-between;gap:12px;font-size:11px}
+.profile-subscription>div span{color:#aab6bc}
+.profile-subscription>div strong{color:#f4f7f8;font-weight:800}
+.profile-subscription>small{font-size:9px;line-height:1.8;color:#89969c}
+@media(max-width:480px){#visitorBar{align-items:flex-start}#visitorBar .visitor-actions{gap:6px}#visitorProfilePanel{right:auto;left:0}}
