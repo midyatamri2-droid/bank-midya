@@ -2571,5 +2571,13 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  }
 })();
 
+
+/* Register the offline app shell after the page is ready. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.warn("Bank Midya offline mode could not start:", error));
+  }, { once: true });
+}
 </script><!-- deploy-retry: 2026-12-30 -->
 </body></html>
