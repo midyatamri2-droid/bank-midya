@@ -1,0 +1,1 @@
+CI installs the Linux WebKit runtime dependencies before executing the Safari-engine rendering test.
