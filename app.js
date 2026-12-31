@@ -1311,9 +1311,23 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 
 /* Register the offline app shell after the page is ready. */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
-      .catch(error => console.warn("Bank Midya offline mode could not start:", error));
+  window.addEventListener("load", async () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !window.__bankMidyaControllerReloaded) {
+        window.__bankMidyaControllerReloaded = true;
+        window.location.reload();
+      }
+    });
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", {
+        scope: "./",
+        updateViaCache: "none"
+      });
+      await registration.update();
+    } catch (error) {
+      console.warn("Bank Midya offline mode could not update:", error);
+    }
   }, { once: true });
 }
 
