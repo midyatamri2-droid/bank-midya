@@ -1,6 +1,7 @@
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
-const browser = await chromium.launch({ headless: true });
+const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
+const browser = await engine.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));
