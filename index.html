@@ -429,17 +429,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
-    <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود امن به بانک تخصصی قطعات، شماره همراه خود را تأیید کنید.</p></div>
+    <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، نام خود را وارد کنید.</p></div>
     <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
-    <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09123456789" required></div>
-    <div class="gate-field" id="otpField" hidden><label for="visitorOtp">کد تأیید پیامکی</label><input id="visitorOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد ۶ رقمی پیامک‌شده"></div>
-    <button class="btn go gate-submit" id="entrySubmit" type="submit">ارسال کد تأیید</button>
-    <button class="btn clear gate-submit" id="changePhone" type="button" hidden>تغییر شماره موبایل</button>
+    <button class="btn go gate-submit" id="entrySubmit" type="submit">ورود به بانک میدیا</button>
     <div class="gate-error" id="gateError" role="alert"></div>
-    <p class="gate-note" id="gateNote">کد یک‌بارمصرف برای تأیید مالکیت شماره همراه ارسال می‌شود. بدون تأیید شماره، ورود انجام نمی‌شود.</p>
+    <p class="gate-note">ورود در این نسخه فقط با نام انجام می‌شود. اطلاعات ورود روی همین دستگاه ذخیره می‌شود.</p>
   </form>
 </div>
-
 <main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><button class="menu-link menu-submenu-toggle" id="globalCatalogToggle" type="button" aria-expanded="false" aria-controls="globalCatalogSubmenu"><span class="menu-icon">◎</span><span><b>کاتالوگ‌های جهانی</b><small>باز کردن فهرست منابع معتبر</small></span><span class="menu-arrow" aria-hidden="true">⌄</span></button><div class="menu-submenu" id="globalCatalogSubmenu"><a href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer">TecDoc / TecAlliance <span>↗</span></a><a href="https://productselect.skf.com/" target="_blank" rel="noopener noreferrer">SKF Product Select <span>↗</span></a><a href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer">NSK Catalog <span>↗</span></a><a href="#globalCatalogs" class="menu-submenu-all">مشاهده همه منابع در صفحه <span>←</span></a></div><a class="menu-link" href="./subscription.html"><span class="menu-icon">◇</span><span><b>اشتراک‌ها و تعرفه‌ها</b><small>پلن رایگان و حرفه‌ای</small></span></a><a class="menu-link" href="./shop.html"><span class="menu-icon">▣</span><span><b>فروشگاه و سفارش</b><small>خرید مستقیم و استعلام قطعات</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
@@ -1710,274 +1706,29 @@ document.querySelectorAll(".vehicle-cat").forEach(b=>b.addEventListener("click",
 document.getElementById("vehicleSearchBtn").addEventListener("click",()=>showVehicleResults("",document.getElementById("vehicleQuery").value));
 document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")showVehicleResults("",e.target.value)});
 const visitorKey="bankMidyaVisitor";
-const gate=document.getElementById("entryGate"), app=document.getElementById("siteApp");
-const entryForm=document.getElementById("entryForm"),entrySubmit=document.getElementById("entrySubmit");
-const otpField=document.getElementById("otpField"),otpInput=document.getElementById("visitorOtp");
-const phoneInput=document.getElementById("visitorPhone"),nameInput=document.getElementById("visitorName");
-const gateError=document.getElementById("gateError"),gateNote=document.getElementById("gateNote");
-const changePhone=document.getElementById("changePhone");
-const SUPABASE_URL="https://dsfnezrqxkboqnulkhyf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ccvZjE4NTeEiNI48Ed94sg_U_v7Ltmw";
-let otpSent=false,verifiedSession=null;
-const supabaseReady=import("https://esm.sh/@supabase/supabase-js@2").then(({createClient})=>createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY));
-function setGateError(message){gateError.textContent=message;gateError.style.display=message?"block":"none";}
-function normalizeIranPhone(value){
- let d=String(value||"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[^0-9+]/g,"");
- if(d.startsWith("+98"))d="0"+d.slice(3);
- else if(d.startsWith("0098"))d="0"+d.slice(4);
- else if(d.startsWith("98")&&d.length===12)d="0"+d.slice(2);
- if(/^9\d{9}$/.test(d))d="0"+d;
- return /^09\d{9}$/.test(d)?"+98"+d.slice(1):"";
+const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");
+const entryForm=document.getElementById("entryForm");
+const nameInput=document.getElementById("visitorName");
+const gateError=document.getElementById("gateError");
+function showVisitor(v){
+ gate.style.display="none";app.style.display="block";
+ document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name;
 }
-function showVisitor(v){gate.style.display="none";app.style.display="block";document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.name||"کاربر بانک میدیا");}
-async function restoreVerifiedSession(){
- try{
-  const client=await supabaseReady;
-  const {data:{session}}=await client.auth.getSession();
-  if(!session)return;
-  const {data:{user}}=await client.auth.getUser();
-  if(!user||!user.phone)return;
-  const visitor={name:user.user_metadata?.full_name||"کاربر بانک میدیا",phone:user.phone};
-  try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
-  showVisitor(visitor);
- }catch(_){}
-}
-restoreVerifiedSession();
-entryForm.addEventListener("submit",async e=>{
- e.preventDefault();setGateError("");
- const name=nameInput.value.trim(),phone=normalizeIranPhone(phoneInput.value);
- if(name.length<2){setGateError("لطفاً نام و نام خانوادگی را وارد کنید.");return;}
- if(!phone){setGateError("شماره موبایل معتبر ایران را با ۰۹ وارد کنید.");return;}
- entrySubmit.disabled=true;entrySubmit.textContent=otpSent?"در حال بررسی کد...":"در حال ارسال کد...";
- try{
-  const client=await supabaseReady;
-  if(!otpSent){
-   const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:true,data:{full_name:name}}});
-   if(error)throw error;
-   otpSent=true;phoneInput.readOnly=true;otpField.hidden=false;changePhone.hidden=false;
-   otpInput.required=true;entrySubmit.textContent="تأیید کد و ورود";
-   gateNote.textContent="کد ۶ رقمی ارسال شد. کد را وارد کنید؛ ممکن است چند لحظه طول بکشد.";
-   otpInput.focus();
-  }else{
-   const token=otpInput.value.replace(/[^0-9]/g,"");
-   if(!/^\d{6}$/.test(token))throw new Error("کد تأیید باید ۶ رقم باشد.");
-   const {data,error}=await client.auth.verifyOtp({phone,token,type:"sms"});
-   if(error)throw error;
-   if(!data.session||!data.user)throw new Error("تأیید شماره کامل نشد؛ دوباره تلاش کنید.");
-   const {error:profileError}=await client.auth.updateUser({data:{full_name:name}});
-   if(profileError)console.warn("Could not update display name",profileError.message);
-   const visitor={name,phone:data.user.phone||phone};
-   try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
-   showVisitor(visitor);
-  }
- }catch(err){
-  const msg=String(err?.message||"");
-  setGateError(/fetch|network|load failed/i.test(msg)?"اتصال به سرویس ورود برقرار نشد. اینترنت را بررسی کنید.":msg||"ارسال یا تأیید کد انجام نشد.");
- }finally{
-  entrySubmit.disabled=false;
-  if(otpSent)entrySubmit.textContent="تأیید کد و ورود";else entrySubmit.textContent="ارسال کد تأیید";
- }
+try{
+ const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");
+ if(saved&&saved.name)showVisitor(saved);
+}catch(_){}
+entryForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=nameInput.value.trim();
+ if(name.length<2){gateError.textContent="لطفاً نام خود را وارد کنید.";gateError.style.display="block";return;}
+ const visitor={name};
+ try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
+ gateError.style.display="none";showVisitor(visitor);
 });
-changePhone.addEventListener("click",()=>{otpSent=false;phoneInput.readOnly=false;otpField.hidden=true;otpInput.required=false;otpInput.value="";changePhone.hidden=true;entrySubmit.textContent="ارسال کد تأیید";gateNote.textContent="کد یک‌بارمصرف برای تأیید مالکیت شماره همراه ارسال می‌شود. بدون تأیید شماره، ورود انجام نمی‌شود.";setGateError("");phoneInput.focus();});
-document.getElementById("visitorExit").addEventListener("click",async()=>{
- try{const client=await supabaseReady;await client.auth.signOut();}catch(_){}
+document.getElementById("visitorExit").addEventListener("click",()=>{
  try{localStorage.removeItem(visitorKey);}catch(_){}
  app.style.display="none";gate.style.display="grid";
- nameInput.value="";phoneInput.value="";otpInput.value="";phoneInput.readOnly=false;otpField.hidden=true;otpSent=false;changePhone.hidden=true;entrySubmit.textContent="ارسال کد تأیید";setGateError("");
-});
-
-
-
-/* Responsive navigation menu */
-(()=>{
- const toggle=document.getElementById("menuToggle"),menu=document.getElementById("mainMenu");
- if(!toggle||!menu)return;
- const close=()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")};
- toggle.addEventListener("click",()=>{
-  const opening=!menu.classList.contains("open");
-  menu.classList.toggle("open",opening);
-  toggle.setAttribute("aria-expanded",String(opening));
- });
- const catalogToggle=document.getElementById("globalCatalogToggle"),catalogSubmenu=document.getElementById("globalCatalogSubmenu");
- if(catalogToggle&&catalogSubmenu){catalogToggle.addEventListener("click",()=>{const opening=!catalogSubmenu.classList.contains("open");catalogSubmenu.classList.toggle("open",opening);catalogToggle.setAttribute("aria-expanded",String(opening));});}
- menu.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",close));
- document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap"))close()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-})();
- 
-/* Offline-ready installation: cache the site shell and local catalogs. */
-(function setupOfflineBank(){
- const status=document.getElementById("connectionStatus");
- const setStatus=(message,mode)=>{
-  const label=status.querySelector(".status-label");
-  if(label)label.textContent=message;else status.textContent=message;
-  status.dataset.mode=mode||"online";
- };
- const updateStatus=()=>{
-  if(!navigator.onLine){setStatus("حالت آفلاین · بانک محلی فعال","offline");return;}
-  setStatus(navigator.serviceWorker&&navigator.serviceWorker.controller?"نسخه آفلاین آماده است":"آنلاین · آماده‌سازی نسخه آفلاین","online");
- };
- window.addEventListener("online",updateStatus);
- window.addEventListener("offline",updateStatus);
- if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js")
-   .then(registration=>{
-    updateStatus();
-    registration.addEventListener("updatefound",()=>{
-     const worker=registration.installing;
-     if(worker)worker.addEventListener("statechange",()=>{if(worker.state==="activated")updateStatus();});
-    });
-    navigator.serviceWorker.addEventListener("controllerchange",updateStatus);
-   })
-   .catch(()=>{setStatus(navigator.onLine?"آنلاین · ذخیره آفلاین ناموفق":"آفلاین · فقط اطلاعات بارگذاری‌شده",navigator.onLine?"online":"offline");});
- }else{
-  setStatus(navigator.onLine?"آنلاین · مرورگر بدون پشتیبانی آفلاین":"مرورگر از حالت آفلاین پشتیبانی نمی‌کند","limited");
- }
- updateStatus();
-})();
-
-
-/* Photorealistic fixed-position 3D bearing. Outer race stays still; inner race and rolling elements rotate only. */
-(async function enableBearing3D(){
- const host=document.getElementById("bearing3DHost");
- const canvas=document.getElementById("bearing3DCanvas");
- const visual=document.querySelector(".hero-visual");
- const spray=document.getElementById("bearingLubeSpray");
- if(!host||!canvas||!visual)return;
- let THREE;
- try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");}
- catch(e){host.classList.add("bearing-3d-unavailable");return;}
- host.classList.add("bearing-3d-loading");
- const scene=new THREE.Scene();
- scene.background=null;
- const camera=new THREE.PerspectiveCamera(32,440/360,.1,100);
- camera.position.set(0,0,8.0);camera.lookAt(0,0,0);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
- host.classList.remove("bearing-3d-loading");host.classList.add("bearing-3d-ready");
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.25));
- renderer.setSize(host.clientWidth||440,host.clientHeight||360,false);
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.28;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- const pmrem=new THREE.PMREMGenerator(renderer);
- const envScene=new THREE.Scene();
- envScene.background=new THREE.Color(0x87939b);
- const roomLights=[
-  [new THREE.Vector3(-3,4,4),0xeaf5ff,5,5],
-  [new THREE.Vector3(4,2,2),0xffd9a1,3,4],
-  [new THREE.Vector3(0,-4,3),0xffffff,4,3]
- ];
- roomLights.forEach(([p,c,intensity])=>{const l=new THREE.PointLight(c,intensity,20);l.position.copy(p);envScene.add(l)});
- const env=pmrem.fromScene(envScene,.04).texture;scene.environment=env;
- const hemi=new THREE.HemisphereLight(0xeaf5ff,0x26313a,2.1);scene.add(hemi);
- const lights=[[ -4,5,7,1250,0xeaf4ff],[4,2,5,950,0xffd5a0],[0,-4,4,800,0xffffff],[-1,0,-5,650,0x9db5c8]];
- lights.forEach(([x,y,z,power,color])=>{const l=new THREE.PointLight(color,power/180,30);l.position.set(x,y,z);scene.add(l)});
- const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
- const loader=new GLTFLoader();
- const gltf=await loader.loadAsync("./bearing-model.gltf?v=1");
- const root=gltf.scene;scene.add(root);
- const outer=root.getObjectByName("OuterRace");
- const innerRotor=root.getObjectByName("InnerRotor");
- const rolling=root.getObjectByName("RollingElements");
- const balls=Array.from({length:10},(_,i)=>root.getObjectByName("Ball"+(i+1))).filter(Boolean);
- if(!outer||!innerRotor||!rolling||balls.length!==10)throw new Error("Bearing model nodes missing");
- root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.envMapIntensity=2;o.material.needsUpdate=true;}}});
- host.classList.remove("bearing-3d-loading");host.classList.add("bearing-3d-ready");
- const ground=new THREE.Mesh(new THREE.CircleGeometry(2.28,96),new THREE.ShadowMaterial({opacity:.25}));ground.position.z=-.42;ground.receiveShadow=true;scene.add(ground);
- const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
- const ro=new ResizeObserver(resize);ro.observe(host);resize();
- let angle=0,speed=0.48,dragging=false,pointerId=null,lastPointer=0,lastTime=0,moved=0,lastX=0,lastY=0,lastFrame=0;
- const baseSpeed=.48,maxSpeed=18;
- const pointerAngle=e=>{const r=host.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
- const norm=d=>((d+Math.PI*3)%(Math.PI*2))-Math.PI;
- const numberParticles=[];
- const addNumber=()=>{
-  if(!spray||numberParticles.length>64)return;
-  const a=Math.random()*Math.PI*2,r=174+Math.random()*13;
-  const x=Math.cos(a),y=Math.sin(a);
-  const el=document.createElementNS("http://www.w3.org/2000/svg","text");
-  const value=String(Math.floor(100+Math.random()*9900));
-  el.textContent=value;
-  el.setAttribute("x",(220+x*r).toFixed(1));el.setAttribute("y",(166+y*r).toFixed(1));
-  el.setAttribute("text-anchor","middle");el.setAttribute("dominant-baseline","middle");
-  el.setAttribute("font-family","ui-monospace, SFMono-Regular, Menlo, monospace");
-  el.setAttribute("font-size",String(10+Math.random()*7));el.setAttribute("font-weight","800");
-  el.setAttribute("letter-spacing",".5");el.setAttribute("fill",Math.random()>.5?"#ff9b50":"#e7edf0");
-  el.setAttribute("stroke","#111820");el.setAttribute("stroke-width",".65");el.setAttribute("paint-order","stroke");
-  el.setAttribute("opacity",".96");spray.appendChild(el);
-  const velocity=54+speed*10;
-  numberParticles.push({el,x,y,vx:x*velocity+(Math.random()-.5)*24,vy:y*velocity+(Math.random()-.5)*24,life:0,ttl:.55+Math.random()*.55});
- };
- const tick=now=>{
-  const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
-  angle+=speed*dt;
-  if(!dragging)speed+=(baseSpeed-speed)*(1-Math.exp(-.65*dt));
-  innerRotor.rotation.z=angle;
-  rolling.rotation.z=-angle*.43;
-  balls.forEach((ball,i)=>{ball.rotation.x+=speed*dt*2.1;ball.rotation.y+=speed*dt*1.35});
-  const sprayRate=Math.max(0,(speed-baseSpeed)*1.75);
-  if(sprayRate>0&&Math.random()<Math.min(.95,sprayRate*dt))addNumber();
-  for(let i=numberParticles.length-1;i>=0;i--){
-   const p=numberParticles[i];p.life+=dt;
-   const fade=Math.max(0,1-p.life/p.ttl);
-   const cx=Number(p.el.getAttribute("x"))+p.vx*dt;
-   const cy=Number(p.el.getAttribute("y"))+p.vy*dt;
-   p.vx*=1.006;p.vy*=1.006;
-   p.el.setAttribute("x",cx.toFixed(1));p.el.setAttribute("y",cy.toFixed(1));
-   p.el.setAttribute("opacity",fade.toFixed(2));
-   if(p.life>=p.ttl){p.el.remove();numberParticles.splice(i,1)}
-  }
-  renderer.render(scene,camera);
-  requestAnimationFrame(tick);
- };
- host.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;pointerId=e.pointerId;moved=0;lastX=e.clientX;lastY=e.clientY;lastPointer=pointerAngle(e);lastTime=performance.now();visual.classList.add("is-dragging");speed=Math.min(maxSpeed,speed+1.6);try{host.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
- host.addEventListener("pointermove",e=>{if(!dragging||e.pointerId!==pointerId)return;const now=performance.now(),p=pointerAngle(e),delta=norm(p-lastPointer),dt=Math.max(.008,(now-lastTime)/1000);moved+=Math.hypot(e.clientX-lastX,e.clientY-lastY);angle+=delta;speed=Math.max(baseSpeed,Math.min(maxSpeed,Math.abs(delta)/dt));lastPointer=p;lastTime=now;lastX=e.clientX;lastY=e.clientY;e.preventDefault()});
- const release=e=>{if(!dragging||e.pointerId!==pointerId)return;dragging=false;pointerId=null;visual.classList.remove("is-dragging");if(moved<12)speed=Math.min(maxSpeed,speed+3.5);try{if(host.hasPointerCapture(e.pointerId))host.releasePointerCapture(e.pointerId)}catch(_){}};
- host.addEventListener("pointerup",release);host.addEventListener("pointercancel",release);
- host.addEventListener("lostpointercapture",()=>{dragging=false;pointerId=null;visual.classList.remove("is-dragging")});
- host.addEventListener("dragstart",e=>e.preventDefault());
- const start=()=>{if(!lastFrame)lastFrame=performance.now();requestAnimationFrame(tick)};start();
- window.addEventListener("pagehide",()=>{ro.disconnect();renderer.dispose();pmrem.dispose()},{once:true});
-})(); 
-
-/* Keep the bearing inside its hero section so it scrolls naturally and never covers lower content. */
-
-/* Local user tools: recent searches, favorites, compare and technical detail sheet */
-(()=>{
- const $=id=>document.getElementById(id);
- const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch(_){return fallback}};
- let favorites=safeRead("bankMidyaFavorites",[]),recent=safeRead("bankMidyaRecent",[]),compare=[];
- const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}};
- const rowButton=(label,idx,action)=>'<div class="workbench-entry"><span>'+adminEscape(label)+'</span><button type="button" data-'+action+'="'+idx+'">بازکردن</button></div>';
- function renderTools(){
-  $("recentSearchList").innerHTML=recent.length?recent.map((q,i)=>rowButton(q,i,"recent")).join(""):'<div class="meta">هنوز جستجویی ثبت نشده است.</div>';
-  $("favoriteList").innerHTML=favorites.length?favorites.map(i=>data[i]?rowButton(data[i][1],i,"detail"): "").join(""):'<div class="meta">با انتخاب «ذخیره» کنار نتیجه، قطعه اینجا می‌آید.</div>';
-  $("compareList").innerHTML=compare.length?compare.map(i=>data[i]?'<div class="workbench-entry"><span>'+adminEscape(data[i][1])+'</span><button type="button" data-remove-compare="'+i+'">حذف</button></div>':"").join(""):'<div class="meta">تا ۳ قطعه را برای مقایسه انتخاب کن.</div>';
-  $("compareOutput").innerHTML=compare.length>1?'<div class="compare-output">'+compare.map(i=>{const x=data[i];return '<b>'+adminEscape(x[7]||x[1])+'</b> · '+adminEscape(x[3])+' · '+adminEscape(x[2]);}).join("<br>")+'</div>':"";
- }
- window.bankMidyaRememberSearch=q=>{const v=String(q||"").trim();if(!v)return;recent=[v,...recent.filter(x=>x!==v)].slice(0,6);save("bankMidyaRecent",recent);renderTools()};
- function showDetail(i){
-  const x=data[i];if(!x)return;
-  $("partDetailTitle").textContent=x[7]||x[1];
-  const fields=[["نام قطعه",x[1]],["خودرو / گروه",x[0]],["نوع قطعه",x[2]],["کد فنی",x[7]||"ثبت نشده"],["ابعاد",x[3]],["برند",x[9]||"ثبت نشده"],["منبع",x[8]||"نامشخص"],["وضعیت",x[10]?"دارای نشان منبع":"نیازمند بررسی"]];
-  $("partDetailSpecs").innerHTML=fields.map(([k,v])=>'<div><small>'+adminEscape(k)+'</small><b>'+adminEscape(v)+'</b></div>').join("");
-  $("partDetailNote").textContent="این شناسنامه فقط اطلاعات ثبت‌شده در بانک را نمایش می‌دهد؛ ابعاد یا کاربرد ناموجود از روی حدس تکمیل نشده است.";
-  $("partDetail").classList.add("open");
- }
- $("partDetailClose").addEventListener("click",()=>$("partDetail").classList.remove("open"));
- $("partDetail").addEventListener("click",e=>{if(e.target===$("partDetail"))$("partDetail").classList.remove("open")});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")$("partDetail").classList.remove("open")});
- document.addEventListener("click",e=>{
-  const detail=e.target.closest("[data-detail]");if(detail){showDetail(Number(detail.dataset.detail));return}
-  const fav=e.target.closest("[data-favorite]");if(fav){const i=Number(fav.dataset.favorite);favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];save("bankMidyaFavorites",favorites);fav.classList.toggle("is-saved",favorites.includes(i));fav.textContent=favorites.includes(i)?"★ ذخیره شد":"☆ ذخیره";renderTools();return}
-  const cmp=e.target.closest("[data-compare]");if(cmp){const i=Number(cmp.dataset.compare);if(compare.includes(i))compare=compare.filter(x=>x!==i);else if(compare.length<3)compare.push(i);else{$("compareOutput").textContent="برای مقایسه هم‌زمان حداکثر ۳ قطعه انتخاب می‌شود.";return}renderTools();return}
-  const rem=e.target.closest("[data-remove-compare]");if(rem){compare=compare.filter(x=>x!==Number(rem.dataset.removeCompare));renderTools();return}
-  const rec=e.target.closest("[data-recent]");if(rec){const q=recent[Number(rec.dataset.recent)];if(!q)return;$("partQuery").value=q;$("codeQuery").value=q;searchPart();return}
- });
- renderTools();
-})();
-/* Keep account exit at the very bottom of the page */
-(()=>{const bar=document.getElementById("visitorBar"),footer=document.querySelector(".foot");if(bar&&footer)footer.appendChild(bar)})();
-</script><!-- deploy-retry: 2026-12-30 -->
+ nameInput.value="";
+});</script><!-- deploy-retry: 2026-12-30 -->
 </body></html>
