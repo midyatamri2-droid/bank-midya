@@ -28,6 +28,14 @@ jobs:
         run: |
           python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
           echo $! >/tmp/bankmidya-server.pid
+      - name: Capture published full-page style baseline
+        env:
+          BASE_URL: https://midyatamri2-droid.github.io/bank-midya
+        run: node tests/style-fingerprint.mjs capture /tmp/live-full-styles.json
+      - name: Capture candidate full-page styles
+        run: node tests/style-fingerprint.mjs capture /tmp/candidate-full-styles.json
+      - name: Verify external stylesheet preserves full-page styles
+        run: node tests/style-fingerprint.mjs compare /tmp/live-full-styles.json /tmp/candidate-full-styles.json
       - name: Capture published action-button baseline
         env:
           BASE_URL: https://midyatamri2-droid.github.io/bank-midya
