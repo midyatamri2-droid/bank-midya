@@ -345,6 +345,23 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .bearing-hero-art{width:min(68%,240px)}
 }
 
+
+/* Oversized cropped bearing accent */
+.hero-premium{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "line";isolation:isolate;min-height:390px}
+.hero-copy{grid-area:copy;z-index:2;max-width:760px;padding:24px 12px 30px}
+.hero-visual{position:absolute;z-index:0;top:-245px;left:-315px;width:650px;height:560px;min-height:0;opacity:.88;pointer-events:none;display:block}
+.hero-visual:before,.hero-visual .visual-orbit,.hero-visual .visual-glow{display:none}
+.bearing-hero-art{position:absolute;width:100%;max-width:none;left:0;top:0;animation:bearing-float 7s ease-in-out infinite}
+.hero-bottomline{position:relative;z-index:2;grid-area:line}
+@media(max-width:760px){
+ .hero-premium{grid-template-columns:1fr;grid-template-areas:"copy" "line";min-height:350px;padding:20px 8px 17px;text-align:right}
+ .hero-visual{top:-190px;left:-220px;width:440px;height:390px;min-height:0;opacity:.72}
+ .bearing-hero-art{width:100%;left:0;top:0}
+ .hero-copy{padding:42px 10px 24px;text-align:right}
+ .hero-premium .eyebrow,.hero-actions{justify-content:flex-start}
+ .hero-premium .hero-copy p{margin:0}
+ .hero-bottomline{justify-content:center}
+}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
