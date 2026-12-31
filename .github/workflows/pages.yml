@@ -41,6 +41,15 @@ jobs:
             rm -f oil-seal-sizes.csv
             echo "::warning::Oil seal catalog unavailable; deploying the built-in catalog."
           fi
+      - name: Download O-ring size list (optional)
+        continue-on-error: true
+        run: |
+          if curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "https://huafluoroseal.com/wp-content/uploads/2026/11/huafluor-oring-sizes.csv" -o o-ring-sizes.csv; then
+            head -n 1 o-ring-sizes.csv | grep -q "cord_cs_mm,inside_diameter_mm,outside_diameter_mm" || rm -f o-ring-sizes.csv
+          else
+            rm -f o-ring-sizes.csv
+            echo "::warning::O-ring catalog unavailable; deploying the built-in catalog."
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
