@@ -1372,6 +1372,19 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 }
 @media(max-width:600px){.footer-status{margin-top:13px;font-size:9px}}
 
+
+/* BANK MIDYA — unified search control design */
+#siteApp #searchHub button.mode,#siteApp #searchHub button.type-tab,#siteApp #searchHub .buttons button{
+-webkit-appearance:none!important;appearance:none!important;background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;border:1px solid #53656e!important;border-radius:12px!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.24)!important;opacity:1!important;text-shadow:none!important;font-family:Vazirmatn,system-ui,sans-serif!important}
+#siteApp #searchHub button.mode{min-height:68px!important}
+#siteApp #searchHub button.type-tab{min-height:42px!important;border-radius:10px!important}
+#siteApp #searchHub .buttons button{min-height:46px!important}
+#siteApp #searchHub button.mode.active,#siteApp #searchHub button.type-tab.active{background-color:#3a281d!important;background-image:linear-gradient(135deg,#75401f 0%,#263138 100%)!important;color:#ffd0a8!important;-webkit-text-fill-color:#ffd0a8!important;border-color:#ff9148!important;box-shadow:inset 0 0 0 1px rgba(255,145,72,.22),0 6px 18px rgba(0,0,0,.3)!important}
+#siteApp #searchHub .buttons button.go,#siteApp #searchHub .buttons button#search{background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border-color:#ffb071!important;font-weight:900!important}
+#siteApp #searchHub .buttons button.clear,#siteApp #searchHub .buttons button:not(.go):not(#search){background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important}
+#siteApp #searchHub button.mode:focus-visible,#siteApp #searchHub button.type-tab:focus-visible,#siteApp #searchHub .buttons button:focus-visible{outline:2px solid #ff9a54!important;outline-offset:3px!important}
+#siteApp #searchHub button:disabled{opacity:.55!important;filter:saturate(.6)!important}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -1434,9 +1447,9 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>جستجوی تخصصی قطعات</b><small>اول ابعاد، بعد کد فنی یا نام قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
-  <button class="mode active" data-mode="dimension" type="button" aria-expanded="true" aria-controls="dimensionPanel" style="-webkit-appearance:none!important;appearance:none!important;background:#3a281d!important;background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;border:1px solid #ff8a3d!important;border-radius:11px!important;font-weight:800!important;opacity:1!important"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
-  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:11px!important;font-weight:800!important;opacity:1!important"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
-  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:11px!important;font-weight:800!important;opacity:1!important"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode active" data-mode="dimension" type="button" aria-expanded="true" aria-controls="dimensionPanel"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
  </div>
  <div class="mode-panel active" id="dimensionPanel">
   <div class="dims">
@@ -1445,13 +1458,13 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
    <div class="field"><label id="thirdDimensionLabel">عرض · B (mm)</label><input id="b" inputmode="decimal" placeholder="مثلاً 11"></div>
   </div>
   <div class="type-tabs" id="bearingTypes">
-   <button class="type-tab active" data-kind="همه" type="button" style="-webkit-appearance:none!important;appearance:none!important;background:#3a281d!important;background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;border:1px solid #ff8a3d!important;border-radius:10px!important;font-weight:800!important;opacity:1!important">همه قطعات</button>
-   <button class="type-tab" data-kind="بلبرینگ" type="button" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:10px!important;font-weight:800!important;opacity:1!important">بلبرینگ</button>
-   <button class="type-tab" data-kind="رولبرینگ" type="button" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:10px!important;font-weight:800!important;opacity:1!important">رولبرینگ</button>
-   <button class="type-tab" data-kind="کف‌گرد" type="button" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:10px!important;font-weight:800!important;opacity:1!important">بلبرینگ کف‌گرد</button>
-   <button class="type-tab" data-kind="کاسه‌نمد" type="button" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:10px!important;font-weight:800!important;opacity:1!important">کاسه‌نمد</button>
+   <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
+   <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
+   <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
+   <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
+   <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
   </div>
-  <div class="buttons"><button class="btn go" id="search" style="-webkit-appearance:none!important;appearance:none!important;background:#ff8a3d!important;background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border:1px solid #ff9a54!important;border-radius:11px!important;font-weight:900!important;opacity:1!important">جستجوی ابعادی</button><button class="btn clear" id="reset" style="-webkit-appearance:none!important;appearance:none!important;background:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;border:1px solid #53636b!important;border-radius:11px!important;font-weight:800!important;opacity:1!important">پاک کردن</button></div>
+  <div class="buttons"><button class="btn go" id="search">جستجوی ابعادی</button><button class="btn clear" id="reset">پاک کردن</button></div>
   <div class="hints"><span class="chip">ورود اعداد فارسی یا لاتین</span><span class="chip">نتایج دقیق و مشابه جداگانه</span><span class="chip">ابعاد بر حسب میلی‌متر</span></div>
   <section class="dimension-results" aria-live="polite"><div class="rh"><h2>نتایج جستجوی ابعادی</h2><span class="count" id="dimensionCount">پس از جستجو نمایش داده می‌شود</span></div><div class="cards" id="dimensionResults"><div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div></div></section>
  </div>
@@ -2846,44 +2859,5 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.warn("Bank Midya offline mode could not start:", error));
   }, { once: true });
 }
-</script>/* Enforce search control colors for iOS WebKit. */
-(function enforceSearchControlColors(){
- const apply=()=>{
-  document.querySelectorAll("#siteApp #searchHub button.mode").forEach(el=>{
-   const active=el.classList.contains("active");
-   el.style.setProperty("-webkit-appearance","none","important");
-   el.style.setProperty("appearance","none","important");
-   el.style.setProperty("background",active?"linear-gradient(145deg,#57351f,#20282c)":"linear-gradient(145deg,#2b3941,#151e23)","important");
-   el.style.setProperty("background-color",active?"#3a281d":"#202b31","important");
-   el.style.setProperty("color",active?"#ffc092":"#f2f5f7","important");
-   el.style.setProperty("-webkit-text-fill-color",active?"#ffc092":"#f2f5f7","important");
-   el.style.setProperty("border","1px solid "+(active?"#ff8a3d":"#53636b"),"important");
-  });
-  document.querySelectorAll("#siteApp #searchHub button.type-tab").forEach(el=>{
-   const active=el.classList.contains("active");
-   el.style.setProperty("-webkit-appearance","none","important");
-   el.style.setProperty("appearance","none","important");
-   el.style.setProperty("background",active?"linear-gradient(145deg,#57351f,#20282c)":"linear-gradient(145deg,#2b3941,#151e23)","important");
-   el.style.setProperty("background-color",active?"#3a281d":"#202b31","important");
-   el.style.setProperty("color",active?"#ffc092":"#f2f5f7","important");
-   el.style.setProperty("-webkit-text-fill-color",active?"#ffc092":"#f2f5f7","important");
-   el.style.setProperty("border","1px solid "+(active?"#ff8a3d":"#53636b"),"important");
-  });
-  document.querySelectorAll("#siteApp #searchHub .buttons button").forEach(el=>{
-   const primary=el.id==="search"||el.classList.contains("go");
-   el.style.setProperty("-webkit-appearance","none","important");
-   el.style.setProperty("appearance","none","important");
-   el.style.setProperty("background",primary?"linear-gradient(120deg,#ffad69,#ff7417)":"linear-gradient(145deg,#2b3941,#151e23)","important");
-   el.style.setProperty("background-color",primary?"#ff8a3d":"#202b31","important");
-   el.style.setProperty("color",primary?"#171b1e":"#f2f5f7","important");
-   el.style.setProperty("-webkit-text-fill-color",primary?"#171b1e":"#f2f5f7","important");
-   el.style.setProperty("border","1px solid "+(primary?"#ff9a54":"#53636b"),"important");
-  });
- };
- apply();
- document.addEventListener("click",e=>{if(e.target.closest("#searchHub"))requestAnimationFrame(apply);},true);
- const hub=document.getElementById("searchHub");
- if(hub&&window.MutationObserver)new MutationObserver(apply).observe(hub,{subtree:true,attributes:true,attributeFilter:["class"]});
-})();
-<!-- deploy-retry: 2026-12-30 -->
+</script>
 </body></html>
