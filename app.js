@@ -1146,47 +1146,24 @@ function showVehicleResults(kind,query=""){
 document.querySelectorAll(".vehicle-cat").forEach(b=>b.addEventListener("click",()=>showVehicleResults(b.dataset.kind)));
 document.getElementById("vehicleSearchBtn").addEventListener("click",()=>showVehicleResults("",document.getElementById("vehicleQuery").value));
 document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")showVehicleResults("",e.target.value)});
-const visitorKey="bankMidyaVisitor";
 const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");
-const entryForm=document.getElementById("entryForm");
-const nameInput=document.getElementById("visitorName");
-const gateError=document.getElementById("gateError");
-function showVisitor(v){
+window.bankMidyaShowVisitor=function(v){
  gate.style.display="none";app.style.display="block";
- document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name;
-  document.getElementById("visitorProfileName").textContent=v.name;
+ document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.full_name||v.name||"عضو بانک میدیا");
  if(!window.bankMidyaIncomingSearchHandled){
   const incoming=new URLSearchParams(window.location.search).get("q");
   if(incoming&&incoming.trim()){
    window.bankMidyaIncomingSearchHandled=true;
    const raw=incoming.trim();
    const normalized=raw.replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)));
-   const nums=normalized.match(/\d+(?:\.\d+)?/g)||[];
-   if(/[×xX*]/.test(normalized)&&nums.length>=2){
-    ["d","D","b"].forEach((id,i)=>document.getElementById(id).value=nums[i]||"");
-    run();
-   }else if(/^[A-Za-z0-9._/-]+$/.test(raw)&&/\d/.test(normalized)){
-    document.getElementById("codeQuery").value=raw;searchCode();
-   }else{
-    document.getElementById("partQuery").value=raw;searchPart();
-   }
+   const nums=normalized.match(/\\d+(?:\\.\\d+)?/g)||[];
+   if(/[×xX*]/.test(normalized)&&nums.length>=2){["d","D","b"].forEach((id,i)=>document.getElementById(id).value=nums[i]||"");run();}
+   else if(/^[A-Za-z0-9._/-]+$/.test(raw)&&/\\d/.test(normalized)){document.getElementById("codeQuery").value=raw;searchCode();}
+   else{document.getElementById("partQuery").value=raw;searchPart();}
   }
  }
-}
-try{
- const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");
- if(saved&&saved.name)showVisitor(saved);
-}catch(_){}
-entryForm.addEventListener("submit",e=>{
- e.preventDefault();
- const name=nameInput.value.trim();
- if(name.length<2){gateError.textContent="لطفاً نام خود را وارد کنید.";gateError.style.display="block";return;}
- const visitor={name};
- try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
- gateError.style.display="none";showVisitor(visitor);
-});
-/* Profile controls are initialized independently at the end of index.html. */
-
+};
+window.bankMidyaHideVisitor=function(){gate.style.display="grid";app.style.display="none";};
 /* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
  const visual=document.querySelector(".hero-visual");
