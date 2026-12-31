@@ -1128,7 +1128,9 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 
 
 /* Unified appearance for all action buttons: one authoritative source */
-#siteApp #codeSearch,#siteApp #partSearch,#siteApp #adminSave,#siteApp #vehicleSearchBtn{
+#siteApp #searchHub .buttons > button#codeSearch,
+#siteApp #searchHub .buttons > button#partSearch,
+#siteApp #adminSave,#siteApp #vehicleSearchBtn{
   -webkit-appearance:none!important;appearance:none!important;
   background-color:#ff812b!important;
   background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;
@@ -1137,14 +1139,17 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
   font-weight:900!important;opacity:1!important;
   box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
 }
-#siteApp #codeWeb,#siteApp #partWeb{
+#siteApp #searchHub .buttons > button#codeWeb,
+#siteApp #searchHub .buttons > button#partWeb{
   -webkit-appearance:none!important;appearance:none!important;
   background-color:#172229!important;background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
   color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
   border:1px solid #52636c!important;font-weight:800!important;
   box-shadow:0 4px 12px #0005!important;
 }
-#siteApp #codeReset,#siteApp #partReset,#siteApp #adminClear{
+#siteApp #searchHub .buttons > button#codeReset,
+#siteApp #searchHub .buttons > button#partReset,
+#siteApp #adminClear{
   -webkit-appearance:none!important;appearance:none!important;
   background-color:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
   color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
