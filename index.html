@@ -129,6 +129,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .hero-actions{display:flex;align-items:center;gap:17px;margin-top:27px;flex-wrap:wrap}
 .hero-cta{display:inline-flex;align-items:center;gap:24px;padding:12px 19px;border-radius:11px;background:linear-gradient(120deg,#ff9a4e,#ff7417 68%,#e65b08);color:#15191c;text-decoration:none;font-size:13px;font-weight:900;box-shadow:0 10px 30px rgba(255,116,23,.2);transition:.2s}
 .hero-cta:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.hero-cta-secondary{background:linear-gradient(145deg,#202a30,#11191e);border:1px solid rgba(220,228,232,.28);color:#f1f5f6;box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.hero-cta-secondary span{color:#ff9855}
+.results .rh .count{display:none!important}
+@media(max-width:600px){.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero-cta{justify-content:space-between;padding:12px 13px;font-size:11px}.hero-caption{grid-column:1/-1;text-align:center;margin-top:3px}}
 .hero-cta span{font-size:19px;line-height:1}
 .hero-caption{font-size:9px;letter-spacing:2px;color:#71818a}
 .hero-visual{grid-area:visual;min-height:340px;position:relative;display:grid;place-items:center;isolation:isolate}
@@ -316,7 +320,11 @@ function bankMidyaEnter(){
   <div class="eyebrow"><span class="live-dot"></span> PRECISION PARTS INTELLIGENCE</div>
   <h1>هر قطعه‌ای،<br><em>با یک جستجو</em></h1>
   <p>مرجع تخصصی جستجوی بلبرینگ، رولبرینگ و کاسه‌نمد؛ بر اساس ابعاد، کد فنی، نام قطعه و مدل خودرو.</p>
-  <div class="hero-actions"><span class="hero-caption">ENGINEERED FOR PRECISION</span></div>
+  <div class="hero-actions">
+   <a class="hero-cta" href="./shop.html">ورود به فروشگاه <span>←</span></a>
+   <a class="hero-cta hero-cta-secondary" href="./subscription.html">خرید اشتراک <span>◇</span></a>
+   <span class="hero-caption">ENGINEERED FOR PRECISION</span>
+  </div>
  </div>
  <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
   <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
@@ -400,11 +408,6 @@ function bankMidyaEnter(){
 
 
 <section class="workbench" id="workbench" aria-label="ابزارهای سریع بانک">
- <div class="workbench-stats">
-  <div class="workbench-stat"><b id="localTotal">—</b><small>رکورد در کاتالوگ محلی این نسخه</small></div>
-  <div class="workbench-stat"><b id="localVerified">—</b><small>رکورد دارای نشان منبع</small></div>
-  <div class="workbench-stat"><b id="localVehicles">—</b><small>عنوان خودرو در اطلاعات محلی</small></div>
- </div>
  <div class="workbench-grid">
   <section class="workbench-panel"><h3>جستجوهای اخیر</h3><div class="workbench-list" id="recentSearchList"><div class="meta">هنوز جستجویی ثبت نشده است.</div></div></section>
   <section class="workbench-panel"><h3>قطعات ذخیره‌شده</h3><div class="workbench-list" id="favoriteList"><div class="meta">با انتخاب «ذخیره» کنار نتیجه، قطعه اینجا می‌آید.</div></div></section>
@@ -1769,10 +1772,6 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch(_){return fallback}};
  let favorites=safeRead("bankMidyaFavorites",[]),recent=safeRead("bankMidyaRecent",[]),compare=[];
  const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}};
- const uniqueVehicles=[...new Set(data.map(x=>x[0]).filter(x=>x&&x!=="عمومی"))];
- $("localTotal").textContent=data.length.toLocaleString("fa-IR");
- $("localVerified").textContent=data.filter(x=>x[10]===true).length.toLocaleString("fa-IR");
- $("localVehicles").textContent=uniqueVehicles.length.toLocaleString("fa-IR");
  const rowButton=(label,idx,action)=>'<div class="workbench-entry"><span>'+adminEscape(label)+'</span><button type="button" data-'+action+'="'+idx+'">بازکردن</button></div>';
  function renderTools(){
   $("recentSearchList").innerHTML=recent.length?recent.map((q,i)=>rowButton(q,i,"recent")).join(""):'<div class="meta">هنوز جستجویی ثبت نشده است.</div>';
