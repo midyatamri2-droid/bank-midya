@@ -1351,6 +1351,72 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
   .footer-status{margin-top:13px;font-size:9px}
 }
 
+
+/* Final visual correction: header contact + every search category button. */
+#siteApp .top-premium .top-tools a.header-contact{
+  -webkit-appearance:none!important;appearance:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;min-height:42px!important;padding:8px 14px!important;
+  border:1px solid rgba(255,116,23,.72)!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#26343b,#121a1f)!important;
+  color:#f5f7f8!important;text-decoration:none!important;
+  font:900 12px/1.5 Vazirmatn,sans-serif!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 7px 20px rgba(0,0,0,.24)!important;
+}
+#siteApp .top-premium .top-tools a.header-contact span{
+  color:#f5f7f8!important;font-weight:900!important;
+}
+#siteApp .top-premium .top-tools a.header-contact b{
+  color:#ff9a54!important;font:900 12px/1.5 Vazirmatn,sans-serif!important;
+  letter-spacing:.2px!important;
+}
+#siteApp .top-premium .top-tools a.header-contact:hover{
+  background:linear-gradient(145deg,#34454e,#192329)!important;
+  border-color:#ff9a54!important;transform:translateY(-1px);
+}
+#searchHub .search-modes button.mode,
+#searchHub #bearingTypes button.type-tab,
+#searchHub .buttons button.btn{
+  -webkit-appearance:none!important;appearance:none!important;
+  background-color:#172229!important;
+  background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
+  color:#e8eef1!important;
+  border:1px solid #46565e!important;
+  border-radius:11px!important;
+  font-family:Vazirmatn,sans-serif!important;font-weight:800!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 5px 13px rgba(0,0,0,.16)!important;
+  text-shadow:none!important;
+}
+#searchHub .search-modes button.mode .mode-copy b{color:#f0f4f6!important;font-weight:900!important}
+#searchHub .search-modes button.mode .mode-copy small{color:#aab8bf!important}
+#searchHub .search-modes button.mode.active,
+#searchHub #bearingTypes button.type-tab.active{
+  background-color:#34251d!important;
+  background-image:linear-gradient(145deg,rgba(255,116,23,.25),#1a2227)!important;
+  color:#ffb27e!important;border-color:#ff7417!important;
+  box-shadow:inset 0 0 0 1px rgba(255,116,23,.2),0 6px 16px rgba(0,0,0,.2)!important;
+}
+#searchHub .search-modes button.mode.active .mode-copy b{color:#ffb27e!important}
+#searchHub .search-modes button.mode:hover,
+#searchHub #bearingTypes button.type-tab:hover{
+  background-image:linear-gradient(145deg,#34454e,#192329)!important;
+  border-color:#ff8a3d!important;color:#fff!important;
+}
+#searchHub .buttons button.btn.go{
+  background-image:linear-gradient(120deg,#ff9a4e,#ff7417 65%,#e65b08)!important;
+  background-color:#ff7417!important;color:#171b1e!important;border-color:#ff8a3d!important;
+  font-weight:900!important;
+}
+#searchHub .buttons button.btn.clear,
+#searchHub .buttons button.btn.web-search-btn{
+  background-image:linear-gradient(145deg,#26343b,#121a1f)!important;
+  background-color:#172229!important;color:#e8eef1!important;
+}
+@media(max-width:600px){
+ #siteApp .top-premium .top-tools a.header-contact{min-height:36px!important;padding:6px 9px!important;gap:6px!important;font-size:10px!important}
+ #siteApp .top-premium .top-tools a.header-contact b{font-size:10px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
