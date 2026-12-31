@@ -1,6 +1,9 @@
 name: Bank Midya independent catalog motors
 
 on:
+  # Run the four approved open-data motors every day. Imported records remain pending review.
+  schedule:
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -29,8 +32,8 @@ jobs:
       - name: Extract and validate open bearing dataset
         env:
           INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          MAX_RECORDS: ${{ inputs.max_records }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          MAX_RECORDS: ${{ github.event_name == 'schedule' && '5000' || inputs.max_records }}
         run: |
           set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
@@ -48,8 +51,8 @@ jobs:
       - name: Extract and validate open bearing datasets
         env:
           INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          MAX_RECORDS: ${{ inputs.max_records }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          MAX_RECORDS: ${{ github.event_name == 'schedule' && '5000' || inputs.max_records }}
         run: |
           set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
@@ -67,8 +70,8 @@ jobs:
       - name: Extract and validate open oil-seal dataset
         env:
           INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          MAX_RECORDS: ${{ inputs.max_records }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          MAX_RECORDS: ${{ github.event_name == 'schedule' && '5000' || inputs.max_records }}
         run: |
           set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
@@ -86,8 +89,8 @@ jobs:
       - name: Extract and validate open MIT oil-seal dataset
         env:
           INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          MAX_RECORDS: ${{ inputs.max_records }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          MAX_RECORDS: ${{ github.event_name == 'schedule' && '5000' || inputs.max_records }}
         run: |
           set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
