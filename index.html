@@ -1787,7 +1787,9 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  };
  const normalize=d=>((d+540)%360)-180;
  const paint=()=>{
-  const photo=visual.querySelector(".bearing-photo");\n  if(photo)photo.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");\n  svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+  const photo=visual.querySelector(".bearing-photo");
+  if(photo)photo.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
+  svg.style.setProperty("--bearing-angle",angle.toFixed(2)+"deg");
   svg.style.setProperty("--bearing-balls-angle",(angle*-1.35).toFixed(2)+"deg");
   visual.classList.toggle("is-fast",speed>150);
  };
