@@ -2852,6 +2852,43 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 })();
 
 
+/* Runtime skin lock for iOS buttons: inline !important beats inherited/native button paint. */
+(function lockSearchButtonPaint(){
+ const root=document.getElementById("searchHub");
+ if(!root)return;
+ const paint=(button)=>{
+  const active=button.classList.contains("active");
+  const isGo=button.id==="search"||button.classList.contains("go");
+  const isMode=button.classList.contains("mode");
+  const isType=button.classList.contains("type-tab");
+  const bg=isGo
+   ?"linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)"
+   :active
+    ?"linear-gradient(135deg,#75401f 0%,#263138 100%)"
+    :"linear-gradient(145deg,#303e46 0%,#172127 100%)";
+  const fg=isGo?"#171b1e":active?"#ffd0a8":"#edf2f4";
+  button.style.setProperty("-webkit-appearance","none","important");
+  button.style.setProperty("appearance","none","important");
+  button.style.setProperty("background",bg,"important");
+  button.style.setProperty("background-color",isGo?"#ff812b":active?"#3a281d":"#202b31","important");
+  button.style.setProperty("color",fg,"important");
+  button.style.setProperty("-webkit-text-fill-color",fg,"important");
+  button.style.setProperty("border", "1px solid "+(isGo?"#ffb071":active?"#ff9148":"#53656e"),"important");
+  button.style.setProperty("border-radius",isMode?"12px":isType?"10px":"11px","important");
+  button.style.setProperty("box-shadow",active?"inset 0 0 0 1px rgba(255,145,72,.22),0 6px 18px rgba(0,0,0,.3)":"inset 0 1px rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.24)","important");
+  button.style.setProperty("opacity",button.disabled?".55":"1","important");
+ };
+ const sync=()=>root.querySelectorAll("button.mode,button.type-tab,.buttons button").forEach(paint);
+ sync();
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==="attributes"&&record.target instanceof HTMLButtonElement)paint(record.target);
+   else sync();
+  }
+ });
+ observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["class","disabled"]});
+})();
+ 
 /* Register the offline app shell after the page is ready. */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
