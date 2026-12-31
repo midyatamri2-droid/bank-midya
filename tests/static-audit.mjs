@@ -39,7 +39,7 @@ const report = {
   cssBytes: Buffer.byteLength(css),
   cssLines: css.split("\n").length,
   styleBlocks: styles.length,
-  stylesheetLinks: stylesheetLinks.length,\n  stylesheetLinks: stylesheetLinks.length,
+  stylesheetLinks: stylesheetLinks.length,
   cssRules: ruleCount,
   uniqueSelectorContexts: rules.size,
   duplicateSelectors: duplicateSelectors.length,
