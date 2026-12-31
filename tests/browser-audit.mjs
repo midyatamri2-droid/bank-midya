@@ -1,4 +1,5 @@
 import { chromium, webkit } from "playwright";
+import { PNG } from "pngjs";
 
 const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
 const browser = await engine.launch({ headless: true });
@@ -18,13 +19,15 @@ const selectors = [
   "#searchHub .buttons > #reset"
 ];
 const results = [];
+const samples = [];
 for (const selector of selectors) {
   const count = await page.locator(selector).count();
   for (let i = 0; i < count; i++) {
     const item = page.locator(selector).nth(i);
     results.push(await item.evaluate(el => {
       const s = getComputedStyle(el);
-      return {
+      const rect = el.getBoundingClientRect();
+      return { rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
         selector: el.id ? "#" + el.id : "." + [...el.classList].join("."),
         text: (el.innerText || "").trim().replace(/\s+/g, " ").slice(0, 40),
         backgroundColor: s.backgroundColor,
@@ -37,7 +40,16 @@ for (const selector of selectors) {
     }));
   }
 }
-console.log("BANK_MIDYA_BROWSER_AUDIT", JSON.stringify({ results, errors }, null, 2));
+const screenshot = await page.screenshot({ fullPage: true });
+const png = PNG.sync.read(screenshot);
+for (const item of results) {
+  const scale = 2;
+  const px = Math.min(png.width - 1, Math.max(0, Math.round((item.rect.x + 10) * scale)));
+  const py = Math.min(png.height - 1, Math.max(0, Math.round((item.rect.y + 10) * scale)));
+  const offset = (py * png.width + px) * 4;
+  samples.push({ selector: item.selector, pixel: [...png.data.slice(offset, offset + 4)] });
+}
+console.log("BANK_MIDYA_BROWSER_AUDIT", JSON.stringify({ results, samples, errors }, null, 2));
 if (results.length !== 10) throw new Error("Expected 10 dimensional search controls, got " + results.length);
 const invalid = results.filter(x =>
   ["rgb(255, 255, 255)", "rgb(239, 239, 239)", "rgba(0, 0, 0, 0)"].includes(x.backgroundColor) &&
@@ -49,4 +61,6 @@ if (required.length !== 2 || required.some(x => x.backgroundImage === "none")) {
   throw new Error("Primary search/reset button gradients missing: " + JSON.stringify(required));
 }
 if (errors.length) throw new Error("Browser JavaScript errors: " + errors.join(" | "));
+const whitePixels = samples.filter(x => x.pixel[0] > 245 && x.pixel[1] > 245 && x.pixel[2] > 245);
+if (whitePixels.length) throw new Error("Rendered white button pixels detected: " + JSON.stringify(whitePixels));
 await browser.close();
