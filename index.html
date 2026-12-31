@@ -499,6 +499,66 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .hero-premium .hero-copy{padding-top:76px}
  .hero-premium h1{max-width:85%;font-size:clamp(34px,9vw,48px)}
 }
+
+/* Final hero layout: copy beside the bearing, never underneath. */
+.hero-premium{
+ display:grid!important;
+ direction:rtl;
+ grid-template-columns:minmax(0,1.12fr) minmax(230px,.88fr)!important;
+ grid-template-areas:none!important;
+ align-items:center!important;
+ gap:12px!important;
+ text-align:right!important;
+ min-height:300px;
+ padding:24px 12px 18px!important;
+}
+.hero-premium>.hero-copy{
+ grid-area:auto!important;
+ width:100%;
+ min-width:0;
+ padding:0!important;
+ text-align:right;
+ z-index:2;
+}
+.hero-premium .eyebrow{display:none!important}
+.hero-premium h1{font-size:clamp(29px,4.1vw,48px)!important;line-height:1.45!important;margin:8px 0 12px!important}
+.hero-premium .hero-copy p{max-width:100%;margin:0!important;font-size:13px;line-height:2}
+.hero-premium .hero-actions{justify-content:flex-start!important;gap:9px;margin-top:16px;flex-wrap:wrap}
+.hero-premium .hero-caption{display:none!important}
+.hero-premium>.hero-bearing-overlay{
+ position:relative!important;
+ grid-area:auto!important;
+ inset:auto!important;
+ right:auto!important;left:auto!important;top:auto!important;bottom:auto!important;
+ width:100%!important;height:clamp(210px,29vw,320px)!important;
+ min-width:0;
+ opacity:1!important;
+ z-index:1!important;
+ transform:perspective(1000px) rotateX(8deg) rotateZ(-11deg) translateY(3px)!important;
+}
+.hero-premium .hero-bearing-overlay .hero-visual{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.hero-premium .hero-bearing-overlay .bearing-hero-art{width:100%!important;height:100%!important}
+@media(max-width:600px){
+ .hero-premium{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.82fr)!important;
+  gap:4px!important;
+  min-height:235px;
+  padding:20px 0 14px!important;
+ }
+ .hero-premium>.hero-copy{padding:0 3px!important}
+ .hero-premium h1{font-size:clamp(24px,6.6vw,31px)!important;line-height:1.55!important;letter-spacing:-.7px!important}
+ .hero-premium .hero-copy p{font-size:10px!important;line-height:1.9!important}
+ .hero-premium .hero-actions{display:flex!important;flex-direction:column;align-items:stretch!important;gap:7px!important;margin-top:11px!important}
+ .hero-premium .hero-cta{justify-content:center!important;padding:9px 7px!important;font-size:10px!important;gap:8px!important}
+ .hero-premium>.hero-bearing-overlay{height:190px!important;min-height:0!important}
+}
+@media(max-width:370px){
+ .hero-premium{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)!important}
+ .hero-premium h1{font-size:23px!important}
+ .hero-premium .hero-copy p{font-size:9px!important}
+ .hero-premium>.hero-bearing-overlay{height:165px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -509,17 +569,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <p class="gate-note">ورود در این نسخه فقط با نام انجام می‌شود. اطلاعات ورود روی همین دستگاه ذخیره می‌شود.</p>
   </form>
 </div>
-<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><button class="menu-link menu-submenu-toggle" id="globalCatalogToggle" type="button" aria-expanded="false" aria-controls="globalCatalogSubmenu"><span class="menu-icon">◎</span><span><b>کاتالوگ‌های جهانی</b><small>باز کردن فهرست منابع معتبر</small></span><span class="menu-arrow" aria-hidden="true">⌄</span></button><div class="menu-submenu" id="globalCatalogSubmenu"><a href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer">TecDoc / TecAlliance <span>↗</span></a><a href="https://productselect.skf.com/" target="_blank" rel="noopener noreferrer">SKF Product Select <span>↗</span></a><a href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer">NSK Catalog <span>↗</span></a><a href="#globalCatalogs" class="menu-submenu-all">مشاهده همه منابع در صفحه <span>←</span></a></div><a class="menu-link" href="./subscription.html"><span class="menu-icon">◇</span><span><b>اشتراک‌ها و تعرفه‌ها</b><small>پلن رایگان و حرفه‌ای</small></span></a><a class="menu-link" href="./shop.html"><span class="menu-icon">▣</span><span><b>فروشگاه و سفارش</b><small>خرید مستقیم و استعلام قطعات</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
+<main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><button class="menu-link menu-submenu-toggle" id="globalCatalogToggle" type="button" aria-expanded="false" aria-controls="globalCatalogSubmenu"><span class="menu-icon">◎</span><span><b>کاتالوگ‌های جهانی</b><small>باز کردن فهرست منابع معتبر</small></span><span class="menu-arrow" aria-hidden="true">⌄</span></button><div class="menu-submenu" id="globalCatalogSubmenu"><a href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer">TecDoc / TecAlliance <span>↗</span></a><a href="https://productselect.skf.com/" target="_blank" rel="noopener noreferrer">SKF Product Select <span>↗</span></a><a href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer">NSK Catalog <span>↗</span></a><a href="#globalCatalogs" class="menu-submenu-all">مشاهده همه منابع در صفحه <span>←</span></a></div><a class="menu-link" href="./subscription.html"><span class="menu-icon">◇</span><span><b>اشتراک‌ها و تعرفه‌ها</b><small>پلن رایگان و حرفه‌ای</small></span></a><a class="menu-link" href="./shop.html"><span class="menu-icon">▣</span><span><b>فروشگاه و سفارش</b><small>خرید مستقیم و استعلام قطعات</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
  <div class="hero-copy">
-  <div class="eyebrow"><span class="live-dot"></span> PRECISION PARTS INTELLIGENCE</div>
+  
   <h1>هر قطعه‌ای،<br><em>با یک جستجو</em></h1>
   <p>مرجع تخصصی جستجوی بلبرینگ، رولبرینگ و کاسه‌نمد؛ بر اساس ابعاد، کد فنی، نام قطعه و مدل خودرو.</p>
   <div class="hero-actions">
    <a class="hero-cta" href="./shop.html">ورود به فروشگاه <span>←</span></a>
    <a class="hero-cta hero-cta-secondary" href="./subscription.html">خرید اشتراک <span>◇</span></a>
-   <span class="hero-caption">ENGINEERED FOR PRECISION</span>
+
   </div>
  </div>
  <div class="hero-bearing-overlay" aria-label="بلبرینگ ساده متحرک"><div class="hero-visual bearing-corner-visual"><svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="بلبرینگ صنعتی سه‌بعدی متحرک">
