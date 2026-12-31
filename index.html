@@ -296,6 +296,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .menu-submenu a:hover{color:#ffb27e;background:rgba(255,116,23,.09)}
 .menu-submenu a span{color:#ff9855}
 .menu-submenu .menu-submenu-all{color:#ffb27e;font-weight:800}
+
+/* Collapsible global catalog section, matching the vehicle catalog */
+.global-catalog-panel{display:none;margin-top:12px;padding:18px;background:linear-gradient(145deg,#252d32,#111619);border:1px solid #68757b70;border-radius:18px}
+.global-catalog-panel.open{display:block}
+.global-catalog-toggle{display:block;text-align:right}
+@media(max-width:650px){.global-catalog-panel{padding:12px}}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -373,8 +379,6 @@ function bankMidyaEnter(){
    <circle cx="220" cy="166" r="8" fill="#ff7417" opacity=".9"/>
   <g id="bearingLubeSpray" aria-hidden="true"></g>
    </svg>
-  <div class="floating-label label-top"><span></span> PRECISION ENGINEERING</div>
-  <div class="floating-label label-bottom">BEARING <b>01</b> / 08</div>
   <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
  </div>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
@@ -448,6 +452,8 @@ function bankMidyaEnter(){
 <section class="vehicle-entry"><button class="vehicle-toggle" id="vehicleToggle" type="button" aria-expanded="false" aria-controls="vehiclePanel">▦ بانک خودروها <span style="float:left;color:#ffad75">＋</span></button><div class="vehicle-panel" id="vehiclePanel"><div class="sh"><b>بانک اطلاعات خودروها</b><small>خودروهای دارای اطلاعات ثبت‌شده</small></div><div class="vehicle-cars" id="vehicleCars"></div><div id="vehicleWorkspace" style="display:none"><div class="vehicle-note" id="vehicleTitle"></div><div class="vehicle-search"><input id="vehicleQuery" placeholder="جستجو در قطعات همین خودرو؛ مثلاً کاسه‌نمد ته میل‌لنگ"><button class="btn go" id="vehicleSearchBtn" type="button">جستجو</button></div><div class="vehicle-cats"><button class="vehicle-cat" data-kind="کاسه‌نمد" type="button">کاسه‌نمدها</button><button class="vehicle-cat" data-kind="بلبرینگ" type="button">بلبرینگ‌ها</button></div><div class="vehicle-results" id="vehicleResults"><div class="empty">برای دیدن فهرست، یکی از دو گروه را انتخاب کن یا جستجو انجام بده.</div></div></div></div></section>
 
 <section class="global-catalogs" id="globalCatalogs">
+ <button class="vehicle-toggle global-catalog-toggle" id="globalCatalogsToggle" type="button" aria-expanded="false" aria-controls="globalCatalogsPanel">◎ کاتالوگ‌های جهانی <span style="float:left;color:#ffad75">＋</span></button>
+ <div class="global-catalog-panel" id="globalCatalogsPanel">
  <div class="global-catalogs-head"><div><span class="catalog-eyebrow">GLOBAL TECHNICAL REFERENCES</span><h2>کاتالوگ‌های مرجع جهانی</h2><p>برای بررسی شماره فنی، ابعاد و کاربرد قطعات از منابع رسمی سازندگان استفاده کن.</p></div><span class="catalog-status">دسترسی مستقیم به وب‌سایت رسمی</span></div>
  <div class="global-catalog-grid">
   <a class="global-catalog-card" href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer"><span class="catalog-brand tecdoc-mark">TD</span><span class="catalog-copy"><b>TecDoc / TecAlliance</b><small>کاتالوگ خودرو، تطبیق قطعه با خودرو، شماره فنی و ارتباط قطعات</small><em>باز کردن کاتالوگ ↗</em></span></a>
@@ -455,6 +461,7 @@ function bankMidyaEnter(){
   <a class="global-catalog-card" href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer"><span class="catalog-brand nsk-mark">NSK</span><span class="catalog-copy"><b>NSK Online Catalog</b><small>جستجوی بلبرینگ بر اساس designation یا نوع و مشاهده ابعاد و مشخصات فنی</small><em>باز کردن کاتالوگ NSK ↗</em></span></a>
  </div>
  <div class="catalog-integration-note"><b>وضعیت اتصال داده:</b> این نسخه لینک رسمی منابع را در خود بانک قرار می‌دهد؛ نمایش خودکار داده‌های آن‌ها داخل نتایج بانک، به دسترسی API و مجوز هر شرکت نیاز دارد. هنوز اتصال API فعال نشده است.</div>
+ </div>
 </section>
 
 <section class="results"><div class="rh"><h2>بانک اطلاعات قطعات</h2><span class="count" id="count">در حال آماده‌سازی بانک اطلاعات قطعات…</span></div><div class="cards" id="results"><div class="empty">برای شروع، شماره فنی، نام قطعه یا ابعاد را وارد کن.</div></div></section>
@@ -1563,6 +1570,8 @@ document.getElementById("reset").onclick=()=>{dimensionCatalogRequest++;["d","D"
 // Vehicle-specific catalog and search
 const vehiclePanel=document.getElementById("vehiclePanel");
 document.getElementById("vehicleToggle").addEventListener("click",()=>{const open=vehiclePanel.classList.toggle("open");const toggle=document.getElementById("vehicleToggle");toggle.querySelector("span").textContent=open?"−":"＋";toggle.setAttribute("aria-expanded",String(open));});
+const globalCatalogsPanel=document.getElementById("globalCatalogsPanel");
+document.getElementById("globalCatalogsToggle").addEventListener("click",()=>{const open=globalCatalogsPanel.classList.toggle("open");const toggle=document.getElementById("globalCatalogsToggle");toggle.querySelector("span").textContent=open?"−":"＋";toggle.setAttribute("aria-expanded",String(open));});
 const hyundaiVehicleCatalog=[
  {name:"هیوندای توسان",detail:"نسل‌ها: JM · LM / ix35 · TL · NX4. سال و موتور هر خودرو باید هنگام تطبیق قطعه مشخص شود. منبع معرفی مدل‌های بازار ایران: KoreaStor؛ مرجع قطعات اصلی: Hyundai Mobis WPC."},
  {name:"هیوندای سانتافه",detail:"نسل‌ها: CM · DM · TM · MX5. قطعات هر نسل و موتور جداگانه بررسی می‌شوند؛ منبع معرفی مدل‌های بازار ایران: KoreaStor؛ مرجع قطعات اصلی: Hyundai Mobis WPC."},
