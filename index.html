@@ -1884,7 +1884,6 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
    p.vx*=1.006;p.vy*=1.006;
    p.el.setAttribute("x",cx.toFixed(1));p.el.setAttribute("y",cy.toFixed(1));
    p.el.setAttribute("opacity",fade.toFixed(2));
-   p.el.setAttribute("font-size",(10+Math.random()*0+fade*3).toFixed(1));
    if(p.life>=p.ttl){p.el.remove();numberParticles.splice(i,1)}
   }
   renderer.render(scene,camera);
