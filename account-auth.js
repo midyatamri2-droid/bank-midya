@@ -5,7 +5,7 @@ const gate=document.getElementById("entryGate");
 if(gate){
  const guestForm=document.getElementById("guestForm"),guestName=document.getElementById("guestName"),memberTab=document.getElementById("memberTab"),guestTab=document.getElementById("guestTab"),memberForm=document.getElementById("entryForm"),nameInput=document.getElementById("visitorName"),password=document.getElementById("visitorPassword"),error=document.getElementById("gateError"),submit=document.getElementById("entrySubmit");
  const fail=msg=>{error.textContent=msg;error.style.display="block";submit.disabled=false;submit.textContent="ورود به حساب";};
- const memberEmail=name=>{const encoded=Array.from(name.trim().normalize("NFC").split(" ").filter(Boolean).join(" ")).map(ch=>ch.codePointAt(0).toString(16)).join("-");return "member-"+encoded+"@members.bankmidya.invalid";};
+ const memberEmail=name=>{const normalized=name.trim().normalize("NFC").split(" ").filter(Boolean).join(" ");if(normalized==="میدیا تمری")return "midya-admin@members.bankmidya.invalid";const encoded=Array.from(normalized).map(ch=>ch.codePointAt(0).toString(16)).join("-");return "member-"+encoded+"@members.bankmidya.invalid";};
  async function enter(session){
   const {data:profile,error:profileError}=await supabase.from("member_profiles").select("id,card_number,full_name,role,status,expires_at").eq("id",session.user.id).single();
   if(profileError||!profile){await supabase.auth.signOut();throw new Error("برای این نام هنوز حسابی ثبت نشده است. با مدیریت بانک میدیا تماس بگیر.");}
