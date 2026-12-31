@@ -15,10 +15,10 @@ jobs:
           node-version: 20
       - name: Install Chromium and Playwright
         run: |
-          npm install --no-save playwright pngjs
+          npm install --no-save playwright pngjs postcss
           npx playwright install chromium webkit
           sudo npx playwright install-deps webkit
-      - name: Run local app
+      - name: Run static HTML and CSS audit\n        run: node tests/static-audit.mjs\n      - name: Run local app
         run: |
           python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
           SERVER_PID=$!
