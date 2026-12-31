@@ -346,110 +346,53 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 }
 
 
-/* Oversized cropped bearing accent */
-.hero-premium{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "line";isolation:isolate;min-height:390px}
-.hero-copy{grid-area:copy;z-index:2;max-width:760px;padding:24px 12px 30px}
-.hero-visual{position:absolute;z-index:0;top:-245px;left:-315px;width:650px;height:560px;min-height:0;opacity:.88;pointer-events:none;display:block}
-.hero-visual:before,.hero-visual .visual-orbit,.hero-visual .visual-glow{display:none}
-.bearing-hero-art{position:absolute;width:100%;max-width:none;left:0;top:0;animation:bearing-float 7s ease-in-out infinite}
-.hero-bottomline{position:relative;z-index:2;grid-area:line}
-@media(max-width:760px){
- .hero-premium{grid-template-columns:1fr;grid-template-areas:"copy" "line";min-height:350px;padding:20px 8px 17px;text-align:right}
- .hero-visual{top:-190px;left:-220px;width:440px;height:390px;min-height:0;opacity:.72}
- .bearing-hero-art{width:100%;left:0;top:0}
- .hero-copy{padding:42px 10px 24px;text-align:right}
- .hero-premium .eyebrow,.hero-actions{justify-content:flex-start}
- .hero-premium .hero-copy p{margin:0}
- .hero-bottomline{justify-content:center}
-}
-
-/* Oversized corner bearing with inner race near the top-left and lubricant spray */
-.hero-visual{
- position:fixed!important;top:0!important;left:0!important;
- width:360px!important;height:330px!important;min-height:0!important;
- z-index:45!important;overflow:hidden!important;display:block!important;
- opacity:1!important;pointer-events:auto!important;touch-action:none!important;
-}
-.hero-visual:before,.hero-visual .visual-orbit,.hero-visual .visual-glow,
-.hero-visual .spin-hint{display:none!important}
-.hero-visual:after{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
- background:
- radial-gradient(ellipse at 78% 27%,rgba(255,190,54,.95) 0 2px,transparent 4px),
- radial-gradient(ellipse at 86% 44%,rgba(255,177,30,.9) 0 3px,transparent 6px),
- radial-gradient(ellipse at 70% 61%,rgba(255,204,82,.85) 0 2px,transparent 5px),
- radial-gradient(ellipse at 94% 69%,rgba(255,166,22,.95) 0 2px,transparent 5px),
- radial-gradient(ellipse at 62% 16%,rgba(255,203,75,.8) 0 2px,transparent 5px);
- animation:oil-flicker 2.4s ease-in-out infinite alternate;
-}
-.hero-visual .bearing-hero-art{
- position:absolute!important;width:680px!important;max-width:none!important;
- height:auto!important;left:-260px!important;top:-180px!important;
- overflow:visible!important;pointer-events:auto!important;touch-action:none!important;
- animation:none!important;filter:drop-shadow(0 16px 32px rgba(0,0,0,.7))!important;
-}
-@keyframes oil-flicker{
- 0%{opacity:.55;transform:translateY(0)}
- 100%{opacity:1;transform:translateY(5px)}
-}
-#visitorBar{
- margin:34px auto 10px!important;max-width:1160px!important;
- justify-content:space-between!important;padding:14px 18px!important;
- border-radius:13px!important;background:linear-gradient(100deg,#151e23,#0d1317)!important;
- border-color:rgba(220,228,232,.16)!important;
-}
-#visitorBar button{padding:8px 14px!important;border-radius:9px!important}
-.foot #visitorBar{margin-top:22px!important}
-.menu-wrap{
- position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;
- right:14px!important;left:auto!important;z-index:90!important;
-}
-.main-menu{right:0!important;left:auto!important}
-@media(max-width:600px){
- .hero-visual{width:330px!important;height:300px!important}
- .hero-visual .bearing-hero-art{width:620px!important;left:-238px!important;top:-168px!important}
- #visitorBar{margin:28px 0 8px!important;padding:12px!important}
- .menu-wrap{right:12px!important}
-}
-
-/* Bearing hero: keep the oversized half-ring aligned to the phone's left half. */
+/* Simple, normal in-page rotating bearing */
 .hero-premium{
- position:relative!important;display:block!important;overflow:hidden!important;
- isolation:isolate!important;min-height:620px!important;
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr)!important;
+ grid-template-areas:"copy visual" "line line"!important;
+ align-items:center!important;gap:12px!important;
+ min-height:0!important;padding:34px 12px 18px!important;
+ overflow:hidden!important;isolation:isolate!important;
 }
+.hero-premium>.hero-copy{grid-area:copy!important;position:relative!important;z-index:2!important;padding:12px!important;max-width:760px}
 .hero-premium>.hero-visual{
- position:absolute!important;display:block!important;visibility:visible!important;
- top:-45px!important;left:calc(50% - 875px)!important;
- width:1100px!important;height:900px!important;min-height:0!important;
- max-width:none!important;margin:0!important;padding:0!important;
+ grid-area:visual!important;position:relative!important;inset:auto!important;
+ display:grid!important;place-items:center!important;
+ width:100%!important;max-width:360px!important;height:auto!important;
+ min-height:250px!important;margin:0 auto!important;padding:8px!important;
  opacity:1!important;z-index:1!important;overflow:visible!important;
- pointer-events:none!important;transform:none!important;
-}
-.hero-premium>.hero-visual>.bearing-hero-art{
- display:block!important;visibility:visible!important;opacity:1!important;
- position:absolute!important;inset:0 auto auto 0!important;
- width:1100px!important;height:900px!important;max-width:none!important;
- transform:none!important;animation:none!important;
- filter:drop-shadow(12px 18px 24px rgba(0,0,0,.82))!important;
  pointer-events:auto!important;touch-action:pan-y!important;
 }
-.hero-premium>.hero-visual>.visual-glow,
-.hero-premium>.hero-visual>.visual-orbit,
-.hero-premium>.hero-visual:before,
-.hero-premium>.hero-visual:after{display:none!important}
-.hero-premium>.hero-copy,.hero-premium>.hero-bottomline{
- position:relative!important;z-index:2!important;
+.hero-premium>.hero-visual>.bearing-hero-art{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:min(100%,320px)!important;height:auto!important;max-width:320px!important;
+ margin:auto!important;overflow:visible!important;
+ filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))!important;
+ animation:none!important;transform:none!important;
+ pointer-events:auto!important;touch-action:pan-y!important;
 }
-@media(max-width:600px){
- .hero-premium{min-height:620px!important}
- .hero-premium>.hero-visual{
-  top:-45px!important;left:calc(50% - 875px)!important;
-  width:1100px!important;height:900px!important;
+.hero-premium>.hero-visual>.visual-glow{display:block!important;opacity:.35}
+.hero-premium>.hero-visual>.visual-orbit,
+.hero-premium>.hero-visual:after{display:none!important}
+.hero-premium>.hero-bottomline{grid-area:line!important;position:relative!important;z-index:2!important}
+.hero-premium .bearing-tilt{transform-origin:220px 166px;transform:rotate(var(--bearing-angle,0deg))}
+.hero-premium .bearing-balls{transform-origin:220px 166px;transform:rotate(var(--bearing-balls-angle,0deg))}
+@media(max-width:760px){
+ .hero-premium{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"visual" "copy" "line"!important;
+  gap:0!important;padding:18px 8px 14px!important;
+  text-align:center!important;min-height:0!important;
  }
- .hero-premium>.hero-visual>.bearing-hero-art{
-  width:1100px!important;height:900px!important;
- }
-}</style></head><body>
+ .hero-premium>.hero-visual{min-height:205px!important;max-width:280px!important;margin:0 auto 8px!important}
+ .hero-premium>.hero-visual>.bearing-hero-art{width:min(82vw,245px)!important;max-width:245px!important}
+ .hero-premium>.hero-copy{padding:0 8px 14px!important;text-align:center!important}
+ .hero-premium .eyebrow,.hero-premium .hero-actions{justify-content:center!important}
+ .hero-premium .hero-copy p{margin:0 auto!important}
+ .hero-premium>.hero-bottomline{justify-content:center!important}
+}
+</style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
     <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، اطلاعات خود را وارد کنید.</p></div>
