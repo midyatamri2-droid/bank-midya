@@ -35,9 +35,9 @@
 </head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
-    <div class="gate-brand"><div class="mark brand-emblem"><img src="./bankmidya-icon.svg" alt="نشان بانک میدیا"></div><h1>بانک <span>میدیا</span></h1><p>برای ورود به بانک تخصصی قطعات، نام خود را وارد کنید.</p></div>
-    <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
-    <button class="btn go gate-submit" id="entrySubmit" type="submit">ورود به بانک میدیا</button>
+    <div class="gate-brand"><div class="mark brand-emblem"><img src="./bankmidya-icon.svg" alt="نشان بانک میدیا"></div><h1>بانک <span>میدیا</span></h1><p>برای ورود به حساب اختصاصی بانک میدیا، کد کارت و رمز خود را وارد کنید.</p></div>
+    <div class="gate-field"><label for="visitorCard">شماره کارت عضویت</label><input id="visitorCard" name="card" autocomplete="username" maxlength="24" placeholder="مثلاً MIDYA-1001" required><label for="visitorPassword">رمز اختصاصی</label><input id="visitorPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="رمز اختصاصی حساب" required></div>
+    <button class="btn go gate-submit" id="entrySubmit" type="submit">ورود به حساب</button>
     <div class="gate-error" id="gateError" role="alert"></div>
     <p class="gate-note">ورود در این نسخه فقط با نام انجام می‌شود. اطلاعات ورود روی همین دستگاه ذخیره می‌شود.</p>
   </form>
@@ -208,17 +208,6 @@
 <div class="status status-live footer-status" id="connectionStatus"><span class="status-dot"></span><span class="status-label">نسخه آفلاین آماده است</span></div>
 <footer class="foot">BANK MIDYA · پایگاه تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد خودرو<small style="display:block;margin-top:9px;line-height:2">© میدیا تمری | طراحی و توسعه بانک میدیا. کلیه حقوق محفوظ است؛ کپی‌برداری بدون اجازه ممنوع و قابل پیگرد قانونی است.</small></footer></main>
 <script src="./ai-config.js?v=2"></script>
-<script src="./app.js?v=20270111"></script>
-<script>
-/* Local account logout on the home page. */
-(()=>{
- const exit=document.getElementById("visitorExit");
- if(exit)exit.addEventListener("click",()=>{
-  try{localStorage.removeItem("bankMidyaVisitor");}catch(_){}
-  document.getElementById("siteApp").style.display="none";
-  document.getElementById("entryGate").style.display="grid";
-  document.getElementById("visitorName").value="";
- });
-})();
-</script>
+<script src="./app.js?v=20270112"></script>\n<script type="module" src="./account-auth.js?v=20270101"></script>
+
 </body></html>
