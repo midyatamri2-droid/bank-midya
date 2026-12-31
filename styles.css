@@ -1152,3 +1152,45 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
   font-weight:800!important;opacity:1!important;
   box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
 }
+
+
+/* Safari/iOS: prevent native white button rendering and enforce Bank Midya palette. */
+#siteApp button,
+#siteApp input[type="button"],
+#siteApp input[type="submit"],
+#siteApp input[type="reset"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  color-scheme:dark;
+  font-family:Vazirmatn,system-ui,sans-serif;
+}
+#siteApp button.btn.go,
+#siteApp button#search,
+#siteApp button#codeSearch,
+#siteApp button#partSearch,
+#siteApp button#adminSave,
+#siteApp button#vehicleSearchBtn{
+  background:#ff812b!important;
+  background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;
+  color:#171b1e!important;
+  -webkit-text-fill-color:#171b1e!important;
+  border:1px solid #ffb071!important;
+}
+#siteApp button.btn.clear,
+#siteApp button.btn.web-search-btn,
+#siteApp button.type-tab,
+#siteApp button.mode,
+#siteApp button.vehicle-toggle,
+#siteApp button.menu-toggle{
+  background-color:#202b31!important;
+  background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
+  color:#edf2f4!important;
+  -webkit-text-fill-color:#edf2f4!important;
+  border:1px solid #53656e!important;
+}
+#siteApp button.type-tab.active,
+#siteApp button.mode.active{
+  background-image:linear-gradient(135deg,#75401f 0%,#263138 100%)!important;
+  color:#ffd0a8!important;
+  -webkit-text-fill-color:#ffd0a8!important;
+}
