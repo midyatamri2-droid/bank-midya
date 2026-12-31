@@ -17,6 +17,9 @@ td,th{padding:9px 7px;border-bottom:1px solid #34434b;text-align:right;vertical-
 th{color:#ffb27e}
 code{direction:ltr;unicode-bidi:plaintext;color:#dce4e8;overflow-wrap:anywhere}
 small{color:#84949c}
+.sample{appearance:none!important;-webkit-appearance:none!important;border:1px solid #53636b!important;border-radius:11px!important;padding:12px 20px!important;font:800 13px system-ui,sans-serif!important;opacity:1!important;box-shadow:0 5px 13px #0005!important}
+.sample.graphite{background-color:#202b31!important;background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important}
+.sample.copper{background-color:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;color:#171b1e!important;-webkit-text-fill-color:#171b1e!important}
 iframe{position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visibility:hidden}
 </style>
 </head>
@@ -71,8 +74,10 @@ iframe{position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visib
   rows.innerHTML=all.map(x=>"<tr><td>"+x.label+"<br><small>"+x.text+"</small></td><td><code>"+x.bg+"</code><br><small>"+x.image+"</small></td><td><code>"+x.color+"</code></td></tr>").join("");
   const bad=all.filter(x=>x.bg==="rgb(255, 255, 255)"||x.bg==="rgb(239, 239, 239)"||x.bg==="rgba(0, 0, 0, 0)");
   status.textContent=bad.length?"در این مرورگر، "+bad.length+" کنترل رنگ پس‌زمینهٔ غیرمنتظره دارد.":"بررسی CSS موفق: "+all.length+" کنترل رنگ گرافیتی/مسی دارند.";
-  cache.textContent=(await frame.contentWindow.caches.keys()).join(" · ")||"کش آفلاین در دسترس نیست";
-  worker.textContent=frame.contentWindow.navigator.serviceWorker?.controller?.scriptURL||"صفحه در حال حاضر تحت کنترل سرویس‌ورکر نیست";
+  const swText=await frame.contentWindow.fetch("./sw.js",{cache:"no-store"}).then(r=>r.text());
+  cache.textContent=swText.match(/CACHE_NAME\\s*=\\s*["']([^"']+)/)?.[1]||"نسخهٔ کش پیدا نشد";
+  const regs=await frame.contentWindow.navigator.serviceWorker?.getRegistrations?.()||[];
+  worker.textContent=frame.contentWindow.navigator.serviceWorker?.controller?.scriptURL||regs.map(r=>r.active?.scriptURL||r.waiting?.scriptURL||r.installing?.scriptURL).filter(Boolean).join(" · ")||"سرویس‌ورکر ثبت نشده است";
  }catch(e){status.textContent="بررسی کامل نشد: "+e.message;cache.textContent="—";worker.textContent="—";}
 })();
 </script>
