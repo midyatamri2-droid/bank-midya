@@ -1185,30 +1185,7 @@ entryForm.addEventListener("submit",e=>{
  try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
  gateError.style.display="none";showVisitor(visitor);
 });
-document.getElementById("visitorProfileToggle").addEventListener("click",()=>{
-  const panel=document.getElementById("visitorProfilePanel");
-  const opening=panel.hidden;
-  panel.hidden=!opening;
-  document.getElementById("visitorProfileToggle").setAttribute("aria-expanded",String(opening));
-});
-document.getElementById("visitorEditName").addEventListener("click",()=>{
-  let current={name:document.getElementById("visitorProfileName").textContent};
-  try{current=JSON.parse(localStorage.getItem(visitorKey)||"null")||current;}catch(_){}
-  const next=window.prompt("نام جدید خود را وارد کنید:",current.name||"");
-  if(next===null)return;
-  const name=next.trim();
-  if(name.length<2){window.alert("نام باید حداقل دو حرف داشته باشد.");return;}
-  const updated={name};
-  try{localStorage.setItem(visitorKey,JSON.stringify(updated));}catch(_){}
-  document.getElementById("visitorProfileName").textContent=name;
-  document.getElementById("visitorProfilePanel").hidden=true;
-  document.getElementById("visitorProfileToggle").setAttribute("aria-expanded","false");
-});
-document.getElementById("visitorExit").addEventListener("click",()=>{
- try{localStorage.removeItem(visitorKey);}catch(_){}
- app.style.display="none";gate.style.display="grid";
- nameInput.value="";
-});
+/* Profile controls are initialized independently at the end of index.html. */
 
 /* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
