@@ -1,0 +1,1 @@
+The browser audit skips the live diagnostic page until that page is deployed; it always tests the local diagnostic implementation.
