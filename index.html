@@ -1210,7 +1210,7 @@ async function searchCentralTextCatalog(mode,raw){
    caution.className="empty";
    caution.textContent="این موارد از وب آمده‌اند و معادل یا کاربرد قطعی محسوب نمی‌شوند؛ پیش از فروش باید با کاتالوگ سازنده یا نمونه فیزیکی تطبیق داده شوند.";
    list.appendChild(caution);
-  }else{
+  }else if(!pendingRows.length){
    list.innerHTML='<div class="empty">در بانک تأییدشده رکوردی مطابق این عبارت پیدا نشد.</div>';
   }
   if(pendingRows.length){
