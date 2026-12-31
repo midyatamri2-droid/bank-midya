@@ -21,7 +21,10 @@ jobs:
           npx playwright install chromium webkit
           sudo npx playwright install-deps webkit
       - name: Run static HTML and CSS audit
-        run: node tests/static-audit.mjs
+        run: |
+          node tests/static-audit.mjs
+          node --check app.js
+          node --check ai-config.js
       - name: Audit safely superseded CSS declarations
         run: node tests/css-dedupe-audit.mjs
       - name: Start local app

@@ -120,6 +120,7 @@ jobs:
                       subprocess.run(["node", "--check", file.name], check=True)
               print(f"Validated {page}: {len(parser.ids)} IDs, {len(parser.scripts)} script blocks")
           subprocess.run(["node", "--check", "ai-config.js"], check=True)
+          subprocess.run(["node", "--check", "app.js"], check=True)
           PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
