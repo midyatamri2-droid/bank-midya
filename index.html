@@ -2915,11 +2915,18 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 })();
 
 
-/* Register the offline app shell after the page is ready. */
+/* Keep the offline worker updateable; never let the browser reuse a cached worker script. */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
-      .catch(error => console.warn("Bank Midya offline mode could not start:", error));
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", {
+        scope: "./",
+        updateViaCache: "none"
+      });
+      await registration.update();
+    } catch (error) {
+      console.warn("Bank Midya offline mode could not start:", error);
+    }
   }, { once: true });
 }
 
