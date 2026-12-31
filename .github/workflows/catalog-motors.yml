@@ -32,6 +32,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_RECORDS: ${{ inputs.max_records }}
         run: |
+          set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
           curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
             -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
@@ -50,6 +51,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_RECORDS: ${{ inputs.max_records }}
         run: |
+          set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
           curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
             -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
@@ -68,6 +70,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_RECORDS: ${{ inputs.max_records }}
         run: |
+          set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
           curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
             -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
@@ -86,6 +89,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           MAX_RECORDS: ${{ inputs.max_records }}
         run: |
+          set -euo pipefail
           test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
           curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
             -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
