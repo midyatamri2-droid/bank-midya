@@ -963,12 +963,16 @@ let oRingDatabaseLoaded=false;
 let oRingRowsAdded=0;
 let forsealCodesLoaded=false;
 let forsealCodeRowsAdded=0;
+let mitBearingRowsAdded=0;
+let mitOilSealRowsAdded=0;
 function updateDatabaseCount(){
  const parts=[];
  if(bearingDatabaseLoaded)parts.push(bearingRecordsAdded+" رکورد استاندارد بلبرینگ");
  if(oilSealDatabaseLoaded)parts.push(oilSealRowsAdded+" اندازه کاسه‌نمد");
  if(oRingDatabaseLoaded)parts.push(oRingRowsAdded+" اندازه اورینگ");
  if(forsealCodesLoaded)parts.push(forsealCodeRowsAdded+" کد استاندارد اورینگ");
+ if(mitBearingRowsAdded)parts.push(mitBearingRowsAdded+" شماره بلبرینگ و رولبرینگ");
+ if(mitOilSealRowsAdded)parts.push(mitOilSealRowsAdded+" اندازه کاسه‌نمد");
  document.getElementById("count").textContent=data.length+" پرونده در بانک"+(parts.length?" · "+parts.join(" · "):"");
 }
 fetch("./standard-bearing-sizes.json?v=4",{cache:"no-store"})
@@ -1040,6 +1044,78 @@ fetch("./o-ring-sizes.csv?v=1",{cache:"no-store"})
   if(num("d")!==null||num("D")!==null||num("b")!==null)run();
  })
  .catch(()=>{document.getElementById("count").textContent=data.length+" پرونده در بانک پایه؛ دریافت فهرست اورینگ ناموفق بود";});
+
+
+ // MIT-licensed bearing designations and shaft-seal sizes for offline search.
+ const bearingSourceUrl="https://github.com/lorip01505/mechanical-handbook-ai/tree/main/skills/manuale-meccanica/dati";
+ const addBearing=(code,alt,typeName,kind,d,D,B)=>{
+  if(!code||![d,D,B].every(Number.isFinite)||d<=0||D<=d||B<=0)return;
+  const exists=new Set(data.map(x=>String(x[7]||"").toUpperCase()).filter(Boolean));
+  const codeKey=String(code).toUpperCase();
+  if(!exists.has(codeKey)){
+   data.push(["عمومی",typeName+" "+code,kind,[d,D,B].join(" × "),d,D,B,code,"Mechanical Handbook AI · MIT licensed CSV","Mechanical Handbook AI",true,bearingSourceUrl]);
+   mitBearingRowsAdded++;
+   exists.add(codeKey);
+  }
+  if(alt){
+   for(const a of String(alt).split("|").map(x=>x.trim()).filter(Boolean)){
+    const k=a.toUpperCase();
+    if(exists.has(k))continue;
+    data.push(["عمومی","معادل "+code,kind,[d,D,B].join(" × "),d,D,B,a,"نام جایگزین ثبت‌شده در فایل MIT","Mechanical Handbook AI",true,bearingSourceUrl]);
+    exists.add(k);mitBearingRowsAdded++;
+   }
+  }
+ };
+ const loadBearingCsv=(url,other)=>{
+  return fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("bearing CSV unavailable");return r.text()}).then(csv=>{
+   for(const line of csv.replace(/^\uFEFF/,"").split(/\r?\n/).slice(1)){
+    const z=line.trim().split(",");if(z.length<6)continue;
+    const code=z[0].trim(),alt=z[1].trim(),rawType=other?z[2].trim():"radial";
+    const offset=other?3:3;
+    const d=Number(z[offset]),D=Number(z[offset+1]),B=Number(z[offset+2]);
+    let kind="بلبرینگ",name="بلبرینگ استاندارد";
+    if(other){
+     if(rawType==="assiale a sfere"){kind="کف‌گرد";name="بلبرینگ کف‌گرد";}
+     else if(rawType==="obliquo a sfere 40°"){kind="بلبرینگ";name="بلبرینگ تماس زاویه‌ای";}
+     else if(rawType==="obliquo a due corone"){kind="بلبرینگ";name="بلبرینگ تماس زاویه‌ای دو ردیفه";}
+     else if(rawType==="orientabile a sfere"){kind="بلبرینگ";name="بلبرینگ خودتنظیم";}
+     else if(rawType==="rulli cilindrici"){kind="رولبرینگ";name="رولبرینگ استوانه‌ای";}
+     else if(rawType==="orientabile a rulli"){kind="رولبرینگ";name="رولبرینگ بشکه‌ای";}
+     else if(rawType==="rulli conici"){kind="رولبرینگ";name="رولبرینگ مخروطی";}
+     else if(rawType==="rullini astuccio HK"){kind="رولبرینگ";name="رولبرینگ سوزنی HK";}
+     else if(rawType==="rullini con anelli NA49"){kind="رولبرینگ";name="رولبرینگ سوزنی NA49";}
+     else if(rawType==="assiale a rullini AXK"){kind="کف‌گرد";name="رولبرینگ کف‌گرد سوزنی AXK";}
+     else {kind="رولبرینگ";name="رولبرینگ استاندارد";}
+    }
+    addBearing(code,alt,name,kind,d,D,B);
+   }
+  });
+ };
+ Promise.allSettled([
+  loadBearingCsv("./cuscinetti-radiali-sfere.csv?v=1",false),
+  loadBearingCsv("./cuscinetti-altri.csv?v=1",true)
+ ]).then(()=>{
+  updateDatabaseCount();
+  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
+ });
+
+ fetch("./paraolio.csv?v=1",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("MIT oil seal CSV unavailable");return r.text()}).then(csv=>{
+  const seen=new Set(data.filter(x=>x[2]==="کاسه‌نمد"&&x[4]!=null&&x[5]!=null&&x[6]!=null).map(x=>[Number(x[4]),Number(x[5]),Number(x[6])].join("|")));
+  for(const line of csv.replace(/^\uFEFF/,"").split(/\r?\n/).slice(1)){
+   const z=line.trim().split(",");if(z.length<2)continue;
+   const d=Number(z[0]);if(!Number.isFinite(d)||!z[1])continue;
+   for(const size of z[1].trim().split(/\s+/)){
+    const m=size.match(/^([0-9]+(?:\.[0-9]+)?)x([0-9]+(?:\.[0-9]+)?)$/i);if(!m)continue;
+    const D=Number(m[1]),b=Number(m[2]);if(![D,b].every(Number.isFinite)||D<=d||b<=0)continue;
+    const key=[d,D,b].join("|");if(seen.has(key))continue;seen.add(key);
+    const code=d+"×"+D+"×"+b;
+    data.push(["عمومی","کاسه‌نمد استاندارد "+code,"کاسه‌نمد",d+" × "+D+" × "+b,d,D,b,code,"Mechanical Handbook AI · MIT licensed paraolio.csv","Mechanical Handbook AI",true,bearingSourceUrl]);
+    mitOilSealRowsAdded++;
+   }
+  }
+  updateDatabaseCount();
+  if(num("d")!==null||num("D")!==null||num("b")!==null)run();
+ }).catch(e=>console.warn("MIT oil seal CSV unavailable; online catalog search remains available.",e));
 
 // Open Forseal AS568 and OR designations, mapped to the matching O-ring dimensions.
 fetch("./forseal-o-ring-codes.csv?v=1",{cache:"no-store"})
