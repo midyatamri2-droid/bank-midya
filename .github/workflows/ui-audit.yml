@@ -17,6 +17,7 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install chromium webkit
+          sudo npx playwright install-deps webkit
       - name: Run local app
         run: |
           python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
