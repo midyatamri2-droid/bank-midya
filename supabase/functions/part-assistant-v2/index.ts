@@ -46,6 +46,26 @@ async function searchCatalog(raw: string, mode: string, partType: string | null 
   if (!res.ok) throw new Error("catalog search RPC " + res.status + ": " + (await res.text()).slice(0,300));
   return await res.json();
 }
+async function searchCatalogPending(raw: string, mode: string, partType: string | null = null, dimensions: any = null) {
+  const base = Deno.env.get("SUPABASE_URL");
+  const key = getPublicKey();
+  if (!base || !key) return [];
+  const nums = mode === "dimension" ? (dimensions ? [dimensions.inner,dimensions.outer,dimensions.width] : (normalize(raw).match(/\\d+(?:\\.\\d+)?/g) || []).slice(0,3).map(Number)) : [];
+  const payload = {
+    p_mode: mode, p_query: raw,
+    p_inner: nums.length > 0 && nums[0] !== null && nums[0] !== undefined ? nums[0] : null,
+    p_outer: nums.length > 1 && nums[1] !== null && nums[1] !== undefined ? nums[1] : null,
+    p_width: nums.length > 2 && nums[2] !== null && nums[2] !== undefined ? nums[2] : null,
+    p_part_type: partType
+  };
+  const res = await fetch(base + "/rest/v1/rpc/search_parts_catalog_pending", {
+    method: "POST",
+    headers: { apikey:key, Authorization:"Bearer "+key, "Content-Type":"application/json", Accept:"application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error("pending catalog RPC " + res.status + ": " + (await res.text()).slice(0,300));
+  return await res.json();
+}
 function buildQueries(raw: string, mode: string) {
   const clean = normalize(raw);
   if (mode === "code") {
@@ -84,8 +104,9 @@ Deno.serve(async (req: Request) => {
     try {
       const requestedType = typeof body?.part_type === "string" && body.part_type.trim() ? body.part_type.trim() : null;
       const rows=await searchCatalog(raw,mode,requestedType,body?.dimensions);
+      const pendingRows=await searchCatalogPending(raw,mode,requestedType,body?.dimensions);
       if (body?.catalog_only === true) {
-        return json({found:rows.length>0, status:"catalog_match", verified:rows.length>0, matches:rows, part_type:requestedType || "همه قطعات", explanation:rows.length ? "نتایج از رکوردهای تأییدشده بانک میدیا بازیابی شدند." : "در این گروه با این ابعاد رکورد تأییدشده‌ای پیدا نشد."});
+        return json({found:rows.length>0 || pendingRows.length>0, status:rows.length ? "catalog_match" : (pendingRows.length ? "pending_match" : "no_match"), verified:rows.length>0, matches:rows, pending_matches:pendingRows, part_type:requestedType || "همه قطعات", explanation:rows.length ? "نتایج تأییدشده از بانک میدیا بازیابی شدند." : (pendingRows.length ? "اطلاعات ثبت‌شده اما هنوز تأییدنشده پیدا شد؛ آن را با نمونه یا کاتالوگ تطبیق بده." : "در بانک رکوردی مطابق پیدا نشد.")});
       }
       if(rows.length) {
         const first=rows[0];
@@ -98,6 +119,9 @@ Deno.serve(async (req: Request) => {
           explanation:"تطبیق از پایگاه اطلاعاتی بانک میدیا انجام شد. تعداد رکوردهای منطبق: "+rows.length+"\n\n"+rows.map((r:any)=>[r.part_name,r.part_code,r.dimensions_text,r.vehicle,r.source_name].filter(Boolean).join(" | ")).join("\n"),
           sources,status:"catalog_match",verified:true,matches:rows
         });
+      }
+      if(pendingRows.length) {
+        return json({found:false,part_name:pendingRows[0].part_name,part_type:pendingRows[0].part_type,part_code:pendingRows[0].part_code||raw,brand:pendingRows[0].brand||"",dimensions:pendingRows[0].dimensions_text||[pendingRows[0].inner_diameter,pendingRows[0].outer_diameter,pendingRows[0].width].filter(v=>v!==null).join(" × "),applications:[...new Set(pendingRows.map((r:any)=>[r.vehicle,r.application].filter(Boolean).join(" · ")).filter(Boolean))],confidence:"اطلاعات ثبت‌شده؛ هنوز تأیید نشده",explanation:"این مورد در بانک میدیا ثبت شده، اما هنوز منبع مستقل یا اندازه‌گیری کامل برای تأیید آن ثبت نشده است.",sources:[],status:"pending_match",verified:false,matches:[],pending_matches:pendingRows});
       }
     } catch (e) { console.error("catalog lookup failed",e); }
     const queries=buildQueries(raw,mode);
