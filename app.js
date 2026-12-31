@@ -1153,7 +1153,7 @@ const nameInput=document.getElementById("visitorName");
 const gateError=document.getElementById("gateError");
 function showVisitor(v){
  gate.style.display="none";app.style.display="block";
- document.getElementById("visitorWelcome").textContent="خوش آمدید";
+ document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name;
   document.getElementById("visitorProfileName").textContent=v.name;
  if(!window.bankMidyaIncomingSearchHandled){
   const incoming=new URLSearchParams(window.location.search).get("q");
