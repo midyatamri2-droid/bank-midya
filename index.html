@@ -3,6 +3,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<link rel="preload" href="./bearing-model.gltf?v=1" as="fetch" crossorigin>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><meta name="description" content="بانک میدیا؛ جستجوی ابعادی، کد فنی و نام قطعات خودرو."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بانک میدیا"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg"><title>بانک میدیا | جستجوی قطعات</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -1830,48 +1831,17 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  const hemi=new THREE.HemisphereLight(0xeaf5ff,0x26313a,2.1);scene.add(hemi);
  const lights=[[ -4,5,7,1250,0xeaf4ff],[4,2,5,950,0xffd5a0],[0,-4,4,800,0xffffff],[-1,0,-5,650,0x9db5c8]];
  lights.forEach(([x,y,z,power,color])=>{const l=new THREE.PointLight(color,power/180,30);l.position.set(x,y,z);scene.add(l)});
- const steel=new THREE.MeshPhysicalMaterial({color:0xb8c5cb,metalness:1,roughness:.19,envMapIntensity:1.7,clearcoat:.65,clearcoatRoughness:.16});
- const darkSteel=new THREE.MeshPhysicalMaterial({color:0x303b42,metalness:.96,roughness:.27,envMapIntensity:1.45});
- const polished=new THREE.MeshPhysicalMaterial({color:0xe4edf1,metalness:1,roughness:.105,envMapIntensity:2,clearcoat:1});
- const cageMat=new THREE.MeshPhysicalMaterial({color:0x9aa8ae,metalness:.96,roughness:.3,envMapIntensity:1.3});
- const black=new THREE.MeshStandardMaterial({color:0x10171c,metalness:.75,roughness:.34});
- const root=new THREE.Group();scene.add(root);
- const makeRing=(outer,inner,depth,mat,z,bevel=.045)=>{
-  const shape=new THREE.Shape();shape.absarc(0,0,outer,0,Math.PI*2,false);
-  const hole=new THREE.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);shape.holes.push(hole);
-  const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:128});
-  geo.center();const mesh=new THREE.Mesh(geo,mat);mesh.position.z=z;mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
- };
- const outer=new THREE.Group();root.add(outer);
- outer.add(makeRing(2.05,1.67,.42,steel,0,.055));
- outer.add(makeRing(1.69,1.59,.32,darkSteel,.035,.025));
- outer.add(makeRing(2.02,1.96,.12,polished,.235,.018));
- outer.add(makeRing(2.02,1.96,.12,darkSteel,-.235,.018));
- // Precision-ground raceway lips and concentric machining details.
- [1.73,1.78,1.94,1.985].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.012,8,180),i%2?darkSteel:polished);t.position.z=.255;outer.add(t)});
- const innerRotor=new THREE.Group();root.add(innerRotor);
- innerRotor.add(makeRing(1.12,.66,.42,steel,.02,.055));
- innerRotor.add(makeRing(1.15,1.105,.18,polished,.245,.018));
- innerRotor.add(makeRing(1.15,1.105,.18,darkSteel,-.205,.018));
- [0.72,.78,1.07].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.014,8,160),i===1?darkSteel:polished);t.position.z=.245;innerRotor.add(t)});
- const rolling=new THREE.Group();root.add(rolling);
- const cage=new THREE.Group();rolling.add(cage);
- [1.39,1.48].forEach((r,i)=>{const tor=new THREE.Mesh(new THREE.TorusGeometry(r,.025,10,160),cageMat);tor.position.z=.02+(i*.12);cage.add(tor)});
- const ballGeo=new THREE.SphereGeometry(.205,48,32);
- const ballMat=new THREE.MeshPhysicalMaterial({color:0xd9e2e7,metalness:1,roughness:.12,envMapIntensity:2.1,clearcoat:1,clearcoatRoughness:.08});
- const balls=[];
- for(let i=0;i<10;i++){
-  const a=i*Math.PI*2/10;
-  const ball=new THREE.Mesh(ballGeo,ballMat);
-  ball.position.set(Math.cos(a)*1.435,Math.sin(a)*1.435,.01);
-  ball.castShadow=true;ball.receiveShadow=true;rolling.add(ball);balls.push(ball);
- }
- // Fine seal grooves and subtle engraved race markings.
- for(let i=0;i<48;i++){
-  const a=i*Math.PI*2/48;
-  const mark=new THREE.Mesh(new THREE.BoxGeometry(.012,.065,.012),i%4===0?polished:darkSteel);
-  mark.position.set(Math.cos(a)*1.86,Math.sin(a)*1.86,.27);mark.rotation.z=a;outer.add(mark);
- }
+ const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
+ const loader=new GLTFLoader();
+ const gltf=await loader.loadAsync("./bearing-model.gltf?v=1");
+ const root=gltf.scene;scene.add(root);
+ const outer=root.getObjectByName("OuterRace");
+ const innerRotor=root.getObjectByName("InnerRotor");
+ const rolling=root.getObjectByName("RollingElements");
+ const balls=Array.from({length:10},(_,i)=>root.getObjectByName("Ball"+(i+1))).filter(Boolean);
+ if(!outer||!innerRotor||!rolling||balls.length!==10)throw new Error("Bearing model nodes missing");
+ root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.envMapIntensity=2;o.material.needsUpdate=true;}}});
+ host.classList.remove("bearing-3d-loading");host.classList.add("bearing-3d-ready");
  const ground=new THREE.Mesh(new THREE.CircleGeometry(2.28,96),new THREE.ShadowMaterial({opacity:.25}));ground.position.z=-.42;ground.receiveShadow=true;scene.add(ground);
  const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
