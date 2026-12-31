@@ -363,21 +363,34 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .hero-bottomline{justify-content:center}
 }
 
-/* Fixed glass-overlay bearing control, larger scale and bottom account exit */
+/* Oversized corner bearing with inner race near the top-left and lubricant spray */
 .hero-visual{
  position:fixed!important;top:0!important;left:0!important;
- width:300px!important;height:255px!important;min-height:0!important;
- z-index:45!important;overflow:hidden!important;
- display:block!important;opacity:1!important;
- pointer-events:auto!important;touch-action:none!important;
+ width:360px!important;height:330px!important;min-height:0!important;
+ z-index:45!important;overflow:hidden!important;display:block!important;
+ opacity:1!important;pointer-events:auto!important;touch-action:none!important;
 }
 .hero-visual:before,.hero-visual .visual-orbit,.hero-visual .visual-glow,
 .hero-visual .spin-hint{display:none!important}
+.hero-visual:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+ background:
+ radial-gradient(ellipse at 78% 27%,rgba(255,190,54,.95) 0 2px,transparent 4px),
+ radial-gradient(ellipse at 86% 44%,rgba(255,177,30,.9) 0 3px,transparent 6px),
+ radial-gradient(ellipse at 70% 61%,rgba(255,204,82,.85) 0 2px,transparent 5px),
+ radial-gradient(ellipse at 94% 69%,rgba(255,166,22,.95) 0 2px,transparent 5px),
+ radial-gradient(ellipse at 62% 16%,rgba(255,203,75,.8) 0 2px,transparent 5px);
+ animation:oil-flicker 2.4s ease-in-out infinite alternate;
+}
 .hero-visual .bearing-hero-art{
- position:absolute!important;width:560px!important;max-width:none!important;
- height:auto!important;left:-190px!important;top:-136px!important;
+ position:absolute!important;width:680px!important;max-width:none!important;
+ height:auto!important;left:-260px!important;top:-180px!important;
  overflow:visible!important;pointer-events:auto!important;touch-action:none!important;
- animation:none!important;filter:drop-shadow(0 13px 30px rgba(0,0,0,.62))!important;
+ animation:none!important;filter:drop-shadow(0 16px 32px rgba(0,0,0,.7))!important;
+}
+@keyframes oil-flicker{
+ 0%{opacity:.55;transform:translateY(0)}
+ 100%{opacity:1;transform:translateY(5px)}
 }
 #visitorBar{
  margin:34px auto 10px!important;max-width:1160px!important;
@@ -393,8 +406,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 }
 .main-menu{right:0!important;left:auto!important}
 @media(max-width:600px){
- .hero-visual{width:260px!important;height:225px!important}
- .hero-visual .bearing-hero-art{width:500px!important;left:-170px!important;top:-122px!important}
+ .hero-visual{width:330px!important;height:300px!important}
+ .hero-visual .bearing-hero-art{width:620px!important;left:-238px!important;top:-168px!important}
  #visitorBar{margin:28px 0 8px!important;padding:12px!important}
  .menu-wrap{right:12px!important}
 }
