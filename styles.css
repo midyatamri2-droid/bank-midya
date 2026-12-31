@@ -1238,21 +1238,21 @@ html body #siteApp button:disabled{
 }
 
 
-/* Reliable native profile dropdown and clear visitor identity */
+/* Bank Midya profile: explicit button + controlled panel. */
 #visitorBar{position:relative;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#visitorWelcome{font-size:12px;font-weight:800;color:#eef3f5}
+#visitorWelcome{font-size:13px;font-weight:900;color:#f4f7f8}
 #visitorBar .visitor-actions{display:flex;align-items:center;gap:8px;margin-right:auto}
-#visitorProfileDetails{position:relative}
-#visitorProfileToggle{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:42px;padding:9px 20px;border:1px solid #ff9a55;border-radius:10px;background:linear-gradient(120deg,#ffc184,#ff8a36 55%,#ed6410);color:#171b1e;font:900 13px Vazirmatn;box-shadow:0 5px 16px #ff741733}
-#visitorProfileToggle::-webkit-details-marker{display:none}
-#visitorProfileToggle:after{content:"⌄";margin-right:9px;font-size:15px}
-#visitorProfileDetails[open] #visitorProfileToggle:after{content:"⌃"}
-#visitorProfilePanel{position:absolute;z-index:100;top:calc(100% + 8px);right:0;width:min(330px,calc(100vw - 28px));padding:16px;display:grid;gap:10px;border:1px solid #46545b;border-radius:14px;background:linear-gradient(145deg,#202b31,#10171b);box-shadow:0 18px 42px #000b;color:#eef3f5}
+#visitorProfileToggle{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:112px;min-height:44px;padding:10px 20px;border:1px solid #ffc184;border-radius:11px;background:linear-gradient(120deg,#ffc184,#ff8a36 55%,#ed6410);color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;font:900 14px Vazirmatn,system-ui,sans-serif;box-shadow:0 5px 16px #ff741733;cursor:pointer;touch-action:manipulation}
+#visitorProfileToggle span{font-size:16px;transition:transform .18s}
+#visitorProfileToggle[aria-expanded="true"] span{transform:rotate(180deg)}
+#visitorProfileToggle:focus-visible,#visitorEditName:focus-visible,#visitorExit:focus-visible{outline:2px solid #ffbd91;outline-offset:3px}
+#visitorProfilePanel{position:absolute;z-index:100;top:calc(100% + 9px);right:0;width:min(330px,calc(100vw - 28px));padding:16px;display:grid;gap:10px;border:1px solid #52616a;border-radius:14px;background:linear-gradient(145deg,#202b31,#10171b);box-shadow:0 18px 42px #000b;color:#eef3f5}
+#visitorProfilePanel[hidden]{display:none!important}
 #visitorProfilePanel>strong{font-size:14px;color:#fff}
-#visitorProfilePanel>span{font-size:13px;font-weight:800;color:#ffad75}
+#visitorProfilePanel>span{font-size:13px;font-weight:900;color:#ffad75}
 #visitorProfilePanel>small{font-size:10px;color:#9eabb2}
-#visitorEditName{padding:8px 12px;border:1px solid #ff6a0070;border-radius:8px;background:#26343b;color:#ffbd91;font:700 11px Vazirmatn;cursor:pointer}
-#visitorExit{min-height:30px;padding:5px 9px!important;font-size:10px!important;border-radius:7px!important;opacity:.78}
+#visitorEditName{min-height:38px;padding:8px 12px;border:1px solid #ff9a5570;border-radius:9px;background:#26343b;color:#ffbd91;font:800 11px Vazirmatn,system-ui,sans-serif;cursor:pointer}
+#visitorExit{min-height:30px!important;padding:5px 9px!important;font-size:10px!important;border-radius:7px!important;opacity:.78}
 .profile-subscription{display:grid;gap:8px;padding:11px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08}
 .profile-subscription>b{font-size:12px;color:#ffad75;margin-bottom:2px}
 .profile-subscription>div{display:flex;justify-content:space-between;gap:12px;font-size:11px}
