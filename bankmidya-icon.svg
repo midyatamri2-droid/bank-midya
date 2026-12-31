@@ -11,8 +11,8 @@
 <circle cx="256" cy="256" r="143" fill="none" stroke="#53636b" stroke-width="11" stroke-dasharray="4 17" stroke-linecap="round"/>
 <circle cx="256" cy="256" r="111" fill="#11191d" stroke="url(#steel)" stroke-width="19"/>
 <circle cx="256" cy="256" r="78" fill="none" stroke="url(#orange)" stroke-width="13"/>
-<circle cx="256" cy="256" r="57" fill="#0b1114" stroke="#71818a" stroke-width="4"/>
-<path d="M225 292V220l31 37 31-37v72" fill="none" stroke="url(#steel)" stroke-width="17" stroke-linecap="square" stroke-linejoin="round"/>
-<path d="M256 199v-22M256 335v-22M199 256h-22M335 256h-22M216 216l-15-15M311 311l-15-15M296 216l15-15M201 311l15-15" stroke="#ff7417" stroke-width="9" stroke-linecap="round"/>
+<circle cx="256" cy="256" r="78" fill="#0b1114" stroke="#71818a" stroke-width="4"/>
+<text x="256" y="270" text-anchor="middle" fill="url(#steel)" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="900" letter-spacing="-2">MIDYA</text>
+<path d="M256 174v-10M256 348v-10M174 256h-10M348 256h-10" stroke="#ff7417" stroke-width="7" stroke-linecap="round"/>
 <circle cx="256" cy="256" r="8" fill="#ff7417"/>
 </svg>
