@@ -1260,6 +1260,39 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Search controls: one consistent dark palette; prevent browser-default white buttons. */
+.search-hub button{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  color:#e8eef1!important;
+  background:#1a252b!important;
+  border:1px solid rgba(174,190,198,.25)!important;
+  box-shadow:none!important;
+}
+.search-hub button:hover{background:#202e35!important;border-color:rgba(255,116,23,.55)!important}
+.search-hub button:focus-visible{outline:2px solid #ff9a54!important;outline-offset:2px!important}
+.search-hub button.active,
+.search-hub .mode.active,
+.search-hub .type-tab.active{
+  color:#ffb27e!important;
+  background:rgba(255,116,23,.13)!important;
+  border-color:rgba(255,116,23,.68)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,116,23,.10)!important;
+}
+.search-hub .btn.go{
+  color:#ff9a54!important;
+  background:#1a252b!important;
+  border-color:rgba(255,116,23,.72)!important;
+}
+.search-hub .btn.clear,
+.search-hub .btn.web-search-btn{
+  color:#e8eef1!important;
+  background:#1a252b!important;
+  border-color:rgba(174,190,198,.25)!important;
+}
+.search-hub button:disabled{opacity:.55!important;cursor:not-allowed!important}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
