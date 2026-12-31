@@ -3,7 +3,36 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><meta name="description" content="بانک میدیا؛ جستجوی ابعادی، کد فنی و نام قطعات خودرو."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بانک میدیا"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg"><title>بانک میدیا | جستجوی قطعات</title>
-<link rel="stylesheet" href="./styles.css"></head><body>
+<link rel="stylesheet" href="./styles.css">
+<style>
+/* Animated, image-free game banner */
+.midya-game-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:190px;margin:14px 0 18px;padding:22px 26px;border:1px solid #754321;border-radius:17px;background:radial-gradient(ellipse at 15% 50%,#71330f55,transparent 48%),linear-gradient(115deg,#11191e 0%,#202a30 52%,#11171b 100%);box-shadow:0 12px 32px #0006}
+.midya-game-banner:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(120deg,transparent 0 47%,#ff8a36 48%,transparent 49% 100%);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 75%)}
+.midya-game-copy{position:relative;z-index:2;max-width:520px}
+.game-kicker{display:inline-block;color:#ff9a55;font:800 10px/1.5 system-ui,sans-serif;letter-spacing:2px}
+.midya-game-copy h2{margin:5px 0 4px;color:#f4f6f7;font-size:clamp(19px,3vw,27px);font-weight:900}
+.midya-game-copy p{margin:0 0 12px;color:#c0cbd0;font-size:12px}
+.midya-game-cta{display:inline-flex;align-items:center;gap:15px;min-height:40px;padding:8px 17px;border:1px solid #ffb071;border-radius:10px;background:linear-gradient(120deg,#ffc184,#ff8a36 55%,#ed6410);color:#171b1e!important;text-decoration:none!important;font-size:12px;font-weight:900;box-shadow:0 5px 18px #ff741733;transition:transform .2s,box-shadow .2s}
+.midya-game-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px #ff741755}
+.midya-game-copy>small{display:block;margin-top:9px;color:#849198;font-size:9px}
+.midya-game-art{position:relative;flex:0 0 150px;width:150px;height:150px;display:grid;place-items:center}
+.game-core{width:66px;height:66px;display:grid;place-items:center;border-radius:50%;border:2px solid #ff9a55;background:radial-gradient(circle at 35% 30%,#53616a,#10171b 70%);box-shadow:0 0 18px #ff741766,inset 0 0 15px #ff741733;animation:midya-core-pulse 1.8s ease-in-out infinite}
+.game-core span{color:#fff;font:900 19px/1 system-ui,sans-serif;text-shadow:0 0 12px #ff8a36}
+.game-orbit{position:absolute;border:2px solid transparent;border-top-color:#ff8a36;border-bottom-color:#ff8a3655;border-radius:50%;filter:drop-shadow(0 0 5px #ff7417);animation:midya-orbit 4s linear infinite}
+.orbit-one{width:125px;height:125px;transform:rotate(35deg)}
+.orbit-two{width:98px;height:142px;border-top-color:#d7e0e4;border-bottom-color:#d7e0e455;animation-duration:5.5s;animation-direction:reverse}
+.game-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffb071;box-shadow:0 0 12px 3px #ff7417;animation:midya-spark 2.4s ease-in-out infinite}
+.spark-one{top:13px;right:28px}.spark-two{bottom:18px;left:19px;animation-delay:.7s}.spark-three{top:50%;left:3px;width:4px;height:4px;animation-delay:1.2s}
+.game-banner-glow{position:absolute;z-index:-1;width:190px;height:190px;left:8%;top:50%;transform:translateY(-50%);border-radius:50%;background:#ff7417;filter:blur(85px);opacity:.14;animation:midya-glow 3s ease-in-out infinite alternate}
+@keyframes midya-orbit{to{transform:rotate(395deg)}}
+@keyframes midya-core-pulse{50%{transform:scale(1.08);box-shadow:0 0 30px #ff741799,inset 0 0 18px #ff741755}}
+@keyframes midya-spark{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+@keyframes midya-glow{to{opacity:.28;transform:translate(12px,-50%) scale(1.2)}}
+@media(max-width:600px){.midya-game-banner{min-height:150px;gap:8px;padding:15px 12px;border-radius:13px}.midya-game-art{flex-basis:102px;width:102px;height:112px}.orbit-one{width:90px;height:90px}.orbit-two{width:72px;height:104px}.game-core{width:51px;height:51px}.game-core span{font-size:15px}.midya-game-copy h2{font-size:17px}.midya-game-copy p{font-size:10px;line-height:1.8}.midya-game-cta{min-height:35px;padding:7px 11px;font-size:10px}.midya-game-copy>small{font-size:8px;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.midya-game-banner *{animation:none!important;transition:none!important}}
+</style>
+
+</head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
     <div class="gate-brand"><div class="mark brand-emblem"><img src="./bankmidya-icon.svg" alt="نشان بانک میدیا"></div><h1>بانک <span>میدیا</span></h1><p>برای ورود به بانک تخصصی قطعات، نام خود را وارد کنید.</p></div>
@@ -98,6 +127,23 @@
   <div class="buttons"><button type="button" class="btn go" id="partSearch">جستجوی نام قطعه</button><button class="btn web-search-btn" id="partWeb" type="button">⌕ جستجوی وب</button><button type="button" class="btn clear" id="partReset">پاک کردن</button></div>
   <div class="hints"><span class="chip">نام خودرو</span><span class="chip">محل نصب قطعه</span><span class="chip">نام رایج بازار</span></div>
  </div>
+</section>
+
+
+<section class="midya-game-banner" id="midyaGameBanner" aria-label="چالش بازی بانک میدیا">
+ <div class="midya-game-art" aria-hidden="true">
+  <div class="game-orbit orbit-one"></div><div class="game-orbit orbit-two"></div>
+  <div class="game-core"><span>GO</span></div>
+  <i class="game-spark spark-one"></i><i class="game-spark spark-two"></i><i class="game-spark spark-three"></i>
+ </div>
+ <div class="midya-game-copy">
+  <span class="game-kicker">MIDYA QUICK CHALLENGE</span>
+  <h2>رکوردتو می‌تونی بشکنی؟</h2>
+  <p>بازی کن، رکورد بزن و دوستات رو به چالش بکش!</p>
+  <a class="midya-game-cta" href="./game.html">ورود به بازی <span aria-hidden="true">←</span></a>
+  <small>بخش جوایز و تبدیل امتیاز به تخفیف، هنوز فعال نشده است.</small>
+ </div>
+ <div class="game-banner-glow" aria-hidden="true"></div>
 </section>
 
 
