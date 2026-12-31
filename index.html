@@ -1849,13 +1849,23 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  const baseSpeed=.48,maxSpeed=18;
  const pointerAngle=e=>{const r=host.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
  const norm=d=>((d+Math.PI*3)%(Math.PI*2))-Math.PI;
- const oilDrops=[];
- const addOil=()=>{
-  if(!spray||oilDrops.length>36)return;
-  const a=Math.random()*Math.PI*2,r=178+Math.random()*12;
-  const d=document.createElementNS("http://www.w3.org/2000/svg","circle");
-  d.setAttribute("cx",(220+Math.cos(a)*r).toFixed(1));d.setAttribute("cy",(166+Math.sin(a)*r).toFixed(1));d.setAttribute("r",(2+Math.random()*2.5).toFixed(1));d.setAttribute("fill","url(#oilDroplet)");d.setAttribute("opacity",".9");
-  spray.appendChild(d);oilDrops.push({el:d,x:Math.cos(a),y:Math.sin(a),life:0});
+ const numberParticles=[];
+ const addNumber=()=>{
+  if(!spray||numberParticles.length>64)return;
+  const a=Math.random()*Math.PI*2,r=174+Math.random()*13;
+  const x=Math.cos(a),y=Math.sin(a);
+  const el=document.createElementNS("http://www.w3.org/2000/svg","text");
+  const value=String(Math.floor(100+Math.random()*9900));
+  el.textContent=value;
+  el.setAttribute("x",(220+x*r).toFixed(1));el.setAttribute("y",(166+y*r).toFixed(1));
+  el.setAttribute("text-anchor","middle");el.setAttribute("dominant-baseline","middle");
+  el.setAttribute("font-family","ui-monospace, SFMono-Regular, Menlo, monospace");
+  el.setAttribute("font-size",String(10+Math.random()*7));el.setAttribute("font-weight","800");
+  el.setAttribute("letter-spacing",".5");el.setAttribute("fill",Math.random()>.5?"#ff9b50":"#e7edf0");
+  el.setAttribute("stroke","#111820");el.setAttribute("stroke-width",".65");el.setAttribute("paint-order","stroke");
+  el.setAttribute("opacity",".96");spray.appendChild(el);
+  const velocity=54+speed*10;
+  numberParticles.push({el,x,y,vx:x*velocity+(Math.random()-.5)*24,vy:y*velocity+(Math.random()-.5)*24,life:0,ttl:.55+Math.random()*.55});
  };
  const tick=now=>{
   const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
@@ -1864,11 +1874,18 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
   innerRotor.rotation.z=angle;
   rolling.rotation.z=-angle*.43;
   balls.forEach((ball,i)=>{ball.rotation.x+=speed*dt*2.1;ball.rotation.y+=speed*dt*1.35});
-  if(speed>4&&Math.random()<Math.min(.6,speed*.012))addOil();
-  for(let i=oilDrops.length-1;i>=0;i--){
-   const p=oilDrops[i];p.life+=dt;const dist=12+p.life*(95+speed*8);
-   p.el.setAttribute("cx",(220+p.x*(178+dist)).toFixed(1));p.el.setAttribute("cy",(166+p.y*(178+dist)).toFixed(1));p.el.setAttribute("opacity",Math.max(0,.9-p.life*1.25).toFixed(2));
-   if(p.life>.72){p.el.remove();oilDrops.splice(i,1)}
+  const sprayRate=Math.max(0,(speed-baseSpeed)*1.75);
+  if(sprayRate>0&&Math.random()<Math.min(.95,sprayRate*dt))addNumber();
+  for(let i=numberParticles.length-1;i>=0;i--){
+   const p=numberParticles[i];p.life+=dt;
+   const fade=Math.max(0,1-p.life/p.ttl);
+   const cx=Number(p.el.getAttribute("x"))+p.vx*dt;
+   const cy=Number(p.el.getAttribute("y"))+p.vy*dt;
+   p.vx*=1.006;p.vy*=1.006;
+   p.el.setAttribute("x",cx.toFixed(1));p.el.setAttribute("y",cy.toFixed(1));
+   p.el.setAttribute("opacity",fade.toFixed(2));
+   p.el.setAttribute("font-size",(10+Math.random()*0+fade*3).toFixed(1));
+   if(p.life>=p.ttl){p.el.remove();numberParticles.splice(i,1)}
   }
   renderer.render(scene,camera);
   requestAnimationFrame(tick);
