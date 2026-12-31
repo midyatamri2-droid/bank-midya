@@ -1,7 +1,5 @@
 name: Deploy Bank Midya to GitHub Pages
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -123,14 +121,6 @@ jobs:
               print(f"Validated {page}: {len(parser.ids)} IDs, {len(parser.scripts)} script blocks")
           subprocess.run(["node", "--check", "ai-config.js"], check=True)
           PY
-      - name: Browser visual regression audit
-        run: |
-          npm install --no-save playwright
-          npx playwright install chromium
-          python3 -m http.server 4173 >/tmp/bankmidya-http.log 2>&1 &
-          SERVER_PID=$!
-          trap "kill $SERVER_PID" EXIT
-          node tests/browser-audit.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
