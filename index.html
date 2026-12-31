@@ -1089,10 +1089,11 @@ async function searchCentralDimensionCatalog(vals){
   if(requestId!==dimensionCatalogRequest){loading.remove();return;}
   loading.remove();
   const rows=Array.isArray(payload.matches)?payload.matches:[];
-  if(rows.length){box.innerHTML="";}
+  const pendingRows=Array.isArray(payload.pending_matches)?payload.pending_matches:[];
+  if(rows.length||pendingRows.length){box.innerHTML="";}
   else if(box.querySelector(".cards .item")){return;}
   const section=document.createElement("section");section.className="central-catalog-results";section.style.marginTop="18px";
-  const heading=document.createElement("div");heading.className="sh";heading.innerHTML="<b>نتایج بانک مرکزی اطلاعات</b><small>"+rows.length+" رکورد تأییدشده</small>";section.appendChild(heading);
+  const heading=document.createElement("div");heading.className="sh";heading.innerHTML="<b>نتایج بانک مرکزی اطلاعات</b><small>"+rows.length+" تأییدشده · "+pendingRows.length+" نیازمند بررسی</small>";section.appendChild(heading);
   const list=document.createElement("div");list.className="cards";
   if(rows.length){
    list.innerHTML=rows.map(r=>{
@@ -1102,8 +1103,16 @@ async function searchCentralDimensionCatalog(vals){
     const url=String(r.source_url||"").startsWith("https://")?'<a href="'+adminEscape(r.source_url)+'" target="_blank" rel="noopener">مشاهده منبع</a>':"";
     return '<article class="item"><div><h3>'+title+'</h3><div class="meta">'+adminEscape(r.part_name||"")+' · '+adminEscape(r.part_type||"")+'<br>برند: '+adminEscape(r.brand||"عمومی / استاندارد")+' · منبع: '+source+(url?' · '+url:"")+'</div><span class="flag verified">تأییدشده در بانک · ابعاد استاندارد</span></div><div class="measure">'+dims+'</div></article>';
    }).join("");
-  }else{
-   list.innerHTML='<div class="empty">در این گروه و با این ابعاد، رکورد تأییدشده‌ای در بانک مرکزی پیدا نشد.</div>';
+  }else if(!pendingRows.length){
+   list.innerHTML='<div class="empty">در این گروه و با این ابعاد، رکوردی در بانک مرکزی پیدا نشد.</div>';
+  }
+  if(pendingRows.length){
+   list.innerHTML+=pendingRows.map(r=>{
+    const title=adminEscape(r.part_code||r.part_name||"بدون کد");
+    const dims=adminEscape(r.dimensions_text||[r.inner_diameter,r.outer_diameter,r.width].filter(v=>v!==null&&v!==undefined).join(" × "));
+    const app=adminEscape(r.application||r.vehicle||"");
+    return '<article class="item"><div><h3>'+title+'</h3><div class="meta">'+adminEscape(r.part_name||"")+' · '+adminEscape(r.part_type||"")+(app?'<br>کاربرد: '+app:"")+'<br>منبع: اطلاعات ثبت‌شده در بانک میدیا</div><span class="flag">ثبت‌شده؛ نیازمند تأیید مستقل</span></div><div class="measure">'+dims+'</div></article>';
+   }).join("");
   }
   section.appendChild(list);box.appendChild(section);
  }catch(error){
@@ -1165,7 +1174,8 @@ async function searchCentralTextCatalog(mode,raw){
   const heading=document.createElement("div");
   heading.className="sh";
   const rows=Array.isArray(payload.matches)?payload.matches:[];
-  heading.innerHTML="<b>"+(payload.status==="catalog_match"?"نتایج بانک مرکزی اطلاعات":"نتایج جستجوی اینترنتی")+"</b><small>"+(payload.status==="catalog_match"?rows.length+" رکورد تأییدشده":"نیازمند بررسی منبع")+"</small>";
+  const pendingRows=Array.isArray(payload.pending_matches)?payload.pending_matches:[];
+  heading.innerHTML="<b>"+(payload.status==="catalog_match"||payload.status==="pending_match"?"نتایج بانک مرکزی اطلاعات":"نتایج جستجوی اینترنتی")+"</b><small>"+rows.length+" تأییدشده · "+pendingRows.length+" نیازمند بررسی</small>";
   section.appendChild(heading);
   const list=document.createElement("div");
   list.className="cards";
@@ -1202,6 +1212,14 @@ async function searchCentralTextCatalog(mode,raw){
    list.appendChild(caution);
   }else{
    list.innerHTML='<div class="empty">در بانک تأییدشده رکوردی مطابق این عبارت پیدا نشد.</div>';
+  }
+  if(pendingRows.length){
+   list.innerHTML+=pendingRows.map(r=>{
+    const title=adminEscape(r.part_code||r.part_name||"بدون کد");
+    const dims=adminEscape(r.dimensions_text||[r.inner_diameter,r.outer_diameter,r.width].filter(v=>v!==null&&v!==undefined).join(" × "));
+    const vehicle=adminEscape([r.vehicle,r.application].filter(Boolean).join(" · "));
+    return '<article class="item"><div><h3>'+title+'</h3><div class="meta">'+adminEscape(r.part_name||"")+' · '+adminEscape(r.part_type||"")+(vehicle?'<br>کاربرد: '+vehicle:"")+'<br>منبع: اطلاعات ثبت‌شده در بانک میدیا</div><span class="flag">ثبت‌شده؛ نیازمند تأیید مستقل</span></div><div class="measure">'+dims+'</div></article>';
+   }).join("");
   }
   section.appendChild(list);
   root.appendChild(section);
