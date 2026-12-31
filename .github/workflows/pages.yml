@@ -59,6 +59,16 @@ jobs:
             rm -f forseal-o-ring-codes.csv
             echo "::warning::Forseal O-ring codes unavailable; deploying the built-in catalog."
           fi
+      - name: Download MIT bearing and oil seal tables (optional)
+        continue-on-error: true
+        run: |
+          BASE="https://raw.githubusercontent.com/lorip01505/mechanical-handbook-ai/main/skills/manuale-meccanica/dati"
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "$BASE/cuscinetti-radiali-sfere.csv" -o cuscinetti-radiali-sfere.csv
+          head -n 1 cuscinetti-radiali-sfere.csv | grep -q "sigla,sigla_alternativa,serie,d_mm,D_mm,B_mm" || rm -f cuscinetti-radiali-sfere.csv
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "$BASE/cuscinetti-altri.csv" -o cuscinetti-altri.csv
+          head -n 1 cuscinetti-altri.csv | grep -q "sigla,sigla_alternativa,tipo,d_mm,D_mm,B_mm" || rm -f cuscinetti-altri.csv
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "$BASE/paraolio.csv" -o paraolio.csv
+          head -n 1 paraolio.csv | grep -q "d1_mm,misure_d2xb" || rm -f paraolio.csv
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
