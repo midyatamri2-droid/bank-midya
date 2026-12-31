@@ -1209,6 +1209,61 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  app.style.display="none";gate.style.display="grid";
  nameInput.value="";
 });
+
+/* MID COIN test interaction: tap/hold accelerates the coin and sprays numbers. */
+(function initMidCoinTest(){
+ const overlay=document.querySelector(".hero-bearing-overlay");
+ const toggle=document.getElementById("midcoinTestToggle");
+ const stage=document.getElementById("midcoinTestStage");
+ const touch=document.getElementById("midcoinTouch");
+ const coin=document.getElementById("midcoin");
+ const particles=document.getElementById("midcoinParticles");
+ if(!overlay||!toggle||!stage||!touch||!coin||!particles)return;
+ let active=false,angle=0,speed=42,boost=false,last=0,raf=0,burstTimer=0;
+ const draw=()=>{coin.style.transform="rotateY("+angle+"deg) rotateX(-8deg)";};
+ const tick=now=>{
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  angle+=speed*dt;
+  if(!boost)speed+=(42-speed)*(1-Math.exp(-1.8*dt));
+  draw();raf=requestAnimationFrame(tick);
+ };
+ const start=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}};
+ const burst=()=>{
+  if(!active)return;
+  const count=boost?12:7;
+  for(let i=0;i<count;i++){
+   const p=document.createElement("span");p.className="midcoin-particle";
+   p.textContent=Math.random()>.28?String(Math.floor(Math.random()*10)):("+"+String(1+Math.floor(Math.random()*9)));
+   const a=Math.random()*Math.PI*2,d=70+Math.random()*110;
+   p.style.setProperty("--mx",(Math.cos(a)*d)+"px");p.style.setProperty("--my",(Math.sin(a)*d)+"px");
+   p.style.setProperty("--mr",(Math.random()*100-50)+"deg");
+   p.style.fontSize=(10+Math.random()*9)+"px";
+   particles.appendChild(p);p.addEventListener("animationend",()=>p.remove(),{once:true});
+  }
+  while(particles.childElementCount>65)particles.firstElementChild.remove();
+ };
+ const show=on=>{
+  active=on;overlay.classList.toggle("midcoin-test-active",on);
+  toggle.setAttribute("aria-pressed",String(on));
+  toggle.textContent=on?"بازگشت به بلبرینگ":"نمایش تست MID COIN";
+  if(on){speed=42;start();}
+  else{boost=false;clearInterval(burstTimer);burstTimer=0;speed=42;}
+ };
+ toggle.addEventListener("click",()=>show(!active));
+ const press=e=>{
+  if(!active)return;
+  boost=true;speed=520;burst();
+  clearInterval(burstTimer);burstTimer=setInterval(burst,190);
+  if(e&&e.cancelable)e.preventDefault();
+ };
+ const release=()=>{boost=false;clearInterval(burstTimer);burstTimer=0;speed=Math.max(125,speed*.55);};
+ touch.addEventListener("pointerdown",press);
+ ["pointerup","pointercancel","pointerleave"].forEach(name=>touch.addEventListener(name,release));
+ touch.addEventListener("click",()=>{if(!boost){speed=390;burst();}});
+ touch.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();speed=390;burst();}});
+ start();
+})();
+
 /* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
 (function enableBearingSpin(){
  const visual=document.querySelector(".hero-visual");
