@@ -1,1 +1,0 @@
-Open /ui-check.html on a device to inspect the CSS computed by that exact browser and its active service-worker cache, without sharing a screenshot.
