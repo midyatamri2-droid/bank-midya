@@ -1,1 +1,0 @@
-WebKit is included in the visual regression suite to approximate Safari's CSS rendering in addition to Chromium.
