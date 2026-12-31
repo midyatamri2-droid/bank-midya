@@ -1480,6 +1480,75 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 }
 @media(max-width:600px){#siteApp .top-premium .top-tools a.header-contact{min-height:36px!important;padding:6px 9px!important;gap:6px!important;font-size:10px!important}
 #siteApp .top-premium .top-tools a.header-contact b{font-size:10px!important}}
+
+/* BANK MIDYA — single authoritative search control theme */
+#searchHub .search-modes > button.mode,
+#searchHub #bearingTypes > button.type-tab,
+#searchHub .buttons > button.btn{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  background-color:#172229!important;
+  background-image:linear-gradient(145deg,#26343b 0%,#121a1f 100%)!important;
+  color:#f1f5f7!important;
+  -webkit-text-fill-color:#f1f5f7!important;
+  border:1px solid #53636b!important;
+  border-radius:11px!important;
+  font-family:Vazirmatn,sans-serif!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+#searchHub .search-modes > button.mode .mode-copy b,
+#searchHub .search-modes > button.mode .mode-icon{
+  color:#f1f5f7!important;
+  -webkit-text-fill-color:#f1f5f7!important;
+}
+#searchHub .search-modes > button.mode .mode-copy small{
+  color:#b8c4ca!important;
+  -webkit-text-fill-color:#b8c4ca!important;
+}
+#searchHub .search-modes > button.mode.active,
+#searchHub #bearingTypes > button.type-tab.active{
+  background-color:#34251d!important;
+  background-image:linear-gradient(145deg,#50301d 0%,#1b2429 100%)!important;
+  color:#ffbd8e!important;
+  -webkit-text-fill-color:#ffbd8e!important;
+  border:1px solid #ff8a3d!important;
+  box-shadow:inset 0 0 0 1px rgba(255,138,61,.2),0 5px 15px rgba(0,0,0,.2)!important;
+}
+#searchHub .search-modes > button.mode.active .mode-copy b,
+#searchHub .search-modes > button.mode.active .mode-icon{
+  color:#ffbd8e!important;
+  -webkit-text-fill-color:#ffbd8e!important;
+}
+#searchHub .buttons > button.btn.go{
+  background-color:#ff8a3d!important;
+  background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
+  color:#171b1e!important;
+  -webkit-text-fill-color:#171b1e!important;
+  border:1px solid #ff9a54!important;
+  font-weight:900!important;
+}
+#searchHub .buttons > button.btn.clear,
+#searchHub .buttons > button.btn.web-search-btn{
+  background-color:#172229!important;
+  background-image:linear-gradient(145deg,#26343b 0%,#121a1f 100%)!important;
+  color:#f1f5f7!important;
+  -webkit-text-fill-color:#f1f5f7!important;
+  border:1px solid #53636b!important;
+}
+#searchHub .search-modes > button.mode:focus-visible,
+#searchHub #bearingTypes > button.type-tab:focus-visible,
+#searchHub .buttons > button.btn:focus-visible{
+  outline:2px solid #ffad69!important;
+  outline-offset:3px!important;
+}
+@media(max-width:600px){
+  #searchHub .search-modes > button.mode{min-height:58px!important}
+  #searchHub #bearingTypes > button.type-tab{min-height:38px!important}
+  #searchHub .buttons > button.btn{min-height:42px!important;font-size:10px!important}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -1542,9 +1611,9 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>جستجوی تخصصی قطعات</b><small>اول ابعاد، بعد کد فنی یا نام قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
-  <button class="mode active" data-mode="dimension" type="button" aria-expanded="true" aria-controls="dimensionPanel" style="appearance:none !important;-webkit-appearance:none !important;background:#34251d !important;background-image:linear-gradient(145deg,#4a3022,#1a2227) !important;color:#ffb27e !important;border:1px solid #ff7417 !important;font-weight:900 !important;box-shadow:inset 0 0 0 1px #ff741733 !important;"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
-  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
-  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode active" data-mode="dimension" type="button" aria-expanded="true" aria-controls="dimensionPanel"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
  </div>
  <div class="mode-panel active" id="dimensionPanel">
   <div class="dims">
@@ -1553,13 +1622,13 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
    <div class="field"><label id="thirdDimensionLabel">عرض · B (mm)</label><input id="b" inputmode="decimal" placeholder="مثلاً 11"></div>
   </div>
   <div class="type-tabs" id="bearingTypes">
-   <button class="type-tab active" data-kind="همه" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#34251d !important;background-image:linear-gradient(145deg,#4a3022,#1a2227) !important;color:#ffb27e !important;border:1px solid #ff7417 !important;font-weight:900 !important;box-shadow:inset 0 0 0 1px #ff741733 !important;">همه قطعات</button>
-   <button class="type-tab" data-kind="بلبرینگ" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">بلبرینگ</button>
-   <button class="type-tab" data-kind="رولبرینگ" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">رولبرینگ</button>
-   <button class="type-tab" data-kind="کف‌گرد" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">بلبرینگ کف‌گرد</button>
-   <button class="type-tab" data-kind="کاسه‌نمد" type="button" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">کاسه‌نمد</button>
+   <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
+   <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
+   <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
+   <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
+   <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
   </div>
-  <div class="buttons"><button class="btn go" id="search" style="appearance:none !important;-webkit-appearance:none !important;background:#ff7417 !important;background-image:linear-gradient(120deg,#ff9a4e,#ff7417) !important;color:#171b1e !important;border:1px solid #ff8a3d !important;font-weight:900 !important;">جستجوی ابعادی</button><button class="btn clear" id="reset" style="appearance:none !important;-webkit-appearance:none !important;background:#172229 !important;background-image:linear-gradient(145deg,#26343b,#121a1f) !important;color:#edf2f4 !important;border:1px solid #52636c !important;font-weight:800 !important;box-shadow:0 4px 12px #0005 !important;">پاک کردن</button></div>
+  <div class="buttons"><button class="btn go" id="search">جستجوی ابعادی</button><button class="btn clear" id="reset">پاک کردن</button></div>
   <div class="hints"><span class="chip">ورود اعداد فارسی یا لاتین</span><span class="chip">نتایج دقیق و مشابه جداگانه</span><span class="chip">ابعاد بر حسب میلی‌متر</span></div>
   <section class="dimension-results" aria-live="polite"><div class="rh"><h2>نتایج جستجوی ابعادی</h2><span class="count" id="dimensionCount">پس از جستجو نمایش داده می‌شود</span></div><div class="cards" id="dimensionResults"><div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div></div></section>
  </div>
