@@ -1,5 +1,5 @@
-const CACHE_NAME = "bank-midya-offline-v45";
-const APP_FILES = ["./", "./index.html", "./sw.js", "./ai-config.js", "./manifest.webmanifest", "./E46F3B38-45EC-4E42-A94F-80A042E26574.png", "./bankmidya-icon.svg", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
+const CACHE_NAME = "bank-midya-offline-v46";
+const APP_FILES = ["./", "./index.html", "./sw.js", "./ai-config.js", "./manifest.webmanifest", "./E46F3B38-45EC-4E42-A94F-80A042E26574.png", "./bankmidya-icon.svg", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv", "./bearing-model.gltf"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
