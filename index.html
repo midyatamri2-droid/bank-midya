@@ -1482,9 +1482,9 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 <section class="search search-hub" id="searchHub">
  <div class="sh"><b>جستجوی تخصصی قطعات</b><small>اول ابعاد، بعد کد فنی یا نام قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
-  <div class="mode active" data-mode="dimension" aria-expanded="true" aria-controls="dimensionPanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></div>
-  <div class="mode" data-mode="code" aria-expanded="false" aria-controls="codePanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></div>
-  <div class="mode" data-mode="part" aria-expanded="false" aria-controls="partPanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></div>
+  <div class="mode active" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:12px" data-mode="dimension" aria-expanded="true" aria-controls="dimensionPanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></div>
+  <div class="mode" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:12px" data-mode="code" aria-expanded="false" aria-controls="codePanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></div>
+  <div class="mode" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:12px" data-mode="part" aria-expanded="false" aria-controls="partPanel" role="button" tabindex="0" aria-keyshortcuts="Enter Space"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></div>
  </div>
  <div class="mode-panel active" id="dimensionPanel">
   <div class="dims">
@@ -1493,13 +1493,13 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
    <div class="field"><label id="thirdDimensionLabel">عرض · B (mm)</label><input id="b" inputmode="decimal" placeholder="مثلاً 11"></div>
   </div>
   <div class="type-tabs" id="bearingTypes">
-   <div class="type-tab active" data-kind="همه" role="button" tabindex="0" aria-keyshortcuts="Enter Space">همه قطعات</div>
-   <div class="type-tab" data-kind="بلبرینگ" role="button" tabindex="0" aria-keyshortcuts="Enter Space">بلبرینگ</div>
-   <div class="type-tab" data-kind="رولبرینگ" role="button" tabindex="0" aria-keyshortcuts="Enter Space">رولبرینگ</div>
-   <div class="type-tab" data-kind="کف‌گرد" role="button" tabindex="0" aria-keyshortcuts="Enter Space">بلبرینگ کف‌گرد</div>
-   <div class="type-tab" data-kind="کاسه‌نمد" role="button" tabindex="0" aria-keyshortcuts="Enter Space">کاسه‌نمد</div>
+   <div class="type-tab active" style="background:linear-gradient(145deg,#57351f 0%,#20282c 100%);color:#ffd0a8;border:1px solid #ff9148;border-radius:10px" data-kind="همه" role="button" tabindex="0" aria-keyshortcuts="Enter Space">همه قطعات</div>
+   <div class="type-tab" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:10px" data-kind="بلبرینگ" role="button" tabindex="0" aria-keyshortcuts="Enter Space">بلبرینگ</div>
+   <div class="type-tab" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:10px" data-kind="رولبرینگ" role="button" tabindex="0" aria-keyshortcuts="Enter Space">رولبرینگ</div>
+   <div class="type-tab" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:10px" data-kind="کف‌گرد" role="button" tabindex="0" aria-keyshortcuts="Enter Space">بلبرینگ کف‌گرد</div>
+   <div class="type-tab" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:10px" data-kind="کاسه‌نمد" role="button" tabindex="0" aria-keyshortcuts="Enter Space">کاسه‌نمد</div>
   </div>
-  <div class="buttons"><div class="btn go" id="search" role="button" tabindex="0" aria-keyshortcuts="Enter Space">جستجوی ابعادی</div><div class="btn clear" id="reset" role="button" tabindex="0" aria-keyshortcuts="Enter Space">پاک کردن</div></div>
+  <div class="buttons"><div class="btn go" id="search" style="background:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%);color:#171b1e;border:1px solid #ffb071;border-radius:11px" role="button" tabindex="0" aria-keyshortcuts="Enter Space">جستجوی ابعادی</div><div class="btn clear" id="reset" style="background:linear-gradient(145deg,#303e46 0%,#172127 100%);color:#edf2f4;border:1px solid #53656e;border-radius:11px" role="button" tabindex="0" aria-keyshortcuts="Enter Space">پاک کردن</div></div>
   <div class="hints"><span class="chip">ورود اعداد فارسی یا لاتین</span><span class="chip">نتایج دقیق و مشابه جداگانه</span><span class="chip">ابعاد بر حسب میلی‌متر</span></div>
   <section class="dimension-results" aria-live="polite"><div class="rh"><h2>نتایج جستجوی ابعادی</h2><span class="count" id="dimensionCount">پس از جستجو نمایش داده می‌شود</span></div><div class="cards" id="dimensionResults"><div class="empty">ابعاد را وارد کن تا نتایج همین‌جا نمایش داده شوند.</div></div></section>
  </div>
