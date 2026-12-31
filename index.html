@@ -429,32 +429,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
-    <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود به بانک تخصصی قطعات، اطلاعات خود را وارد کنید.</p></div>
+    <div class="gate-brand"><div class="mark">B</div><h1>BANK <span>MIDYA</span></h1><p>برای ورود امن به بانک تخصصی قطعات، شماره همراه خود را تأیید کنید.</p></div>
     <div class="gate-field"><label for="visitorName">نام و نام خانوادگی</label><input id="visitorName" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً علی رضایی" required></div>
-    <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="در صورت تمایل وارد کنید"></div>
-    <button class="btn go gate-submit" id="entrySubmit" type="submit">ورود به بانک میدیا</button>
-    <div class="gate-error" id="gateError">لطفاً نام را وارد کنید؛ شماره موبایل اختیاری است و در صورت ورود باید معتبر باشد.</div>
-    <p class="gate-note">ورود در این نسخه بدون کد پیامکی است. اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود و به مدیر سایت ارسال نمی‌شود.</p>
+    <div class="gate-field"><label for="visitorPhone">شماره تلفن همراه</label><input id="visitorPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="09123456789" required></div>
+    <div class="gate-field" id="otpField" hidden><label for="visitorOtp">کد تأیید پیامکی</label><input id="visitorOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="کد ۶ رقمی پیامک‌شده"></div>
+    <button class="btn go gate-submit" id="entrySubmit" type="submit">ارسال کد تأیید</button>
+    <button class="btn clear gate-submit" id="changePhone" type="button" hidden>تغییر شماره موبایل</button>
+    <div class="gate-error" id="gateError" role="alert"></div>
+    <p class="gate-note" id="gateNote">کد یک‌بارمصرف برای تأیید مالکیت شماره همراه ارسال می‌شود. بدون تأیید شماره، ورود انجام نمی‌شود.</p>
   </form>
 </div>
-<script>
-function bankMidyaEnter(){
- const nameEl=document.getElementById("visitorName");
- const phoneEl=document.getElementById("visitorPhone");
- const errorEl=document.getElementById("gateError");
- const name=(nameEl&&nameEl.value||"").trim();
- const phone=(phoneEl&&phoneEl.value||"").trim();
- if(name.length<2){errorEl.textContent="لطفاً نام و نام خانوادگی را وارد کنید.";errorEl.style.display="block";nameEl&&nameEl.focus();return;}
- const visitor={name,phone};
- try{localStorage.setItem("bankMidyaVisitor",JSON.stringify(visitor));}catch(e){}
- errorEl.style.display="none";
- const gate=document.getElementById("entryGate"),app=document.getElementById("siteApp");
- if(gate)gate.style.display="none";
- if(app)app.style.display="block";
- const welcome=document.getElementById("visitorWelcome");
- if(welcome)welcome.textContent="خوش آمدید، "+name;
-}
-</script>
+
 <main class="wrap" id="siteApp" style="display:none"><header class="top top-premium"><div class="brand"><div class="mark">B</div><div><b>BANK <span style="color:#ff6a00">MIDYA</span></b><div class="tag">BEARING & SEAL DATABASE</div></div></div><div class="top-tools"><div class="status status-live" id="connectionStatus"><span class="status-dot"></span><span class="status-label">آماده‌سازی نسخه آفلاین</span></div><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منوی اصلی" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button><nav class="main-menu" id="mainMenu" aria-label="منوی اصلی"><div class="menu-caption">دسترسی سریع</div><a class="menu-link" href="#searchHub"><span class="menu-icon">⌕</span><span><b>مرکز جستجو</b><small>ابعاد، کد فنی و نام قطعه</small></span></a><a class="menu-link" href="#vehiclePanel"><span class="menu-icon">▦</span><span><b>بانک خودروها</b><small>فهرست قطعات بر اساس خودرو</small></span></a><button class="menu-link menu-submenu-toggle" id="globalCatalogToggle" type="button" aria-expanded="false" aria-controls="globalCatalogSubmenu"><span class="menu-icon">◎</span><span><b>کاتالوگ‌های جهانی</b><small>باز کردن فهرست منابع معتبر</small></span><span class="menu-arrow" aria-hidden="true">⌄</span></button><div class="menu-submenu" id="globalCatalogSubmenu"><a href="https://shop.tecalliance.net/tecdoc" target="_blank" rel="noopener noreferrer">TecDoc / TecAlliance <span>↗</span></a><a href="https://productselect.skf.com/" target="_blank" rel="noopener noreferrer">SKF Product Select <span>↗</span></a><a href="https://www.nsk.com/catalogs-and-cad/" target="_blank" rel="noopener noreferrer">NSK Catalog <span>↗</span></a><a href="#globalCatalogs" class="menu-submenu-all">مشاهده همه منابع در صفحه <span>←</span></a></div><a class="menu-link" href="./subscription.html"><span class="menu-icon">◇</span><span><b>اشتراک‌ها و تعرفه‌ها</b><small>پلن رایگان و حرفه‌ای</small></span></a><a class="menu-link" href="./shop.html"><span class="menu-icon">▣</span><span><b>فروشگاه و سفارش</b><small>خرید مستقیم و استعلام قطعات</small></span></a><a class="menu-link menu-admin" href="#adminPanel" id="adminMenuLink"><span class="menu-icon">⚙</span><span><b>پنل مدیریت</b><small>ثبت و مدیریت اطلاعات تکمیلی</small></span></a><div class="menu-divider"></div><a class="menu-link" href="#connectionStatus"><span class="menu-icon">◉</span><span><b>وضعیت نسخه آفلاین</b><small>وضعیت اتصال و ذخیره محلی</small></span></a><div class="menu-foot">BANK MIDYA <span>·</span> PRECISION PARTS</div></nav></div></div></header>
 <div id="visitorBar"><span id="visitorWelcome">خوش آمدید</span><button type="button" id="visitorExit">خروج از حساب</button></div>
 <section class="hero hero-premium">
@@ -1726,22 +1711,79 @@ document.getElementById("vehicleSearchBtn").addEventListener("click",()=>showVeh
 document.getElementById("vehicleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")showVehicleResults("",e.target.value)});
 const visitorKey="bankMidyaVisitor";
 const gate=document.getElementById("entryGate"), app=document.getElementById("siteApp");
-function showVisitor(v){gate.style.display="none";app.style.display="block";document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name; }
-try{const saved=JSON.parse(localStorage.getItem(visitorKey)||"null");if(saved&&saved.name)showVisitor(saved);}catch(e){}
-document.getElementById("entryForm").addEventListener("submit",e=>{
- e.preventDefault();
- const name=document.getElementById("visitorName").value.trim();
- const phone=norm(document.getElementById("visitorPhone").value).replace(/[\s()-]/g,"");
- const err=document.getElementById("gateError");
- if(name.length<2||(phone!==""&&!/^09\d{9}$/.test(phone))){err.style.display="block";return;}
- const visitor={name,phone};
- try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(e){}
- err.style.display="none";showVisitor(visitor);
+const entryForm=document.getElementById("entryForm"),entrySubmit=document.getElementById("entrySubmit");
+const otpField=document.getElementById("otpField"),otpInput=document.getElementById("visitorOtp");
+const phoneInput=document.getElementById("visitorPhone"),nameInput=document.getElementById("visitorName");
+const gateError=document.getElementById("gateError"),gateNote=document.getElementById("gateNote");
+const changePhone=document.getElementById("changePhone");
+const SUPABASE_URL="https://dsfnezrqxkboqnulkhyf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ccvZjE4NTeEiNI48Ed94sg_U_v7Ltmw";
+let otpSent=false,verifiedSession=null;
+const supabaseReady=import("https://esm.sh/@supabase/supabase-js@2").then(({createClient})=>createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY));
+function setGateError(message){gateError.textContent=message;gateError.style.display=message?"block":"none";}
+function normalizeIranPhone(value){
+ let d=String(value||"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[^0-9+]/g,"");
+ if(d.startsWith("+98"))d="0"+d.slice(3);
+ else if(d.startsWith("0098"))d="0"+d.slice(4);
+ else if(d.startsWith("98")&&d.length===12)d="0"+d.slice(2);
+ if(/^9\d{9}$/.test(d))d="0"+d;
+ return /^09\d{9}$/.test(d)?"+98"+d.slice(1):"";
+}
+function showVisitor(v){gate.style.display="none";app.style.display="block";document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.name||"کاربر بانک میدیا");}
+async function restoreVerifiedSession(){
+ try{
+  const client=await supabaseReady;
+  const {data:{session}}=await client.auth.getSession();
+  if(!session)return;
+  const {data:{user}}=await client.auth.getUser();
+  if(!user||!user.phone)return;
+  const visitor={name:user.user_metadata?.full_name||"کاربر بانک میدیا",phone:user.phone};
+  try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
+  showVisitor(visitor);
+ }catch(_){}
+}
+restoreVerifiedSession();
+entryForm.addEventListener("submit",async e=>{
+ e.preventDefault();setGateError("");
+ const name=nameInput.value.trim(),phone=normalizeIranPhone(phoneInput.value);
+ if(name.length<2){setGateError("لطفاً نام و نام خانوادگی را وارد کنید.");return;}
+ if(!phone){setGateError("شماره موبایل معتبر ایران را با ۰۹ وارد کنید.");return;}
+ entrySubmit.disabled=true;entrySubmit.textContent=otpSent?"در حال بررسی کد...":"در حال ارسال کد...";
+ try{
+  const client=await supabaseReady;
+  if(!otpSent){
+   const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:true,data:{full_name:name}}});
+   if(error)throw error;
+   otpSent=true;phoneInput.readOnly=true;otpField.hidden=false;changePhone.hidden=false;
+   otpInput.required=true;entrySubmit.textContent="تأیید کد و ورود";
+   gateNote.textContent="کد ۶ رقمی ارسال شد. کد را وارد کنید؛ ممکن است چند لحظه طول بکشد.";
+   otpInput.focus();
+  }else{
+   const token=otpInput.value.replace(/[^0-9]/g,"");
+   if(!/^\d{6}$/.test(token))throw new Error("کد تأیید باید ۶ رقم باشد.");
+   const {data,error}=await client.auth.verifyOtp({phone,token,type:"sms"});
+   if(error)throw error;
+   if(!data.session||!data.user)throw new Error("تأیید شماره کامل نشد؛ دوباره تلاش کنید.");
+   const {error:profileError}=await client.auth.updateUser({data:{full_name:name}});
+   if(profileError)console.warn("Could not update display name",profileError.message);
+   const visitor={name,phone:data.user.phone||phone};
+   try{localStorage.setItem(visitorKey,JSON.stringify(visitor));}catch(_){}
+   showVisitor(visitor);
+  }
+ }catch(err){
+  const msg=String(err?.message||"");
+  setGateError(/fetch|network|load failed/i.test(msg)?"اتصال به سرویس ورود برقرار نشد. اینترنت را بررسی کنید.":msg||"ارسال یا تأیید کد انجام نشد.");
+ }finally{
+  entrySubmit.disabled=false;
+  if(otpSent)entrySubmit.textContent="تأیید کد و ورود";else entrySubmit.textContent="ارسال کد تأیید";
+ }
 });
-document.getElementById("visitorExit").addEventListener("click",()=>{
- try{localStorage.removeItem(visitorKey);}catch(e){}
+changePhone.addEventListener("click",()=>{otpSent=false;phoneInput.readOnly=false;otpField.hidden=true;otpInput.required=false;otpInput.value="";changePhone.hidden=true;entrySubmit.textContent="ارسال کد تأیید";gateNote.textContent="کد یک‌بارمصرف برای تأیید مالکیت شماره همراه ارسال می‌شود. بدون تأیید شماره، ورود انجام نمی‌شود.";setGateError("");phoneInput.focus();});
+document.getElementById("visitorExit").addEventListener("click",async()=>{
+ try{const client=await supabaseReady;await client.auth.signOut();}catch(_){}
+ try{localStorage.removeItem(visitorKey);}catch(_){}
  app.style.display="none";gate.style.display="grid";
- document.getElementById("visitorName").value="";document.getElementById("visitorPhone").value="";
+ nameInput.value="";phoneInput.value="";otpInput.value="";phoneInput.readOnly=false;otpField.hidden=true;otpSent=false;changePhone.hidden=true;entrySubmit.textContent="ارسال کد تأیید";setGateError("");
 });
 
 
