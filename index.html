@@ -444,10 +444,12 @@ function bankMidyaEnter(){
     <radialGradient id="ballMetal" cx=".3" cy=".24" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#eaf0f3"/><stop offset=".55" stop-color="#87969e"/><stop offset=".78" stop-color="#f2f6f7"/><stop offset="1" stop-color="#4a5961"/></radialGradient>
     <radialGradient id="centerDark"><stop offset="0" stop-color="#05090c"/><stop offset=".78" stop-color="#11191e"/><stop offset="1" stop-color="#64737b"/></radialGradient>
     <filter id="bearingShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
-   </defs>
+       <radialGradient id="oilDroplet" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#ffd36a"/><stop offset=".48" stop-color="#f59a24"/><stop offset=".78" stop-color="#b95a10"/><stop offset="1" stop-color="#6f310b"/></radialGradient>
+    <filter id="oilSpark" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/><feSpecularLighting in="blur" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff1bd" result="shine"><fePointLight x="-30" y="-40" z="70"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="shineCut"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shineCut"/></feMerge></filter>
+    </defs>
    
    <g class="bearing-tilt">
-    <image href="https://cdn.awsli.com.br/2500x2500/2543/2543386/produto/380440076/rolamento-skf-6300-10x35x11mm-rigido-de-esferas-39c73aef-ooi8a8l4m4.png" x="40" y="0" width="360" height="360" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
+    <image href="./E46F3B38-45EC-4E42-A94F-80A042E26574.png" x="0" y="0" width="440" height="360" preserveAspectRatio="xMidYMid meet"/>
    </g>
    
   <g id="bearingLubeSpray" aria-hidden="true"></g>
@@ -1808,7 +1810,7 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
    const size=2.8+Math.random()*3.8+Math.min(3,speed/220);
    drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
    drop.setAttribute("rx",size.toFixed(1));drop.setAttribute("ry",(size*(.55+Math.random()*.35)).toFixed(1));
-   drop.setAttribute("fill",Math.random()>.35?"#ff9b24":"#d98224");
+   drop.setAttribute("fill","url(#oilDroplet)");drop.setAttribute("stroke","#ffd98a");drop.setAttribute("stroke-width",".7");drop.setAttribute("filter","url(#oilSpark)");
    drop.setAttribute("opacity",".98");
    drop.setAttribute("class","lube-drop");
    drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
