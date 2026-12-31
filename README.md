@@ -7,8 +7,8 @@
 - **رابط کاربری:** `index.html`، شامل جستجوی ابعادی، کد فنی، نام قطعه و فهرست خودروها.
 - **حالت آفلاین:** `sw.js`؛ پوسته سایت و فایل‌های کاتالوگ را در مرورگر cache می‌کند.
 - **پایگاه مرکزی:** Supabase، جدول `parts_catalog` و تابع `search_parts_catalog`.
-- **جستجوی تکمیلی:** Edge Function با نام `part-assistant-v2`؛ ابتدا بانک مرکزی را بررسی می‌کند و سپس در نبود تطبیق از Tavily استفاده می‌کند.
-- **کلید جستجو:** `TAVILY_API_KEY` باید فقط در Secrets تابع Supabase ثبت شود؛ هرگز در `ai-config.js` یا کد عمومی قرار نگیرد.
+- **جستجوی تکمیلی:** Edge Function با نام `part-assistant-v2`؛ ابتدا بانک مرکزی را بررسی می‌کند و سپس در نبود تطبیق از RPC سروری DuckDuckGo استفاده می‌کند.
+- **امنیت جستجوی وب:** RPC با نام `search_web_ddg` فقط برای نقش `service_role` مجاز است و فقط از داخل Edge Function فراخوانی می‌شود؛ مرورگر دسترسی مستقیم ندارد.
 - **کلید مرورگر:** فایل `ai-config.js` فقط کلید عمومی anon/publishable را نگه می‌دارد؛ کلید `service_role` نباید وارد کد عمومی شود.
 
 ## وضعیت داده‌ها در ۳۱ دسامبر ۲۰۲۶
@@ -41,11 +41,12 @@
 جستجوی تکمیلی نسخه فعلی از Edge Function با نام `part-assistant-v2` عبور می‌کند. این تابع ابتدا کاتالوگ مرکزی را بررسی می‌کند و در نبود نتیجه، RPC با نام `search_web_ddg` را برای دریافت نتایج DuckDuckGo فراخوانی می‌کند. نتایج وب صرفاً سرنخ هستند و نباید به‌عنوان مشخصات فنی تأییدشده نمایش داده شوند.
 
 برای فعال بودن این مسیر:
-1. Migration با نام `20261230200005_add_duckduckgo_database_search_proxy.sql` باید روی پروژه Supabase اعمال شده باشد.
+1. Migrationهای `20261230200005_add_duckduckgo_database_search_proxy.sql` و `20261231161935_restore_server_only_duckduckgo_search_rpc.sql` باید روی پروژه Supabase اعمال شده باشند.
 2. افزونه PostgreSQL مربوط به `http` باید در schema مورد انتظار (`extensions`) فعال باشد.
-3. Edge Function با نام `part-assistant-v2` باید deploy شده باشد و تنظیمات استاندارد `SUPABASE_URL` و کلید عمومی سمت سرور را دریافت کند.
+3. Edge Function با نام `part-assistant-v2` باید deploy شده باشد. این تابع برای RPC جستجوی وب از کلید سروری `SUPABASE_SECRET_KEYS` (یا کلید legacy سمت سرور) استفاده می‌کند.
+4. RPC با نام `search_web_ddg` فقط برای نقش `service_role` مجاز است؛ مرورگر و نقش‌های `anon` و `authenticated` دسترسی مستقیم ندارند.
 
-در پیاده‌سازی فعلی به `TAVILY_API_KEY` نیاز نیست. کلید anon/publishable داخل `ai-config.js` کلید عمومی مرورگر است؛ هرگز کلید `service_role` را در فایل‌های عمومی قرار نده.
+در پیاده‌سازی فعلی به `TAVILY_API_KEY` نیاز نیست. کلید anon/publishable داخل `ai-config.js` کلید عمومی مرورگر است؛ هرگز کلید `service_role` یا `sb_secret` را در فایل‌های عمومی قرار نده.
 
 ## مواردی که هنوز پیاده‌سازی نشده‌اند
 
