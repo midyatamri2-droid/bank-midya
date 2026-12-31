@@ -724,6 +724,40 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
 .top-premium .brand{gap:13px}
 @media(max-width:600px){.brand-copy b{font-size:17px}.brand-copy small{font-size:9px}.top-premium .brand{gap:9px}.top-premium .mark{width:43px;height:43px}}
 
+
+/* Stronger Bank Midya visual identity refresh */
+.top-premium{position:relative;z-index:30;padding:13px 15px 15px;margin:0 -4px 16px;border:1px solid #53616a;border-radius:20px;background:linear-gradient(112deg,rgba(38,49,56,.96),rgba(10,15,18,.96));box-shadow:0 16px 42px #0007,inset 0 1px #ffffff18}
+.top-premium:after{content:"";position:absolute;bottom:-1px;right:7%;width:34%;height:2px;background:linear-gradient(90deg,transparent,#ff7417,transparent)}
+.top-tools{display:flex;align-items:center;gap:12px}
+.menu-wrap{z-index:50}
+.main-menu{z-index:100;max-height:min(72vh,620px);overflow-y:auto;overscroll-behavior:contain}
+.hero-premium{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);align-items:center;gap:22px;text-align:right;min-height:320px;margin:16px 0 28px;padding:32px 30px;border:1px solid #56656d;border-radius:26px;background:radial-gradient(ellipse at 75% 42%,#34434a 0%,#202a2f 33%,#11171b 76%);box-shadow:0 24px 60px #0008,inset 0 1px #ffffff18;overflow:hidden}
+.hero-premium:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#9aaab0 1px,transparent 1px),linear-gradient(90deg,#9aaab0 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(110deg,transparent 8%,#000 100%)}
+.hero-premium:after{content:"BANK MIDYA / AUTOMOTIVE PARTS INTELLIGENCE";position:absolute;left:22px;bottom:15px;color:#aab8be;font:700 8px ui-monospace,monospace;letter-spacing:2px;opacity:.6}
+.hero-premium .hero-copy{position:relative;z-index:2;max-width:510px}
+.hero-premium .hero-copy:before{content:"مرجع مهندسی قطعات خودرو";display:inline-block;margin-bottom:12px;padding:6px 11px;border:1px solid #ff741755;border-radius:30px;background:#ff741714;color:#ffad75;font-size:11px;font-weight:800}
+.hero-premium h1{font-size:clamp(34px,5vw,54px);line-height:1.45;margin:4px 0 12px}
+.hero-premium .hero-copy p{max-width:480px;color:#c0cbd0;font-size:14px;line-height:2.1}
+.hero-premium .hero-bearing-overlay{position:relative;inset:auto;width:100%;height:290px;max-width:440px;margin:auto;display:grid;place-items:center}
+.hero-premium .hero-visual{position:relative;width:100%;height:100%;inset:auto;transform:none}
+.hero-premium .bearing-hero-art{width:100%;height:100%;filter:drop-shadow(0 18px 22px #0009)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-cta{border-radius:11px;padding:11px 17px}
+@media(max-width:680px){
+ .top-premium{margin:0 0 12px;padding:10px 11px;border-radius:15px}
+ .top-tools{gap:7px}.status{max-width:150px;font-size:9px;padding:6px 8px}
+ .hero-premium{grid-template-columns:minmax(0,1fr) 132px;gap:5px;min-height:225px;padding:20px 14px 25px;margin:10px 0 20px;border-radius:19px}
+ .hero-premium .hero-copy:before{font-size:9px;padding:4px 8px;margin-bottom:7px}
+ .hero-premium h1{font-size:25px;line-height:1.55;margin:0 0 5px}
+ .hero-premium .hero-copy p{font-size:10px;line-height:1.9}
+ .hero-premium .hero-bearing-overlay{height:150px;min-width:0}
+ .hero-premium .hero-actions{gap:6px;margin-top:10px}
+ .hero-premium .hero-cta{font-size:9px;padding:8px 9px}
+ .hero-premium:after{font-size:6px;left:10px;bottom:8px}
+ .main-menu{position:fixed;top:76px;left:12px;right:12px;width:auto;max-height:calc(100dvh - 100px);transform:translateY(-8px) scale(.98);transform-origin:top right}
+ .main-menu.open{transform:translateY(0) scale(1)}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -2143,5 +2177,34 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  svg.addEventListener("dragstart",e=>e.preventDefault());
  start();
 })();
+
+/* Reliable mobile/desktop hamburger interactions */
+(function initBankMidyaMenu(){
+ const toggle=document.getElementById("menuToggle");
+ const menu=document.getElementById("mainMenu");
+ const wrap=toggle&&toggle.closest(".menu-wrap");
+ const subToggle=document.getElementById("globalCatalogToggle");
+ const submenu=document.getElementById("globalCatalogSubmenu");
+ if(!toggle||!menu||toggle.dataset.menuReady==="1")return;
+ toggle.dataset.menuReady="1";
+ const close=()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","باز کردن منوی اصلی");};
+ const open=()=>{menu.classList.add("open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","بستن منوی اصلی");};
+ toggle.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();menu.classList.contains("open")?close():open();});
+ menu.addEventListener("click",e=>{
+  const link=e.target.closest("a");
+  if(link){close();if(submenu&&link.classList.contains("menu-submenu-all")){submenu.classList.remove("open");subToggle?.setAttribute("aria-expanded","false");}}
+ });
+ document.addEventListener("click",e=>{if(!wrap?.contains(e.target))close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ if(subToggle&&submenu){
+  subToggle.addEventListener("click",e=>{
+   e.preventDefault();e.stopPropagation();
+   const expanded=subToggle.getAttribute("aria-expanded")==="true";
+   subToggle.setAttribute("aria-expanded",String(!expanded));
+   submenu.classList.toggle("open",!expanded);
+  });
+ }
+})();
+
 </script><!-- deploy-retry: 2026-12-30 -->
 </body></html>
