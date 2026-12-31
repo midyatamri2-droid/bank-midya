@@ -1285,6 +1285,14 @@ function renderAIResult(data){
   if(!/^https:\/\//i.test(u))return "";
   return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title||"منبع")+'</a>';
  }).filter(Boolean).join(" · ");
+ const pending=Array.isArray(data.pending_matches)?data.pending_matches:[];
+ const suggestions=Array.isArray(data.suggested_matches)?data.suggested_matches:[];
+ const candidates=pending.length?pending:suggestions;
+ const heading=pending.length?"رکوردهای ثبت‌شده؛ نیازمند تأیید":
+   (suggestions.length||data.status==="suggestions"?"نزدیک‌ترین موارد برای بررسی":
+   (data.status==="web_search"?"نتایج جستجوی اینترنتی":
+   (data.status==="needs_review"||String(data.part_name||"").includes("نتیجه قطعی")?"نیازمند بررسی تکمیلی":
+   (data.found?"نتیجه بررسی هوشمند":"اطلاعات نیازمند بررسی"))));
  const rows=[
   ["نام قطعه",data.part_name],
   ["گروه",data.part_type],
@@ -1294,7 +1302,14 @@ function renderAIResult(data){
   ["کاربرد",Array.isArray(data.applications)?data.applications.join("، "):""],
   ["میزان اطمینان",data.confidence]
  ].filter(x=>String(x[1]||"").trim());
- root.innerHTML='<article class="web-result"><h3>'+esc(data.status==="web_search"?"نتایج جستجوی اینترنتی":(data.found?"نتیجه بررسی هوشمند":"تطبیق قطعی پیدا نشد"))+'</h3><div class="meta">'+rows.map(x=>'<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>').join("")+'</div><p>'+esc(data.explanation||"")+'</p>'+(links?'<p><b>منابع:</b> '+links+'</p>':'<p>منبع قابل استناد در خروجی دریافت نشد.</p>')+'<span class="flag">پیشنهاد هوش مصنوعی — نیازمند تأیید</span></article>';
+ const candidateHtml=candidates.length?
+  '<section class="ai-candidates"><h4>'+ (pending.length?"موارد ثبت‌شده در بانک":"موارد نزدیک در بانک") +'</h4>'+
+  candidates.slice(0,12).map(r=>{
+   const dims=r.dimensions_text||[r.inner_diameter,r.outer_diameter,r.width].filter(v=>v!==null&&v!==undefined).join(" × ");
+   const src=r.source_url&&/^https:\/\//i.test(String(r.source_url))?'<a href="'+esc(r.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.source_name||"منبع")+'</a>':esc(r.source_name||"منبع ثبت");
+   return '<article class="ai-candidate"><b>'+esc(r.part_code||r.part_name||"قطعه")+'</b><p>'+esc(r.part_name||"")+'</p><p>'+esc(dims||"ابعاد کامل ثبت نشده")+'</p><small>'+src+' · '+(pending.length?"ثبت‌شده؛ نیازمند تأیید مستقل":"پیشنهاد نزدیک؛ پیش از سفارش تطبیق بده")+'</small></article>';
+  }).join("")+'</section>':"";
+ root.innerHTML='<article class="web-result"><h3>'+esc(heading)+'</h3><div class="meta">'+rows.map(x=>'<p><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>').join("")+'</div><p>'+esc(data.explanation||"")+'</p>'+candidateHtml+(links?'<p><b>منابع:</b> '+links+'</p>':(candidates.length?"":'<p>منبع قابل استناد مستقیمی در این پاسخ دریافت نشد؛ تطبیق قطعی اعلام نمی‌شود.</p>'))+'<span class="flag">پیشنهاد و داده کاتالوگی — سطح اطمینان مشخص شده؛ پیش از سفارش بررسی شود</span></article>';
 }
 async function requestPartsAI(mode,raw){
  const cfg=window.BANK_MIDYA_AI||{};
@@ -1306,9 +1321,28 @@ async function requestPartsAI(mode,raw){
  });
  const payload=await response.json().catch(()=>({}));
  if(payload.status==="web_search_unavailable")return false;
- if(!response.ok)throw new Error(payload.error||"سرویس هوش مصنوعی پاسخ نداد.");
+ if(!response.ok)throw new Error(payload.error||"سرویس هوشمند پاسخ نداد.");
+ // When the exact catalog and web lookup have no confident hit, ask the database for nearby candidates.
+ if(!Array.isArray(payload.suggested_matches)||!payload.suggested_matches.length){
+  try{
+   const base=cfg.endpoint.replace(/\/functions\/v1\/[^/]+$/,"");
+   const normalized=String(raw||"").replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c))).replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)));
+   const nums=mode==="dimension"?(normalized.match(/\d+(?:\.\d+)?/g)||[]).slice(0,3).map(Number):[];
+   const suggestionResponse=await fetch(base+"/rest/v1/rpc/search_parts_catalog_suggestions",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":cfg.anonKey,"Authorization":"Bearer "+cfg.anonKey},
+    body:JSON.stringify({p_mode:mode,p_query:raw,p_inner:nums[0]??null,p_outer:nums[1]??null,p_width:nums[2]??null,p_part_type:null})
+   });
+   if(suggestionResponse.ok){
+    const candidates=await suggestionResponse.json();
+    if(Array.isArray(candidates)&&candidates.length)payload.suggested_matches=candidates;
+   }
+  }catch(error){console.warn("Catalog suggestions unavailable:",error);}
+ }
+ if(payload.suggested_matches?.length)payload.status="suggestions";
+ if(payload.part_name==="نتیجه قطعی پیدا نشد")payload.part_name="نیازمند بررسی تکمیلی";
  renderAIResult(payload);
- document.getElementById("webResultsStatus").textContent=payload.status==="web_search"?"نتایج اینترنتی برای «"+raw+"» دریافت شد؛ این نتایج تشخیص قطعی نیستند.":(payload.found?"پاسخ هوشمند برای «"+raw+"» آماده شد. این پاسخ هنوز تأیید نشده است.":"برای «"+raw+"» تطبیق قطعی پیدا نشد؛ نتیجه را با احتیاط بررسی کن.");
+ document.getElementById("webResultsStatus").textContent=payload.status==="web_search"?"نتایج اینترنتی برای «"+raw+"» دریافت شد؛ موارد وب نیازمند بررسی هستند.":(payload.status==="suggestions"?"چند مورد نزدیک از بانک پیدا شد؛ پیش از سفارش با نمونه یا کاتالوگ تطبیق بده.":(payload.found?"اطلاعات کاتالوگی برای «"+raw+"» بازیابی شد.":"تطبیق قطعی هنوز ثبت نشده؛ جستجوی تکمیلی و بررسی نمونه لازم است."));
  return true;
 }
 async function openPartsWebSearch(mode){
