@@ -393,10 +393,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
  .hero-premium>.hero-bottomline{justify-content:center!important}
 }
 .hero-visual{position:relative;aspect-ratio:440/360}
-.bearing-hero-art{filter:drop-shadow(0 24px 32px rgba(0,0,0,.58))}.bearing-hero-art #bearingAssembly{transform-origin:220px 166px;transform:perspective(1000px) rotateX(7deg)}.bearing-hero-art #bearingInnerRotor{transform-origin:220px 166px;transform:rotate(var(--bearing-inner-angle,0deg))}.bearing-hero-art #bearingBallTrack{transform-origin:220px 166px;transform:rotate(var(--bearing-balls-angle,0deg))}
-.bearing-hero-art{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab}
+.bearing-hero-art{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 24px 34px rgba(0,0,0,.56))}.bearing-hero-art canvas{display:block;width:100%;height:100%;outline:0}.bearing-oil-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .hero-visual.is-dragging .bearing-hero-art{cursor:grabbing}
-#bearingLubeSpray{pointer-events:none}
 @media(max-width:600px){.hero-visual{min-height:330px!important;width:100%;max-width:430px;margin-inline:auto}.bearing-hero-art{width:100%;height:100%}}
 </style></head><body>
 <div id="entryGate">
@@ -444,65 +442,11 @@ function bankMidyaEnter(){
   <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
   <div class="visual-glow"></div>
   
-  <svg class="bearing-hero-art" viewBox="0 0 440 360" role="img" aria-label="افکت چرخش و پاشش روغن بلبرینگ">
-   <defs>
-    <radialGradient id="oilDroplet" cx="30%" cy="24%" r="78%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#ffd36a"/><stop offset=".48" stop-color="#f59a24"/><stop offset=".78" stop-color="#b95a10"/><stop offset="1" stop-color="#6f310b"/></radialGradient>
-    <filter id="oilSpark" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="blur"/><feSpecularLighting in="blur" surfaceScale="3" specularConstant=".9" specularExponent="18" lighting-color="#fff1bd" result="shine"><fePointLight x="-30" y="-40" z="70"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="shineCut"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shineCut"/></feMerge></filter>
-   </defs>
-   <rect x="0" y="0" width="440" height="360" fill="transparent" pointer-events="all"/>
-   <defs>
-    <linearGradient id="steelOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".13" stop-color="#687985"/><stop offset=".28" stop-color="#f4fbff"/><stop offset=".48" stop-color="#29343c"/><stop offset=".68" stop-color="#c5d3d9"/><stop offset=".84" stop-color="#53636d"/><stop offset="1" stop-color="#f8ffff"/></linearGradient>
-    <linearGradient id="steelInner" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faffff"/><stop offset=".2" stop-color="#56636c"/><stop offset=".42" stop-color="#dce8ed"/><stop offset=".62" stop-color="#303b43"/><stop offset=".82" stop-color="#b9c9d0"/><stop offset="1" stop-color="#faffff"/></linearGradient>
-    <radialGradient id="ballSteel" cx="30%" cy="24%" r="75%"><stop stop-color="#fff"/><stop offset=".2" stop-color="#dce8ed"/><stop offset=".48" stop-color="#64747d"/><stop offset=".72" stop-color="#f7ffff"/><stop offset="1" stop-color="#34414a"/></radialGradient>
-    <radialGradient id="darkRace"><stop offset=".65" stop-color="#101820"/><stop offset=".82" stop-color="#83939c"/><stop offset="1" stop-color="#eaf4f8"/></radialGradient>
-   </defs>
-   <g id="bearingAssembly">
-    <defs>
-     <linearGradient id="raceSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".08" stop-color="#8d9da5"/><stop offset=".18" stop-color="#f7ffff"/><stop offset=".32" stop-color="#52616a"/><stop offset=".48" stop-color="#dce8ed"/><stop offset=".62" stop-color="#26333b"/><stop offset=".78" stop-color="#b9c8ce"/><stop offset=".91" stop-color="#52616b"/><stop offset="1" stop-color="#f4ffff"/></linearGradient>
-     <linearGradient id="raceEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="#64747c"/><stop offset=".42" stop-color="#dce8ec"/><stop offset=".68" stop-color="#35434b"/><stop offset="1" stop-color="#f5ffff"/></linearGradient>
-     <radialGradient id="bearingBall" cx="28%" cy="20%" r="80%"><stop stop-color="#fff"/><stop offset=".12" stop-color="#f4fbff"/><stop offset=".32" stop-color="#9cabb2"/><stop offset=".52" stop-color="#46545d"/><stop offset=".7" stop-color="#e7f1f5"/><stop offset=".88" stop-color="#697983"/><stop offset="1" stop-color="#17232b"/></radialGradient>
-     <radialGradient id="hubDark"><stop offset=".55" stop-color="#080e13"/><stop offset=".8" stop-color="#27353d"/><stop offset=".94" stop-color="#d7e4e9"/><stop offset="1" stop-color="#53636b"/></radialGradient>
-     <filter id="bearingDepth" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="9" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-     <filter id="metalGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-     <pattern id="microBrush" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5 M0 3H5" stroke="#fff" stroke-opacity=".13" stroke-width=".45"/></pattern>
-    </defs>
-    <ellipse cx="220" cy="188" rx="151" ry="134" fill="#000" opacity=".52" filter="url(#bearingDepth)"/>
-    <!-- stationary outer race -->
-    <circle cx="220" cy="166" r="139" fill="url(#raceSteel)" stroke="#f4ffff" stroke-width="2.5"/>
-    <circle cx="220" cy="166" r="132" fill="none" stroke="#17232b" stroke-width="2"/>
-    <circle cx="220" cy="166" r="124" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.5"/>
-    <circle cx="220" cy="166" r="116" fill="#111a20" stroke="#9eafb7" stroke-width="5"/>
-    <circle cx="220" cy="166" r="109" fill="none" stroke="url(#raceEdge)" stroke-width="3"/>
-    <circle cx="220" cy="166" r="101" fill="none" stroke="#050a0e" stroke-width="8"/>
-    <circle cx="220" cy="166" r="96" fill="none" stroke="#c8d6dc" stroke-opacity=".85" stroke-width="2"/>
-    <!-- ball cage and polished balls -->
-    <g id="bearingBallTrack">
-     <circle cx="220" cy="166" r="84" fill="none" stroke="#b6c4ca" stroke-width="4" stroke-dasharray="17 8" opacity=".85"/>
-     <g fill="url(#bearingBall)" stroke="#f6ffff" stroke-width="1.6" filter="url(#metalGlow)">
-      <circle cx="220" cy="82" r="15"/><circle cx="269.4" cy="98.6" r="15"/><circle cx="303.4" cy="142.1" r="15"/><circle cx="303.4" cy="189.9" r="15"/><circle cx="269.4" cy="233.4" r="15"/><circle cx="220" cy="250" r="15"/><circle cx="170.6" cy="233.4" r="15"/><circle cx="136.6" cy="189.9" r="15"/><circle cx="136.6" cy="142.1" r="15"/><circle cx="170.6" cy="98.6" r="15"/>
-     </g>
-     <g fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="1.3"><circle cx="220" cy="82" r="7"/><circle cx="269.4" cy="98.6" r="7"/><circle cx="303.4" cy="142.1" r="7"/><circle cx="303.4" cy="189.9" r="7"/><circle cx="269.4" cy="233.4" r="7"/><circle cx="220" cy="250" r="7"/><circle cx="170.6" cy="233.4" r="7"/><circle cx="136.6" cy="189.9" r="7"/><circle cx="136.6" cy="142.1" r="7"/><circle cx="170.6" cy="98.6" r="7"/></g>
-    </g>
-    <!-- rotating inner race -->
-    <g id="bearingInnerRotor">
-     <circle cx="220" cy="166" r="70" fill="url(#raceSteel)" stroke="#f4ffff" stroke-width="2"/>
-     <circle cx="220" cy="166" r="61" fill="#101920" stroke="#e6f0f3" stroke-width="3"/>
-     <circle cx="220" cy="166" r="54" fill="none" stroke="url(#raceEdge)" stroke-width="5"/>
-     <circle cx="220" cy="166" r="46" fill="url(#hubDark)" stroke="#d9e5e9" stroke-width="3"/>
-     <circle cx="220" cy="166" r="37" fill="none" stroke="#111a20" stroke-width="5"/>
-     <circle cx="220" cy="166" r="30" fill="#080e13" stroke="url(#raceEdge)" stroke-width="4"/>
-     <circle cx="220" cy="166" r="23" fill="none" stroke="#84959d" stroke-width="2"/>
-     <path d="M220 98V108 M288 166H278 M220 234V224 M152 166H162" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
-    </g>
-    <!-- machined outer highlights -->
-    <circle cx="220" cy="166" r="136" fill="none" stroke="url(#raceEdge)" stroke-width="1.4"/>
-    <circle cx="220" cy="166" r="128" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
-    <path d="M104 101 A137 137 0 0 1 336 101" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="2.4" filter="url(#metalGlow)"/>
-    <path d="M99 223 A137 137 0 0 0 341 223" fill="none" stroke="#05090c" stroke-opacity=".8" stroke-width="4"/>
-   </g>
-   <g id="bearingLubeSpray" aria-hidden="true"></g>
-  </svg>
-  <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
+  <div class="bearing-hero-art" id="bearing3DHost" role="img" aria-label="مدل سه‌بعدی فوتورئال بلبرینگ با چرخش مکانیکی ثابت">
+   <canvas id="bearing3DCanvas"></canvas>
+   <svg class="bearing-oil-overlay" viewBox="0 0 440 360" aria-hidden="true"><defs><radialGradient id="oilDroplet"><stop stop-color="#fff5c9"/><stop offset=".25" stop-color="#ffc34e"/><stop offset=".65" stop-color="#e78316"/><stop offset="1" stop-color="#713609"/></radialGradient></defs><g id="bearingLubeSpray"></g></svg>
+  </div>
+ <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
  </div>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
@@ -1821,95 +1765,123 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 })();
 
 
-/* Interactive bearing: steady idle rotation, touch boost and speed-based lubricant spray. */
-(function enableBearingSpin(){
+/* Photorealistic fixed-position 3D bearing. Outer race stays still; inner race and rolling elements rotate only. */
+(async function enableBearing3D(){
+ const host=document.getElementById("bearing3DHost");
+ const canvas=document.getElementById("bearing3DCanvas");
  const visual=document.querySelector(".hero-visual");
- const svg=visual&&visual.querySelector(".bearing-hero-art");
- const spray=svg&&svg.querySelector("#bearingLubeSpray");
- if(!visual||!svg||!spray)return;
- let angle=0,speed=7.2,dragging=false,pointerId=null,lastPointerAngle=0,lastTime=0,lastX=0,lastY=0,moved=0,raf=0,lastFrame=0,lastDrop=0;
- const baseSpeed=7.2,maxSpeed=780;
- const pointAngle=e=>{
-  const r=svg.getBoundingClientRect();
-  const x=(e.clientX-r.left)*440/r.width;
-  const y=(e.clientY-r.top)*360/r.height;
-  return Math.atan2(y-166,x-220)*180/Math.PI;
+ const spray=document.getElementById("bearingLubeSpray");
+ if(!host||!canvas||!visual)return;
+ let THREE;
+ try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");}
+ catch(e){host.classList.add("bearing-3d-unavailable");return;}
+ const scene=new THREE.Scene();
+ scene.background=null;
+ const camera=new THREE.PerspectiveCamera(32,440/360,.1,100);
+ camera.position.set(0,0,8.7);camera.lookAt(0,0,0);
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2.25));
+ renderer.setSize(host.clientWidth||440,host.clientHeight||360,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.28;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ const envScene=new THREE.Scene();
+ envScene.background=new THREE.Color(0x87939b);
+ const roomLights=[
+  [new THREE.Vector3(-3,4,4),0xeaf5ff,5,5],
+  [new THREE.Vector3(4,2,2),0xffd9a1,3,4],
+  [new THREE.Vector3(0,-4,3),0xffffff,4,3]
+ ];
+ roomLights.forEach(([p,c,intensity])=>{const l=new THREE.PointLight(c,intensity,20);l.position.copy(p);envScene.add(l)});
+ const env=pmrem.fromScene(envScene,.04).texture;scene.environment=env;
+ const key=new THREE.AreaLight if(false){}; 
+ const hemi=new THREE.HemisphereLight(0xeaf5ff,0x26313a,2.1);scene.add(hemi);
+ const lights=[[ -4,5,7,1250,0xeaf4ff],[4,2,5,950,0xffd5a0],[0,-4,4,800,0xffffff],[-1,0,-5,650,0x9db5c8]];
+ lights.forEach(([x,y,z,power,color])=>{const l=new THREE.PointLight(color,power/180,30);l.position.set(x,y,z);scene.add(l)});
+ const steel=new THREE.MeshPhysicalMaterial({color:0xb8c5cb,metalness:1,roughness:.19,envMapIntensity:1.7,clearcoat:.65,clearcoatRoughness:.16});
+ const darkSteel=new THREE.MeshPhysicalMaterial({color:0x303b42,metalness:.96,roughness:.27,envMapIntensity:1.45});
+ const polished=new THREE.MeshPhysicalMaterial({color:0xe4edf1,metalness:1,roughness:.105,envMapIntensity:2,clearcoat:1});
+ const cageMat=new THREE.MeshPhysicalMaterial({color:0x9aa8ae,metalness:.96,roughness:.3,envMapIntensity:1.3});
+ const black=new THREE.MeshStandardMaterial({color:0x10171c,metalness:.75,roughness:.34});
+ const root=new THREE.Group();scene.add(root);
+ const makeRing=(outer,inner,depth,mat,z,bevel=.045)=>{
+  const shape=new THREE.Shape();shape.absarc(0,0,outer,0,Math.PI*2,false);
+  const hole=new THREE.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);shape.holes.push(hole);
+  const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:128});
+  geo.center();const mesh=new THREE.Mesh(geo,mat);mesh.position.z=z;mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
  };
- const normalize=d=>((d+540)%360)-180;
- const paint=()=>{
-  svg.style.setProperty("--bearing-inner-angle",angle.toFixed(2)+"deg");
-  svg.style.setProperty("--bearing-balls-angle",(angle*-.52).toFixed(2)+"deg");
-  visual.classList.toggle("is-fast",speed>150);
- };
- const ejectDrop=now=>{
-  if(speed<95)return;
-  const interval=speed>560?18:speed>380?26:speed>220?38:58;
-  if(now-lastDrop<interval)return;
-  lastDrop=now;
-  const burst=speed>560?7:speed>380?5:speed>220?3:2;
-  for(let i=0;i<burst;i++){
-   const a=Math.random()*Math.PI*2;
-   const radius=130+Math.random()*12;
-   const x=220+Math.cos(a)*radius,y=166+Math.sin(a)*radius;
-   const power=55+Math.min(190,speed*.30);
-   const distance=power+Math.random()*75;
-   const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance;
-   const drop=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
-   const size=2.8+Math.random()*3.8+Math.min(3,speed/220);
-   drop.setAttribute("cx",x.toFixed(1));drop.setAttribute("cy",y.toFixed(1));
-   drop.setAttribute("rx",size.toFixed(1));drop.setAttribute("ry",(size*(.55+Math.random()*.35)).toFixed(1));
-   drop.setAttribute("fill","url(#oilDroplet)");drop.setAttribute("stroke","#ffd98a");drop.setAttribute("stroke-width",".7");drop.setAttribute("filter","url(#oilSpark)");
-   drop.setAttribute("opacity",".98");
-   drop.setAttribute("class","lube-drop");
-   drop.style.setProperty("--dx",dx.toFixed(1)+"px");drop.style.setProperty("--dy",dy.toFixed(1)+"px");
-   drop.addEventListener("animationend",()=>drop.remove(),{once:true});
-   spray.appendChild(drop);
-  }
-  while(spray.childElementCount>110)spray.firstElementChild.remove();
+ const outer=new THREE.Group();root.add(outer);
+ outer.add(makeRing(2.05,1.67,.42,steel,0,.055));
+ outer.add(makeRing(1.69,1.59,.32,darkSteel,.035,.025));
+ outer.add(makeRing(2.02,1.96,.12,polished,.235,.018));
+ outer.add(makeRing(2.02,1.96,.12,darkSteel,-.235,.018));
+ // Precision-ground raceway lips and concentric machining details.
+ [1.73,1.78,1.94,1.985].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.012,8,180),i%2?darkSteel:polished);t.position.z=.255;outer.add(t)});
+ const innerRotor=new THREE.Group();root.add(innerRotor);
+ innerRotor.add(makeRing(1.12,.66,.42,steel,.02,.055));
+ innerRotor.add(makeRing(1.15,1.105,.18,polished,.245,.018));
+ innerRotor.add(makeRing(1.15,1.105,.18,darkSteel,-.205,.018));
+ [0.72,.78,1.07].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.014,8,160),i===1?darkSteel:polished);t.position.z=.245;innerRotor.add(t)});
+ const rolling=new THREE.Group();root.add(rolling);
+ const cage=new THREE.Group();rolling.add(cage);
+ [1.39,1.48].forEach((r,i)=>{const tor=new THREE.Mesh(new THREE.TorusGeometry(r,.025,10,160),cageMat);tor.position.z=.02+(i*.12);cage.add(tor)});
+ const ballGeo=new THREE.SphereGeometry(.205,48,32);
+ const ballMat=new THREE.MeshPhysicalMaterial({color:0xd9e2e7,metalness:1,roughness:.12,envMapIntensity:2.1,clearcoat:1,clearcoatRoughness:.08});
+ const balls=[];
+ for(let i=0;i<10;i++){
+  const a=i*Math.PI*2/10;
+  const ball=new THREE.Mesh(ballGeo,ballMat);
+  ball.position.set(Math.cos(a)*1.435,Math.sin(a)*1.435,.01);
+  ball.castShadow=true;ball.receiveShadow=true;rolling.add(ball);balls.push(ball);
+ }
+ // Fine seal grooves and subtle engraved race markings.
+ for(let i=0;i<48;i++){
+  const a=i*Math.PI*2/48;
+  const mark=new THREE.Mesh(new THREE.BoxGeometry(.012,.065,.012),i%4===0?polished:darkSteel);
+  mark.position.set(Math.cos(a)*1.86,Math.sin(a)*1.86,.27);mark.rotation.z=a;outer.add(mark);
+ }
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(2.28,96),new THREE.ShadowMaterial({opacity:.25}));ground.position.z=-.42;ground.receiveShadow=true;scene.add(ground);
+ const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+ const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ let angle=0,speed=0.48,dragging=false,pointerId=null,lastPointer=0,lastTime=0,moved=0,lastX=0,lastY=0,lastFrame=0;
+ const baseSpeed=.48,maxSpeed=18;
+ const pointerAngle=e=>{const r=host.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
+ const norm=d=>((d+Math.PI*3)%(Math.PI*2))-Math.PI;
+ const oilDrops=[];
+ const addOil=()=>{
+  if(!spray||oilDrops.length>36)return;
+  const a=Math.random()*Math.PI*2,r=178+Math.random()*12;
+  const d=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  d.setAttribute("cx",(220+Math.cos(a)*r).toFixed(1));d.setAttribute("cy",(166+Math.sin(a)*r).toFixed(1));d.setAttribute("r",(2+Math.random()*2.5).toFixed(1));d.setAttribute("fill","url(#oilDroplet)");d.setAttribute("opacity",".9");
+  spray.appendChild(d);oilDrops.push({el:d,x:Math.cos(a),y:Math.sin(a),life:0});
  };
  const tick=now=>{
   const dt=Math.min(.04,(now-lastFrame)/1000||.016);lastFrame=now;
   angle+=speed*dt;
-  // The bearing keeps spinning even while a finger rests on it.
-  if(!dragging){
-   speed+=(baseSpeed-speed)*(1-Math.exp(-.32*dt));
-   if(speed<baseSpeed)speed=baseSpeed;
+  if(!dragging)speed+=(baseSpeed-speed)*(1-Math.exp(-.65*dt));
+  innerRotor.rotation.z=angle;
+  rolling.rotation.z=-angle*.43;
+  balls.forEach((ball,i)=>{ball.rotation.x+=speed*dt*2.1;ball.rotation.y+=speed*dt*1.35});
+  if(speed>4&&Math.random()<Math.min(.6,speed*.012))addOil();
+  for(let i=oilDrops.length-1;i>=0;i--){
+   const p=oilDrops[i];p.life+=dt;const dist=12+p.life*(95+speed*8);
+   p.el.setAttribute("cx",(220+p.x*(178+dist)).toFixed(1));p.el.setAttribute("cy",(166+p.y*(178+dist)).toFixed(1));p.el.setAttribute("opacity",Math.max(0,.9-p.life*1.25).toFixed(2));
+   if(p.life>.72){p.el.remove();oilDrops.splice(i,1)}
   }
-  paint();ejectDrop(now);
-  raf=requestAnimationFrame(tick);
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
  };
- const start=()=>{if(!raf){lastFrame=performance.now();raf=requestAnimationFrame(tick);}};
- svg.addEventListener("pointerdown",e=>{
-  if(e.pointerType==="mouse"&&e.button!==0)return;
-  dragging=true;pointerId=e.pointerId;moved=0;lastX=e.clientX;lastY=e.clientY;
-  lastPointerAngle=pointAngle(e);lastTime=performance.now();
-  visual.classList.add("is-dragging");
-  speed=Math.min(maxSpeed,Math.max(speed,baseSpeed)+75);
-  try{svg.setPointerCapture(e.pointerId)}catch(_){}
-  e.preventDefault();start();
- });
- svg.addEventListener("pointermove",e=>{
-  if(!dragging||e.pointerId!==pointerId)return;
-  const now=performance.now(),current=pointAngle(e),delta=normalize(current-lastPointerAngle);
-  const dt=Math.max(.008,(now-lastTime)/1000);
-  moved+=Math.hypot(e.clientX-lastX,e.clientY-lastY);
-  angle+=delta;
-  if(Math.abs(delta)>.05)speed=Math.max(baseSpeed,Math.min(maxSpeed,Math.abs(delta)/dt));
-  lastPointerAngle=current;lastTime=now;lastX=e.clientX;lastY=e.clientY;
-  paint();e.preventDefault();
- });
- const release=e=>{
-  if(!dragging||e.pointerId!==pointerId)return;
-  dragging=false;pointerId=null;visual.classList.remove("is-dragging");
-  if(moved<12)speed=Math.min(maxSpeed,speed+190); // a tap gives the bearing a playful spin
-  try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)}catch(_){}
- };
- svg.addEventListener("pointerup",release);
- svg.addEventListener("pointercancel",release);
- svg.addEventListener("lostpointercapture",()=>{if(dragging){dragging=false;pointerId=null;visual.classList.remove("is-dragging")}});
- svg.addEventListener("dragstart",e=>e.preventDefault());
- start();
-})();
+ host.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;pointerId=e.pointerId;moved=0;lastX=e.clientX;lastY=e.clientY;lastPointer=pointerAngle(e);lastTime=performance.now();visual.classList.add("is-dragging");speed=Math.min(maxSpeed,speed+1.6);try{host.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ host.addEventListener("pointermove",e=>{if(!dragging||e.pointerId!==pointerId)return;const now=performance.now(),p=pointerAngle(e),delta=norm(p-lastPointer),dt=Math.max(.008,(now-lastTime)/1000);moved+=Math.hypot(e.clientX-lastX,e.clientY-lastY);angle+=delta;speed=Math.max(baseSpeed,Math.min(maxSpeed,Math.abs(delta)/dt));lastPointer=p;lastTime=now;lastX=e.clientX;lastY=e.clientY;e.preventDefault()});
+ const release=e=>{if(!dragging||e.pointerId!==pointerId)return;dragging=false;pointerId=null;visual.classList.remove("is-dragging");if(moved<12)speed=Math.min(maxSpeed,speed+3.5);try{if(host.hasPointerCapture(e.pointerId))host.releasePointerCapture(e.pointerId)}catch(_){}};
+ host.addEventListener("pointerup",release);host.addEventListener("pointercancel",release);
+ host.addEventListener("lostpointercapture",()=>{dragging=false;pointerId=null;visual.classList.remove("is-dragging")});
+ host.addEventListener("dragstart",e=>e.preventDefault());
+ const start=()=>{if(!lastFrame)lastFrame=performance.now();requestAnimationFrame(tick)};start();
+ window.addEventListener("pagehide",()=>{ro.disconnect();renderer.dispose();pmrem.dispose()},{once:true});
+})(); 
 
 /* Keep the bearing inside its hero section so it scrolls naturally and never covers lower content. */
 
