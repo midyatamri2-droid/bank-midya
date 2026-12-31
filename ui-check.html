@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f12">
+<title>بررسی فنی نمایش دکمه‌ها | بانک میدیا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#0b0f12;color:#edf2f4;font:14px/2 system-ui,sans-serif}
+main{max-width:760px;margin:auto}
+h1{font-size:20px;margin:0 0 8px;color:#ffad75}
+p{color:#aab7bd}
+.status{padding:12px 14px;border:1px solid #53656e;border-radius:12px;background:#172127;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;direction:rtl}
+td,th{padding:9px 7px;border-bottom:1px solid #34434b;text-align:right;vertical-align:top}
+th{color:#ffb27e}
+code{direction:ltr;unicode-bidi:plaintext;color:#dce4e8;overflow-wrap:anywhere}
+small{color:#84949c}
+iframe{position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visibility:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>بررسی نمایش دکمه‌های بانک میدیا</h1>
+<p>این صفحه نسخهٔ واقعی سایت را در همین مرورگر بررسی می‌کند؛ نیازی به عکس یا ابزار فنی نیست.</p>
+<div class="status" id="status">در حال بررسی نسخهٔ سایت و رنگ واقعی CSS…</div>
+<table>
+<thead><tr><th>کنترل</th><th>رنگ پس‌زمینه</th><th>رنگ متن</th></tr></thead>
+<tbody id="results"><tr><td colspan="3">در انتظار بررسی…</td></tr></tbody>
+</table>
+<div class="status"><b>نسخهٔ ذخیره‌شده:</b> <code id="cache">در حال خواندن…</code><br><b>کنترل‌کنندهٔ آفلاین:</b> <code id="worker">در حال خواندن…</code></div>
+<p><small id="ua"></small></p>
+</main>
+<iframe id="site" title="Bank Midya style audit"></iframe>
+<script>
+(async()=>{
+ const status=document.getElementById("status");
+ const frame=document.getElementById("site");
+ const rows=document.getElementById("results");
+ const cache=document.getElementById("cache");
+ const worker=document.getElementById("worker");
+ const names=["سه حالت جستجو","#searchHub .search-modes > .mode","نوع قطعه","#searchHub .type-tabs > .type-tab","جستجوی ابعادی","#searchHub .buttons > #search","پاک کردن","#searchHub .buttons > #reset"];
+ document.getElementById("ua").textContent=navigator.userAgent;
+ frame.src="./?ui-audit="+Date.now();
+ try{
+  await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject;setTimeout(()=>reject(new Error("بارگذاری سایت بیش از حد طول کشید")),20000)});
+  const doc=frame.contentDocument;
+  if(!doc)throw new Error("دسترسی به صفحهٔ سایت ممکن نشد");
+  const groups=[
+   ["حالت‌های جستجو",[...doc.querySelectorAll("#searchHub .search-modes > .mode")]],
+   ["نوع قطعه",[...doc.querySelectorAll("#searchHub .type-tabs > .type-tab")]],
+   ["جستجوی ابعادی",[doc.querySelector("#searchHub #search")].filter(Boolean)],
+   ["پاک کردن",[doc.querySelector("#searchHub #reset")].filter(Boolean)]
+  ];
+  const all=[];
+  for(const [label,elements] of groups){
+   for(const el of elements){
+    const s=frame.contentWindow.getComputedStyle(el);
+    all.push({label,text:(el.innerText||"").trim().replace(/\\s+/g," ").slice(0,30),bg:s.backgroundColor,image:s.backgroundImage,color:s.color,appearance:s.webkitAppearance});
+   }
+  }
+  rows.innerHTML=all.map(x=>"<tr><td>"+x.label+"<br><small>"+x.text+"</small></td><td><code>"+x.bg+"</code><br><small>"+x.image+"</small></td><td><code>"+x.color+"</code></td></tr>").join("");
+  const bad=all.filter(x=>x.bg==="rgb(255, 255, 255)"||x.bg==="rgb(239, 239, 239)"||x.bg==="rgba(0, 0, 0, 0)");
+  status.textContent=bad.length?"در این مرورگر، "+bad.length+" کنترل رنگ پس‌زمینهٔ غیرمنتظره دارد.":"بررسی CSS موفق: "+all.length+" کنترل رنگ گرافیتی/مسی دارند.";
+  cache.textContent=(await frame.contentWindow.caches.keys()).join(" · ")||"کش آفلاین در دسترس نیست";
+  worker.textContent=frame.contentWindow.navigator.serviceWorker?.controller?.scriptURL||"صفحه در حال حاضر تحت کنترل سرویس‌ورکر نیست";
+ }catch(e){status.textContent="بررسی کامل نشد: "+e.message;cache.textContent="—";worker.textContent="—";}
+})();
+</script>
+</body>
+</html>

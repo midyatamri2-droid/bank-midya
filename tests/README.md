@@ -1,0 +1,1 @@
+Browser regression tests for Bank Midya. The CI audit checks computed button styles in a mobile-sized Chromium browser against both the local source and the published GitHub Pages URL.
