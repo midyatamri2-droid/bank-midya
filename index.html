@@ -2,8 +2,6 @@
 <html lang="fa" dir="rtl"><head>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
-<link rel="preload" href="./bearing-model.gltf?v=1" as="fetch" crossorigin>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><meta name="description" content="بانک میدیا؛ جستجوی ابعادی، کد فنی و نام قطعات خودرو."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بانک میدیا"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg"><title>بانک میدیا | جستجوی قطعات</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -124,7 +122,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 
 /* Signature hero — animated precision bearing */
 .hero-premium:after{display:none}
-.hero-premium{display:grid;grid-template-columns:1.03fr .97fr;grid-template-areas:"copy visual" "line line";align-items:center;gap:8px 28px;text-align:right;padding:54px 22px 20px;max-width:1120px;margin:0 auto 18px}
+.hero-premium{display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "line";align-items:center;gap:8px 28px;text-align:right;padding:54px 22px 20px;max-width:1120px;margin:0 auto 18px}
 .hero-copy{grid-area:copy;position:relative;z-index:2;padding:10px 0}
 .hero-premium .eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:2.2px;font-size:10px;color:#ff9855}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#ff7417;box-shadow:0 0 0 5px rgba(255,116,23,.12),0 0 16px #ff7417;display:inline-block}
@@ -159,7 +157,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .hero-bottomline{grid-area:line;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(210,222,228,.12);padding:17px 3px 0;margin-top:4px;color:#87969e;font-size:10px}
 #searchHub{scroll-margin-top:22px}
 @media(max-width:760px){
- .hero-premium{grid-template-columns:1fr;grid-template-areas:"visual" "copy" "line";gap:0;padding:24px 8px 17px;text-align:center}
+ .hero-premium{grid-template-columns:1fr;grid-template-areas:"copy" "line";gap:0;padding:24px 8px 17px;text-align:center}
  .hero-visual{min-height:270px;order:0}
  .bearing-hero-art{width:min(88%,350px)}
  .hero-copy{padding:0 4px}
@@ -448,16 +446,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
    <a class="hero-cta hero-cta-secondary" href="./subscription.html">خرید اشتراک <span>◇</span></a>
    <span class="hero-caption">ENGINEERED FOR PRECISION</span>
   </div>
- </div>
- <div class="hero-visual" aria-label="تصویر متحرک بلبرینگ">
-  <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-  <div class="visual-glow"></div>
-  
-  <div class="bearing-hero-art" id="bearing3DHost" role="img" aria-label="مدل سه‌بعدی فوتورئال بلبرینگ با چرخش مکانیکی ثابت">
-   <canvas id="bearing3DCanvas"></canvas>
-   <svg class="bearing-oil-overlay" viewBox="0 0 440 360" aria-hidden="true"><defs><radialGradient id="oilDroplet"><stop stop-color="#fff5c9"/><stop offset=".25" stop-color="#ffc34e"/><stop offset=".65" stop-color="#e78316"/><stop offset="1" stop-color="#713609"/></radialGradient></defs><g id="bearingLubeSpray"></g></svg>
-  </div>
- <div class="spin-hint" id="bearingSpinHint">برای تندتر چرخاندن، لمس کن و بکش</div>
  </div>
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
