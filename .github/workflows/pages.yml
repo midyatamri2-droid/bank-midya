@@ -50,6 +50,15 @@ jobs:
             rm -f o-ring-sizes.csv
             echo "::warning::O-ring catalog unavailable; deploying the built-in catalog."
           fi
+      - name: Download Forseal O-ring codes (optional)
+        continue-on-error: true
+        run: |
+          if curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "https://forsealtechnology.it/downloads/o-ring-as568-or.csv" -o forseal-o-ring-codes.csv; then
+            head -n 1 forseal-o-ring-codes.csv | grep -q "as568,or_code,inside_diameter_mm,cross_section_mm,outside_diameter_mm" || rm -f forseal-o-ring-codes.csv
+          else
+            rm -f forseal-o-ring-codes.csv
+            echo "::warning::Forseal O-ring codes unavailable; deploying the built-in catalog."
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
