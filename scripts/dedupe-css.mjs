@@ -1,11 +1,9 @@
 import fs from "node:fs";
 import postcss from "postcss";
 
-const file = "index.html";
-const html = fs.readFileSync(file, "utf8");
-const match = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
-if (!match) throw new Error("Embedded stylesheet not found");
-const root = postcss.parse(match[1], { from: file });
+const file = "styles.css";
+const css = fs.readFileSync(file, "utf8");
+const root = postcss.parse(css, { from: file });
 const groups = new Map();
 root.walkRules(rule => {
   const parent = rule.parent;
@@ -63,7 +61,6 @@ function mergeAdjacentRules(container) {
   for (const node of container.nodes) if (node.type === "atrule") mergeAdjacentRules(node);
 }
 mergeAdjacentRules(root);
-const updatedStyle = "<style>" + root.toString() + "</style>";
-const updatedHtml = html.replace(match[0], updatedStyle);
-if (updatedHtml !== html) fs.writeFileSync(file, updatedHtml);
-console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, mergedRules, beforeBytes: Buffer.byteLength(html), afterBytes: Buffer.byteLength(updatedHtml) }));
+const updatedCss = root.toString();
+if (updatedCss !== css) fs.writeFileSync(file, updatedCss);
+console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, mergedRules, beforeBytes: Buffer.byteLength(css), afterBytes: Buffer.byteLength(updatedCss) }));

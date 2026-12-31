@@ -3,9 +3,11 @@ import postcss from "postcss";
 
 const html = fs.readFileSync("index.html", "utf8");
 const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)];
-if (styles.length !== 1) throw new Error("Expected one embedded stylesheet, found " + styles.length);
-const css = styles[0][1];
-const root = postcss.parse(css, { from: "index.html" });
+const stylesheetLinks = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']([^"']+)/gi)];
+if (styles.length !== 0) throw new Error("Unexpected embedded stylesheet remains");
+if (!stylesheetLinks.some(x => x[1] === "./styles.css")) throw new Error("Dedicated stylesheet link missing");
+const css = fs.readFileSync("styles.css", "utf8");
+const root = postcss.parse(css, { from: "styles.css" });
 const rules = new Map();
 let ruleCount = 0, importantCount = 0, duplicateDeclarationCount = 0;
 root.walkRules(rule => {
@@ -37,6 +39,7 @@ const report = {
   cssBytes: Buffer.byteLength(css),
   cssLines: css.split("\n").length,
   styleBlocks: styles.length,
+  stylesheetLinks: stylesheetLinks.length,
   cssRules: ruleCount,
   uniqueSelectorContexts: rules.size,
   duplicateSelectors: duplicateSelectors.length,

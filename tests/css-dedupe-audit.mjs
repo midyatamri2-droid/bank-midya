@@ -1,10 +1,8 @@
 import fs from "node:fs";
 import postcss from "postcss";
 
-const html = fs.readFileSync("index.html", "utf8");
-const match = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
-if (!match) throw new Error("Embedded stylesheet not found");
-const root = postcss.parse(match[1], { from: "index.html" });
+const css = fs.readFileSync("styles.css", "utf8");
+const root = postcss.parse(css, { from: "styles.css" });
 const groups = new Map();
 root.walkRules(rule => {
   const parent = rule.parent;
