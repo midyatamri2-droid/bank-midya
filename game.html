@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101315"><meta name="description" content="بازی رکورد بانک میدیا؛ بازی کن، امتیاز بگیر و دوستانت را به چالش بکش.">
+<title>چالش رکورد | بانک میدیا</title><link rel="icon" href="./bankmidya-icon.svg"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1114;--panel:#151d21;--line:#2d3a40;--muted:#9aa8ae;--orange:#ff7417;--gold:#ffb36b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#29363d 0,transparent 45%),var(--bg);color:#f3f6f7;font-family:Vazirmatn,system-ui,sans-serif}
+button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(760px,100%);margin:auto;padding:16px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.brand img{width:42px;height:42px}.brand span span{color:var(--orange)}.back{font-size:12px;color:#c1cbd0;border:1px solid var(--line);padding:8px 12px;border-radius:11px}
+.intro{text-align:center;padding:12px 0 20px}.eyebrow{color:var(--orange);font-size:11px;font-weight:900;letter-spacing:2px}.intro h1{font-size:clamp(30px,7vw,48px);margin:8px 0 3px;line-height:1.4}.intro h1 em{font-style:normal;color:var(--orange)}.intro p{margin:5px auto;color:var(--muted);font-size:13px;line-height:2;max-width:480px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat,.panel{background:linear-gradient(145deg,#1b252a,#12191d);border:1px solid var(--line);border-radius:16px}.stat{padding:12px 8px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:21px;color:var(--gold);font-variant-numeric:tabular-nums}
+.panel{padding:16px;margin-top:12px}.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.game-top b{font-size:14px}.pill{font-size:10px;border:1px solid #ff74175c;color:#ffb27e;padding:5px 9px;border-radius:30px}
+.arena{height:245px;border-radius:15px;border:1px solid #34434b;background:radial-gradient(ellipse at center,#243139,#0b1013 72%);position:relative;overflow:hidden;display:grid;place-items:center;touch-action:manipulation}
+.track{width:min(82%,390px);height:18px;border-radius:30px;background:#34434b;position:relative;box-shadow:inset 0 2px 6px #0009}.target{position:absolute;left:43%;width:14%;height:100%;background:linear-gradient(90deg,#ff9b51,#ff7417);border-radius:30px;box-shadow:0 0 20px #ff741788}.marker{position:absolute;left:0;top:50%;width:13px;height:36px;border-radius:8px;background:#f4f7f8;transform:translate(-50%,-50%);box-shadow:0 0 14px #fff9}
+.arena-msg{position:absolute;top:25px;left:10px;right:10px;text-align:center;font-size:13px;color:#dbe2e5}.arena-sub{position:absolute;bottom:24px;color:#9eabb1;font-size:11px;text-align:center}
+.main-btn{display:block;width:100%;border:0;border-radius:13px;padding:14px 16px;margin-top:13px;background:linear-gradient(110deg,#ff9a4e,#ff7417);color:#17110c;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #ff74172a}.main-btn:disabled{opacity:.55;cursor:not-allowed}.secondary{border:1px solid var(--line);background:#ffffff08;color:#eaf0f2;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.result{text-align:center;min-height:28px;margin-top:10px;color:var(--gold);font-size:13px;font-weight:800}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head b{font-size:14px}.section-head small{font-size:10px;color:var(--muted)}
+.reward-list{display:grid;gap:9px;margin-top:13px}.reward{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #ffffff12;background:#ffffff05;padding:10px 12px;border-radius:12px}.reward span{font-size:12px}.reward b{font-size:12px;color:var(--gold);white-space:nowrap}
+.progress{height:8px;border-radius:20px;background:#303b40;overflow:hidden;margin:11px 0 7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#ff7417);border-radius:20px;transition:width .3s}
+.note{font-size:10px;color:#9aa8ae;line-height:1.9;margin:10px 2px 0}.invite-code{font-family:ui-monospace,monospace;direction:ltr;color:var(--gold);font-size:13px}footer{text-align:center;color:#718087;font-size:10px;margin-top:24px}
+@media(max-width:420px){.arena{height:215px}.stat b{font-size:18px}.wrap{padding-inline:11px}}
+</style></head><body><main class="wrap">
+<header><a class="brand" href="./index.html"><img src="./bankmidya-icon.svg" alt=""><span>BANK <span>MIDYA</span></span></a><a class="back" href="./index.html">بازگشت به بانک ←</a></header>
+<section class="intro"><div class="eyebrow">MIDYA QUICK CHALLENGE</div><h1>رکورد منو <em>می‌تونی بشکنی؟</em></h1><p>نشانگر را درست داخل محدوده نارنجی متوقف کن. هر ضربه دقیق امتیاز دارد؛ رکوردت را برای دوستت بفرست!</p></section>
+<section class="stats"><div class="stat"><small>امتیاز این دور</small><b id="roundScore">۰</b></div><div class="stat"><small>موجودی امتیاز</small><b id="points">۰</b></div><div class="stat"><small>بهترین رکورد</small><b id="best">۰</b></div></section>
+<section class="panel"><div class="game-top"><b>چالش واکنش سریع</b><span class="pill" id="roundLabel">۱۰ فرصت</span></div>
+<div class="arena" id="arena"><div class="arena-msg" id="arenaMsg">برای شروع آماده‌ای؟</div><div class="track"><div class="target"></div><div class="marker" id="marker"></div></div><div class="arena-sub" id="arenaSub">وقتی نشانگر به محدوده نارنجی رسید، لمس کن!</div></div>
+<button class="main-btn" id="playBtn">شروع بازی</button><div class="result" id="result" aria-live="polite">۱۰ ضربه فرصت داری رکورد بسازی.</div>
+<div class="actions"><button class="secondary" id="shareBtn">ارسال رکورد برای دوست</button><button class="secondary" id="copyBtn">کپی لینک دعوت</button></div></section>
+<section class="panel"><div class="section-head"><b>امتیازهایت را به تخفیف تبدیل کن</b><small>جایزه‌های اشتراک</small></div><div class="progress"><i id="rewardProgress"></i></div><div class="note" id="rewardHint">با بازی و دعوت دوستان امتیاز جمع کن.</div>
+<div class="reward-list"><div class="reward"><span>۵٪ تخفیف اشتراک</span><b>۵۰۰ امتیاز</b></div><div class="reward"><span>۱۰٪ تخفیف اشتراک</span><b>۱۰۰۰ امتیاز</b></div><div class="reward"><span>۱۵٪ تخفیف اشتراک</span><b>۱۵۰۰ امتیاز</b></div></div>
+<button class="main-btn" id="redeemBtn" style="margin-top:12px">بررسی جایزه قابل دریافت</button><p class="note">این نسخه، نمونه اولیه بازی است. امتیازها فعلاً روی همین مرورگر ذخیره می‌شوند و تخفیف تا زمان اتصال امن به حساب کاربری و فعال‌سازی اشتراک، قابل خرج‌کردن واقعی نیست.</p></section>
+<section class="panel"><div class="section-head"><b>دعوت اختصاصی تو</b><small>بازی را پخش کن، رکوردت را حفظ کن</small></div><p class="note">لینک اختصاصی‌ات را برای دوستان بفرست. پس از اتصال حساب‌ها به سرور، دعوت‌های واقعی تأیید می‌شوند و پاداش دعوت به امتیازها اضافه خواهد شد.</p><div class="reward" style="margin-top:10px"><span>کد دعوت تو</span><b class="invite-code" id="inviteCode">MIDYA</b></div></section>
+<footer>BANK MIDYA · بازی کن، رکورد بزن، بانک را کشف کن</footer></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='midyaArcadeV1';
+const base={points:0,best:0,lastDay:'',daily:0,playerId:''};
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(_){}
+const state={...base,...saved,round:0,hits:0,tries:0,running:false,pos:0,dir:1,raf:0,last:0};
+if(!state.playerId)state.playerId='M'+Math.random().toString(36).slice(2,8).toUpperCase();
+const fa=n=>Math.max(0,Math.floor(n)).toLocaleString('fa-IR');
+function save(){localStorage.setItem(key,JSON.stringify({points:state.points,best:state.best,lastDay:state.lastDay,daily:state.daily,playerId:state.playerId}));render()}
+function render(){$('roundScore').textContent=fa(state.round);$('points').textContent=fa(state.points);$('best').textContent=fa(state.best);$('inviteCode').textContent=state.playerId;const next=state.points>=1500?1500:state.points>=1000?1000:500;$('rewardProgress').style.width=Math.min(100,state.points/next*100)+'%';$('rewardHint').textContent=state.points>=1500?'جایزه ۱۵٪ در نسخه آزمایشی برایت باز شده است.':'تا جایزه بعدی '+fa(Math.max(0,next-state.points))+' امتیاز دیگر لازم داری.'}
+function finish(){state.running=false;cancelAnimationFrame(state.raf);$('playBtn').disabled=false;$('playBtn').textContent='بازی دوباره';if(state.round>state.best)state.best=state.round;$('arenaMsg').textContent='پایان چالش!';$('arenaSub').textContent=fa(state.hits)+' ضربه دقیق از '+fa(state.tries)+' فرصت';$('result').textContent=fa(state.round)+' امتیاز گرفتی؛ '+state.hits+' ضربه دقیق!';save()}
+function frame(t){if(!state.running)return;if(!state.last)state.last=t;const dt=Math.min(40,t-state.last);state.last=t;state.pos+=state.dir*dt*.105;if(state.pos>100){state.pos=100;state.dir=-1}if(state.pos<0){state.pos=0;state.dir=1}$('marker').style.left=state.pos+'%';state.raf=requestAnimationFrame(frame)}
+function start(){if(state.running)return;state.round=0;state.hits=0;state.tries=0;state.running=true;state.pos=0;state.dir=1;state.last=0;$('playBtn').disabled=true;$('playBtn').textContent='لمس کن تا متوقف شود';$('arenaMsg').textContent='تمرکز کن...';$('arenaSub').textContent='هرچه به مرکز نارنجی نزدیک‌تر، امتیاز بیشتر';$('result').textContent='شروع شد!';state.raf=requestAnimationFrame(frame)}
+function hit(){if(!state.running)return;const distance=Math.abs(state.pos-50),points=distance<5?20:distance<9?12:distance<15?6:0;state.tries++;if(points){state.hits++;state.round+=points;state.points+=points;$('result').textContent=distance<5?'عالی! ضربه دقیق +۲۰':'خوبه! امتیاز گرفتی +'+fa(points)}else{$('result').textContent='از محدوده خارج شدی؛ این یکی امتیاز نداشت.'}$('roundScore').textContent=fa(state.round);$('points').textContent=fa(state.points);if(state.tries>=10)finish()}
+$('playBtn').addEventListener('click',()=>state.running?hit():start());$('arena').addEventListener('click',()=>{if(state.running)hit()});
+function inviteUrl(){const u=new URL(location.href);u.searchParams.set('ref',state.playerId);return u.toString()}
+async function copy(value){try{await navigator.clipboard.writeText(value);$('result').textContent='لینک دعوت کپی شد؛ برای دوستت بفرست.'}catch(_){$('result').textContent='مرورگرت اجازه کپی نداد؛ آدرس صفحه را دستی کپی کن.'}}
+async function share(){const text='من در بازی بانک میدیا '+fa(state.best)+' امتیاز گرفتم! ببین می‌تونی رکوردم رو بشکنی؟',url=inviteUrl();if(navigator.share){try{await navigator.share({title:'چالش رکورد بانک میدیا',text,url})}catch(_){}}else{await copy(text+' '+url)}}
+$('shareBtn').addEventListener('click',share);$('copyBtn').addEventListener('click',()=>copy(inviteUrl()));
+$('redeemBtn').addEventListener('click',()=>{$('result').textContent=state.points>=500?'امتیازت به حد جایزه رسیده؛ فعال‌سازی تخفیف بعد از اتصال حساب انجام می‌شود.':'برای اولین تخفیف هنوز '+fa(500-state.points)+' امتیاز لازم داری.'});
+const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){state.lastDay=today;state.daily=0;state.points+=10;save();$('result').textContent='۱۰ امتیاز ورود روزانه گرفتی!'}
+const ref=new URLSearchParams(location.search).get('ref');if(ref&&ref!==state.playerId&&!sessionStorage.getItem('midyaRefSeen')){sessionStorage.setItem('midyaRefSeen','1');$('arenaMsg').textContent='به چالش دوستت خوش آمدی!'}
+render();
+})();
+</script></body></html>
