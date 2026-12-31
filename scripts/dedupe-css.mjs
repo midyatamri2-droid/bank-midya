@@ -63,7 +63,6 @@ function mergeAdjacentRules(container) {
   for (const node of container.nodes) if (node.type === "atrule") mergeAdjacentRules(node);
 }
 mergeAdjacentRules(root);
-const updatedStyle = "<style>" + root.toString() + "</style>";
-const updatedHtml = html.replace(match[0], updatedStyle);
-if (updatedHtml !== html) fs.writeFileSync(file, updatedHtml);
-console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, mergedRules, beforeBytes: Buffer.byteLength(html), afterBytes: Buffer.byteLength(updatedHtml) }));
+const updatedCss = root.toString();
+if (updatedCss !== css) fs.writeFileSync(file, updatedCss);
+console.log("BANK_MIDYA_CSS_DEDUPE", JSON.stringify({ removedDeclarations: removed, removedImportantDeclarations: removedImportant, removedBytes, mergedRules, beforeBytes: Buffer.byteLength(css), afterBytes: Buffer.byteLength(updatedCss) }));
