@@ -3,7 +3,7 @@ import postcss from "postcss";
 
 const file = "index.html";
 const html = fs.readFileSync(file, "utf8");
-const match = html.match(/<style[^>]*>([\\s\\S]*?)<\\/style>/i);
+const match = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
 if (!match) throw new Error("Embedded stylesheet not found");
 const root = postcss.parse(match[1], { from: file });
 const groups = new Map();
