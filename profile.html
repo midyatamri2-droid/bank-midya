@@ -1,101 +1,49 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101315">
-<meta name="description" content="پروفایل کاربری بانک میدیا">
-<link rel="icon" type="image/svg+xml" href="./bankmidya-icon.svg">
-<link rel="stylesheet" href="./styles.css?v=20270113">
-<title>پروفایل کاربری | بانک میدیا</title>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315"><link rel="icon" href="./bankmidya-icon.svg"><link rel="stylesheet" href="./styles.css?v=20270113"><title>حساب اختصاصی | بانک میدیا</title>
 <style>
-.profile-page{width:min(100% - 28px,760px);margin:0 auto;padding:24px 0 48px}
-.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.profile-brand{display:flex;align-items:center;gap:10px;color:#f2f5f6;text-decoration:none;font-weight:900}
-.profile-brand img{width:42px;height:42px;object-fit:contain}
-.profile-back{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid #52616a;border-radius:10px;color:#eaf0f2;text-decoration:none;font-size:12px;font-weight:800;background:linear-gradient(145deg,#303e46,#172127)}
-.profile-card{padding:clamp(18px,4vw,30px);border:1px solid #46545b;border-radius:18px;background:linear-gradient(145deg,#202b31,#10171b);box-shadow:0 18px 48px #0008}
-.profile-eyebrow{color:#ff9a55;font-size:10px;font-weight:900;letter-spacing:1px}
-.profile-card h1{margin:7px 0 4px;color:#f7f9fa;font-size:clamp(22px,5vw,30px)}
-.profile-subtitle{margin:0 0 22px;color:#9eabb2;font-size:12px;line-height:2}
-.profile-user{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08}
-.profile-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#ffc184,#ed6410);color:#171b1e;font-size:23px;font-weight:900}
-.profile-user small{display:block;color:#9eabb2;font-size:10px;margin-bottom:4px}
-.profile-user strong{color:#ffb47e;font-size:15px}
-.profile-section-title{margin:24px 0 11px;color:#f0f4f6;font-size:14px;font-weight:900}
-.profile-subscription{display:grid;gap:10px;padding:15px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08}
-.profile-subscription>b{color:#ffad75;font-size:13px}
-.profile-subscription>div{display:flex;justify-content:space-between;gap:12px;color:#aab6bc;font-size:12px}
-.profile-subscription>div strong{color:#f4f7f8}
-.profile-subscription>small{color:#89969c;font-size:10px;line-height:1.9}
-.profile-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-.profile-actions button,.profile-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 17px;border-radius:10px;font:800 12px Vazirmatn,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.profile-edit{border:1px solid #ffb071;background:linear-gradient(120deg,#ffc184,#ff8a36 55%,#ed6410);color:#171b1e}
-.profile-subscribe{border:1px solid #52616a;background:linear-gradient(145deg,#303e46,#172127);color:#eef3f5}
-.profile-logout{border:1px solid #7c4b40;background:#33211f;color:#ffb8a6}
-.profile-foot{margin-top:20px;color:#849198;font-size:10px;line-height:1.9}
-@media(max-width:480px){.profile-page{width:calc(100% - 22px);padding-top:14px}.profile-top{margin-bottom:15px}.profile-brand img{width:36px;height:36px}.profile-back{min-height:36px;padding:7px 10px;font-size:10px}.profile-actions>*{flex:1 1 100%}}
-</style>
-</head>
-<body>
-<main class="profile-page">
- <header class="profile-top">
-  <a class="profile-brand" href="./index.html"><img src="./bankmidya-icon.svg" alt=""><span>BANK <span style="color:#ff6a00">MIDYA</span></span></a>
-  <a class="profile-back" href="./index.html">← بازگشت به بانک</a>
- </header>
- <section class="profile-card">
-  <span class="profile-eyebrow">BANK MIDYA / ACCOUNT</span>
-  <h1>پروفایل کاربری</h1>
-  <p class="profile-subtitle" id="profileGreeting">مدیریت اطلاعات حساب کاربری شما</p>
-  <div class="profile-user">
-   <div class="profile-avatar" aria-hidden="true">م</div>
-   <div><small>نام کاربر</small><strong id="profileName">در حال بارگذاری…</strong></div>
-  </div>
-  <h2 class="profile-section-title">اطلاعات اشتراک</h2>
-  <div class="profile-subscription">
-   <b>وضعیت اشتراک</b>
-   <div><span>نوع اشتراک</span><strong>رایگان</strong></div>
-   <div><span>تاریخ خرید</span><strong>ثبت نشده</strong></div>
-   <div><span>تاریخ پایان</span><strong>—</strong></div>
-   <small>هنوز اشتراک پولی یا پرداختی در این حساب محلی ثبت نشده است.</small>
-  </div>
-  <div class="profile-actions">
-   <button class="profile-edit" id="profileEditName" type="button">ویرایش نام</button>
-   <a class="profile-subscribe" href="./subscription.html">مشاهده و خرید اشتراک</a>
-   <button class="profile-logout" id="profileLogout" type="button">خروج از حساب</button>
-  </div>
-  <p class="profile-foot">اطلاعات ورود این نسخه روی همین دستگاه ذخیره می‌شود و هنوز حساب کاربری آنلاین و همگام‌سازی بین دستگاه‌ها فعال نیست.</p>
- </section>
-</main>
-<script>
-(()=>{
- const key="bankMidyaVisitor";
- const nameEl=document.getElementById("profileName");
- const greeting=document.getElementById("profileGreeting");
- const read=()=>{
-  try{return JSON.parse(localStorage.getItem(key)||"null");}catch(_){return null;}
- };
- const saved=read();
- if(!saved||!saved.name){window.location.replace("./index.html");return;}
- const render=name=>{
-  nameEl.textContent=name;
-  greeting.textContent="خوش آمدید، "+name+"؛ این صفحه پروفایل شماست.";
- };
- render(saved.name);
- document.getElementById("profileEditName").addEventListener("click",()=>{
-  const current=read()||saved;
-  const next=window.prompt("نام جدید خود را وارد کنید:",current.name||"");
-  if(next===null)return;
-  const name=next.trim();
-  if(name.length<2){window.alert("نام باید حداقل دو حرف داشته باشد.");return;}
-  try{localStorage.setItem(key,JSON.stringify({name}));}catch(_){}
-  render(name);
- });
- document.getElementById("profileLogout").addEventListener("click",()=>{
-  try{localStorage.removeItem(key);}catch(_){}
-  window.location.href="./index.html";
- });
-})();
-</script>
-</body>
-</html>
+body{background:#0b1013;color:#eef3f5}.account-wrap{width:min(100% - 24px,980px);margin:auto;padding:18px 0 55px}.head{display:flex;justify-content:space-between;margin-bottom:18px}.head a{color:#ffb071;text-decoration:none;font-size:12px}.hero,.section{padding:18px;border:1px solid #46545b;border-radius:17px;background:linear-gradient(145deg,#202b31,#10171b);margin-bottom:14px}.eyebrow{color:#ff9a55;font-size:10px;font-weight:900;letter-spacing:1px}.muted{color:#9eabb2;font-size:11px;line-height:1.9}.vcard{max-width:520px;margin:20px auto;padding:20px;border:1px solid #ffffff40;border-radius:18px;background:radial-gradient(circle at 85% 5%,#ff8b3655,transparent 38%),linear-gradient(125deg,#303a40,#101518 60%,#3a2519);box-shadow:0 18px 42px #0008}.vtop,.vbottom{display:flex;justify-content:space-between;align-items:center;gap:10px}.chip{width:37px;height:27px;border-radius:6px;background:linear-gradient(135deg,#e6d1a0,#8b7652)}.number{margin:24px 0 17px;font:700 18px ui-monospace,monospace;direction:ltr;text-align:left;letter-spacing:2px}.vbottom small{display:block;color:#b9c4c9;font-size:10px}.vbottom strong{color:#ffb071}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat,.field{padding:12px;border:1px solid #ffffff18;border-radius:11px;background:#ffffff08}.stat small,.field small{display:block;color:#94a1a8;font-size:10px}.stat b{display:block;color:#ffb071;font-size:20px;margin-top:5px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.field b{display:block;font-size:12px;margin-top:5px;overflow-wrap:anywhere}.actions,.member-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions a,.actions button,.member-actions button,.admin-form button{padding:10px 14px;border-radius:9px;border:1px solid #52616a;background:#253239;color:#fff;text-decoration:none;font:800 11px Vazirmatn,system-ui;cursor:pointer}.primary{background:linear-gradient(120deg,#ffc184,#ff8a36 55%,#ed6410)!important;color:#171b1e!important;border-color:#ffb071!important}.danger{background:#33211f!important;color:#ffb8a6!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:460px;font-size:11px}td,th{padding:9px;text-align:right;border-bottom:1px solid #ffffff18}th{color:#ffb071}.positive{color:#77d9a4}.negative{color:#ff9b85}.admin{display:none}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admin-form input{width:100%;padding:10px;border:1px solid #46545b;border-radius:8px;background:#10171b;color:#fff;font:12px Vazirmatn,system-ui}.wide{grid-column:1/-1}.member{margin-top:9px;padding:12px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08}.member strong{color:#ffb071}.msg{font-size:11px;color:#ffb071;margin-top:8px;min-height:18px}@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.grid,.admin-form{grid-template-columns:1fr}.number{font-size:15px}.hero,.section{padding:13px}}
+</style></head><body><main class="account-wrap">
+<header class="head"><b>BANK <span style="color:#ff6a00">MIDYA</span></b><a href="./index.html">← بازگشت به بانک</a></header>
+<section class="hero"><div class="eyebrow">BANK MIDYA / MEMBER ACCOUNT</div><h1 style="font-size:23px;margin:8px 0 3px">حساب اختصاصی شما</h1><p class="muted" id="hello">در حال دریافت اطلاعات حساب…</p>
+<div class="vcard"><div class="vtop"><b>BANK <span style="color:#ff8a36">MIDYA</span></b><span class="chip"></span></div><div class="number" id="cardNumber">•••• •••• ••••</div><div class="vbottom"><div><b id="cardName">عضو بانک میدیا</b><small id="issued">MEMBER SINCE —</small></div><div style="text-align:left"><small>موجودی MID</small><strong id="balance">0 MID</strong></div></div></div>
+<div class="stats"><div class="stat"><small>روز از عضویت</small><b id="memberDays">—</b></div><div class="stat"><small>روزهای فعال</small><b id="activeDays">—</b></div><div class="stat"><small>تعداد جستجوها</small><b id="searchCount">—</b></div><div class="stat"><small>تراکنش MID</small><b id="txCount">—</b></div></div>
+<div class="actions"><a class="primary" href="./subscription.html">خرید / تمدید اشتراک</a><a href="./shop.html">فروشگاه</a><button id="logout" class="danger">خروج از حساب</button></div></section>
+<section class="section"><h2>اطلاعات عضو</h2><div class="grid">
+<div class="field"><small>نام</small><b id="name">—</b></div><div class="field"><small>کد کارت عضویت</small><b id="card">—</b></div><div class="field"><small>تلفن</small><b id="phone">ثبت نشده</b></div><div class="field"><small>آدرس</small><b id="address">ثبت نشده</b></div><div class="field"><small>تاریخ صدور</small><b id="issuedDate">—</b></div><div class="field"><small>تاریخ انقضا</small><b id="expiry">بدون انقضا</b></div><div class="field"><small>آخرین فعالیت</small><b id="lastSeen">—</b></div><div class="field"><small>وضعیت حساب</small><b id="status">فعال</b></div></div></section>
+<section class="section"><h2>دفتر تراکنش‌های کیف پول MID</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>شرح</th><th>مقدار</th><th>نوع</th></tr></thead><tbody id="transactions"></tbody></table></div></section>
+<section class="section"><h2>سوابق خرید اشتراک و فروشگاه</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>شرح</th><th>مبلغ تومان</th><th>وضعیت</th></tr></thead><tbody id="purchases"></tbody></table></div></section>
+<section class="section"><h2>روزنگار استفاده از بانک</h2><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>ورود</th><th>جستجو</th><th>آخرین فعالیت</th></tr></thead><tbody id="activity"></tbody></table></div></section>
+<section class="section admin" id="admin"><div class="eyebrow">ADMIN CONTROL CENTER</div><h2>پنل مدیریت اعضا</h2><p class="muted">ساخت کارت، ثبت مشخصات، مدیریت اعتبار و ثبت سوابق خرید.</p>
+<form class="admin-form" id="createMember"><input name="card_number" placeholder="کد کارت مانند MIDYA-1001" required maxlength="24"><input name="full_name" placeholder="نام و نام خانوادگی" required><input name="password" type="password" placeholder="رمز اولیه حداقل ۸ کاراکتر" minlength="8" required><input name="phone" placeholder="شماره تلفن"><input class="wide" name="address" placeholder="آدرس عضو"><label class="wide muted">تاریخ انقضا (اختیاری)<input name="expires_at" type="date"></label><button class="primary wide">ایجاد حساب عضو</button></form><div class="msg" id="adminMessage"></div><h3>فهرست اعضا</h3><div id="membersList">در حال بارگذاری…</div></section>
+<p class="muted" style="text-align:center">این کارت، کارت عضویت داخلی بانک میدیاست؛ کارت پرداخت بانکی یا ابزار برداشت وجه نیست.</p></main>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb=createClient("https://dsfnezrqxkboqnulkhyf.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzZm5lenJxeGtib3FudWxraHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MzU3MjQsImV4cCI6MjExNDExMTcyNH0.hoP0p4vVujrFpRRAl9HgPK4iWwF0Dt_KfbalgrkrvSU",{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),date=s=>s?new Date(s).toLocaleDateString("fa-IR"):"—",time=s=>s?new Date(s).toLocaleString("fa-IR"):"—";
+const {data:{session}}=await sb.auth.getSession();if(!session){location.replace("./index.html");throw Error("login required");}
+const {data:p,error}=await sb.from("member_profiles").select("*").eq("id",session.user.id).single();if(error||!p||p.status!=="active"){await sb.auth.signOut();location.replace("./index.html");throw Error("inactive");}
+const [wr,tr,ar,pr]=await Promise.all([sb.from("mid_wallets").select("balance_mid").eq("user_id",p.id).single(),sb.from("mid_transactions").select("*").eq("user_id",p.id).order("created_at",{ascending:false}).limit(50),sb.from("member_activity_daily").select("*").eq("user_id",p.id).order("activity_date",{ascending:false}).limit(90),sb.from("member_purchases").select("*").eq("user_id",p.id).order("created_at",{ascending:false}).limit(50)]);
+const wallet=wr.data,tx=tr.data||[],act=ar.data||[],buys=pr.data||[];
+$("hello").textContent="خوش آمدی، "+p.full_name+"؛ اینجا وضعیت عضویت و اعتبار توست.";
+$("cardNumber").textContent=p.card_number;$("card").textContent=p.card_number;$("cardName").textContent=p.full_name;$("name").textContent=p.full_name;$("balance").textContent=Number(wallet?.balance_mid||0).toLocaleString("en-US")+" MID";
+$("issued").textContent="MEMBER SINCE "+date(p.issued_at);$("issuedDate").textContent=date(p.issued_at);$("expiry").textContent=p.expires_at?date(p.expires_at):"بدون انقضا";$("phone").textContent=p.phone||"ثبت نشده";$("address").textContent=p.address||"ثبت نشده";$("lastSeen").textContent=time(p.last_seen_at);$("status").textContent=p.status==="active"?"فعال":"مسدود";
+$("memberDays").textContent=(Math.max(1,Math.floor((Date.now()-new Date(p.issued_at).getTime())/86400000)+1)).toLocaleString("fa-IR");$("activeDays").textContent=act.length.toLocaleString("fa-IR");$("searchCount").textContent=act.reduce((n,a)=>n+Number(a.search_count||0),0).toLocaleString("fa-IR");$("txCount").textContent=tx.length.toLocaleString("fa-IR");
+$("transactions").innerHTML=tx.length?tx.map(t=>'<tr><td>'+time(t.created_at)+'</td><td>'+esc(t.description)+'</td><td class="'+(t.amount_mid>0?"positive":"negative")+'">'+(t.amount_mid>0?"+":"")+Number(t.amount_mid).toLocaleString("fa-IR")+' MID</td><td>'+esc(t.transaction_type)+'</td></tr>').join(""):'<tr><td colspan="4">هنوز تراکنشی ثبت نشده است.</td></tr>';
+const labels={subscription:"اشتراک",store:"فروشگاه",pending:"در انتظار",paid:"پرداخت‌شده",processing:"در حال انجام",completed:"تکمیل‌شده",cancelled:"لغوشده",refunded:"بازپرداخت"};
+$("purchases").innerHTML=buys.length?buys.map(b=>'<tr><td>'+date(b.created_at)+'</td><td>'+labels[b.purchase_type]+'</td><td>'+esc(b.item_name)+'</td><td>'+Number(b.amount_toman).toLocaleString("fa-IR")+'</td><td>'+labels[b.status]+'</td></tr>').join(""):'<tr><td colspan="5">هنوز خریدی ثبت نشده است.</td></tr>';
+$("activity").innerHTML=act.length?act.map(a=>'<tr><td>'+date(a.activity_date)+'</td><td>'+a.visit_count+'</td><td>'+a.search_count+'</td><td>'+time(a.last_activity_at)+'</td></tr>').join(""):'<tr><td colspan="4">هنوز فعالیتی ثبت نشده است.</td></tr>';
+$("logout").onclick=async()=>{await sb.auth.signOut();location.href="./index.html";};
+if(p.role==="admin"){
+ $("admin").style.display="block";
+ async function loadMembers(){
+  const {data:members,error}=await sb.from("member_profiles").select("*").order("created_at",{ascending:false});if(error){$("membersList").textContent=error.message;return;}
+  const {data:ws}=await sb.from("mid_wallets").select("user_id,balance_mid");const balances=new Map((ws||[]).map(x=>[x.user_id,x.balance_mid]));
+  $("membersList").innerHTML=(members||[]).map(m=>'<div class="member"><b>'+esc(m.full_name)+'</b> · <strong>'+esc(m.card_number)+'</strong><div class="muted">تلفن '+esc(m.phone||"—")+' · '+Number(balances.get(m.id)||0).toLocaleString("fa-IR")+' MID · '+m.status+'</div><div class="member-actions"><button data-credit="'+m.id+'">افزایش MID</button><button data-debit="'+m.id+'">کاهش MID</button><button data-edit="'+m.id+'">ویرایش اطلاعات</button><button data-purchase="'+m.id+'">ثبت خرید</button><button data-state="'+m.id+'">'+(m.status==="active"?"مسدود":"فعال‌سازی")+'</button></div></div>').join("")||"هنوز عضوی ثبت نشده است.";
+  $("membersList").querySelectorAll("[data-credit],[data-debit]").forEach(b=>b.onclick=async()=>{const n=Number(prompt("مقدار MID:","10"));if(!Number.isSafeInteger(n)||n<=0)return;const id=b.dataset.credit||b.dataset.debit,plus=b.hasAttribute("data-credit"),desc=prompt("شرح تراکنش:",plus?"شارژ توسط مدیریت":"کسر اعتبار");if(desc===null)return;const {error}=await sb.rpc("admin_adjust_mid",{p_user_id:id,p_amount:plus?n:-n,p_description:desc,p_type:"adjustment"});$("adminMessage").textContent=error?.message||"تراکنش ثبت شد.";await loadMembers();});
+  $("membersList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=async()=>{const m=members.find(x=>x.id===b.dataset.edit),phone=prompt("تلفن:",m.phone||"");if(phone===null)return;const address=prompt("آدرس:",m.address||"");if(address===null)return;const expiry=prompt("انقضا YYYY-MM-DD (خالی=بدون انقضا):",m.expires_at||"");if(expiry===null)return;const {error}=await sb.rpc("admin_update_member",{p_user_id:m.id,p_full_name:m.full_name,p_phone:phone,p_address:address,p_expires_at:expiry||null,p_status:m.status});$("adminMessage").textContent=error?.message||"اطلاعات ذخیره شد.";await loadMembers();});
+  $("membersList").querySelectorAll("[data-purchase]").forEach(b=>b.onclick=async()=>{const type=prompt("subscription یا store؟","subscription");if(!["subscription","store"].includes(type))return;const item=prompt("شرح خرید:");if(!item)return;const amount=Number(prompt("مبلغ تومان:","0"))||0;const status=prompt("pending / paid / processing / completed / cancelled / refunded","paid");if(!["pending","paid","processing","completed","cancelled","refunded"].includes(status))return;const {error}=await sb.rpc("admin_record_purchase",{p_user_id:b.dataset.purchase,p_purchase_type:type,p_item_name:item,p_amount_toman:amount,p_status:status,p_reference_code:null});$("adminMessage").textContent=error?.message||"خرید ثبت شد.";});
+  $("membersList").querySelectorAll("[data-state]").forEach(b=>b.onclick=async()=>{const m=members.find(x=>x.id===b.dataset.state),{error}=await sb.rpc("admin_update_member",{p_user_id:m.id,p_full_name:m.full_name,p_phone:m.phone,p_address:m.address,p_expires_at:m.expires_at,p_status:m.status==="active"?"suspended":"active"});$("adminMessage").textContent=error?.message||"وضعیت تغییر کرد.";await loadMembers();});
+ }
+ $("createMember").onsubmit=async e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries());$("adminMessage").textContent="در حال ساخت حساب…";const {data,error}=await sb.functions.invoke("bank-midya-admin",{body:{action:"create_member",...values}});if(error||data?.error){$("adminMessage").textContent=data?.error||error.message;return;}$("adminMessage").textContent="حساب ساخته شد؛ کد کارت: "+data.card_number+" · رمز را امن به عضو بده.";e.currentTarget.reset();await loadMembers();};
+ await loadMembers();
+}
+</script></body></html>
