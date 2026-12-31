@@ -69,6 +69,58 @@ jobs:
           head -n 1 cuscinetti-altri.csv | grep -q "sigla,sigla_alternativa,tipo,d_mm,D_mm,B_mm" || rm -f cuscinetti-altri.csv
           curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 -fL "$BASE/paraolio.csv" -o paraolio.csv
           head -n 1 paraolio.csv | grep -q "d1_mm,misure_d2xb" || rm -f paraolio.csv
+      - name: Validate page scripts and HTML anchors
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess, tempfile
+
+          class AuditParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.anchors = []
+                  self.scripts = []
+                  self._script = False
+                  self._buffer = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                  if tag == "a" and (attrs.get("href") or "").startswith("#"):
+                      self.anchors.append(attrs["href"][1:])
+                  if tag == "script":
+                      self._script = True
+                      self._buffer = []
+              def handle_data(self, data):
+                  if self._script:
+                      self._buffer.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self._script:
+                      self.scripts.append("".join(self._buffer))
+                      self._script = False
+                      self._buffer = []
+
+          for page in ("index.html", "shop.html", "subscription.html"):
+              parser = AuditParser()
+              parser.feed(Path(page).read_text(encoding="utf-8"))
+              duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+              broken = sorted(set(parser.anchors) - set(parser.ids))
+              if duplicates:
+                  raise SystemExit(f"{page}: duplicate IDs: {duplicates}")
+              if broken:
+                  raise SystemExit(f"{page}: broken in-page anchors: {broken}")
+              for number, script in enumerate(parser.scripts):
+                  if not script.strip():
+                      continue
+                  with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as file:
+                      file.write(script)
+                      file.flush()
+                      subprocess.run(["node", "--check", file.name], check=True)
+              print(f"Validated {page}: {len(parser.ids)} IDs, {len(parser.scripts)} script blocks")
+          subprocess.run(["node", "--check", "ai-config.js"], check=True)
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
