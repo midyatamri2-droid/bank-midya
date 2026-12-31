@@ -1,0 +1,99 @@
+name: Bank Midya independent catalog motors
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (true) or import candidates as pending (false)"
+        required: true
+        type: boolean
+        default: true
+      max_records:
+        description: "Maximum records per source"
+        required: true
+        type: number
+        default: 5000
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bank-midya-catalog-motors
+  cancel-in-progress: false
+
+jobs:
+  bearing-my-bearing-standards:
+    name: "Motor 1 · Standard bearing dimensions"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract and validate open bearing dataset
+        env:
+          INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_RECORDS: ${{ inputs.max_records }}
+        run: |
+          set -euo pipefail
+          test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
+            -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
+            -H "Content-Type: application/json" -H "x-ingest-token: $INGEST_TOKEN" \
+            --data "$(printf '{"source":"mybearings-standard-sizes","dry_run":%s,"max_records":%s}' "$DRY_RUN" "$MAX_RECORDS")" \
+            | tee motor-report.json
+          cat motor-report.json
+
+  bearing-open-handbook:
+    name: "Motor 2 · MIT bearing tables"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract and validate open bearing datasets
+        env:
+          INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_RECORDS: ${{ inputs.max_records }}
+        run: |
+          set -euo pipefail
+          test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
+            -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
+            -H "Content-Type: application/json" -H "x-ingest-token: $INGEST_TOKEN" \
+            --data "$(printf '{"source":"mechanical-handbook-ai-bearing-data","dry_run":%s,"max_records":%s}' "$DRY_RUN" "$MAX_RECORDS")" \
+            | tee motor-report.json
+          cat motor-report.json
+
+  oil-seal-open-dataset:
+    name: "Motor 3 · Rotary oil-seal dimensions"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract and validate open oil-seal dataset
+        env:
+          INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_RECORDS: ${{ inputs.max_records }}
+        run: |
+          set -euo pipefail
+          test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
+            -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
+            -H "Content-Type: application/json" -H "x-ingest-token: $INGEST_TOKEN" \
+            --data "$(printf '{"source":"huafluoroseal-rotary-oil-seal-sizes","dry_run":%s,"max_records":%s}' "$DRY_RUN" "$MAX_RECORDS")" \
+            | tee motor-report.json
+          cat motor-report.json
+
+  oil-seal-mit-handbook:
+    name: "Motor 4 · MIT oil-seal tables"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract and validate open MIT oil-seal dataset
+        env:
+          INGEST_TOKEN: ${{ secrets.CATALOG_INGEST_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX_RECORDS: ${{ inputs.max_records }}
+        run: |
+          set -euo pipefail
+          test -n "$INGEST_TOKEN" || { echo "::error::Add CATALOG_INGEST_TOKEN to GitHub Actions secrets."; exit 1; }
+          curl --retry 3 --retry-all-errors --connect-timeout 15 --max-time 120 -fsS \
+            -X POST "https://dsfnezrqxkboqnulkhyf.supabase.co/functions/v1/catalog-ingest" \
+            -H "Content-Type: application/json" -H "x-ingest-token: $INGEST_TOKEN" \
+            --data "$(printf '{"source":"mechanical-handbook-ai-paraolio","dry_run":%s,"max_records":%s}' "$DRY_RUN" "$MAX_RECORDS")" \
+            | tee motor-report.json
+          cat motor-report.json
