@@ -63,6 +63,31 @@ if (required.length !== 2 || required.some(x => x.backgroundImage === "none")) {
 if (errors.length) throw new Error("Browser JavaScript errors: " + errors.join(" | "));
 const whitePixels = samples.filter(x => x.pixel[0] > 245 && x.pixel[1] > 245 && x.pixel[2] > 245);
 if (whitePixels.length) throw new Error("Rendered white button pixels detected: " + JSON.stringify(whitePixels));
+const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+if (mobileOverflow > 1) throw new Error("Mobile horizontal overflow: " + mobileOverflow);
+await page.locator('#searchHub .mode[data-mode="code"]').click();
+if (!await page.locator("#codePanel").evaluate(el => el.classList.contains("active"))) throw new Error("Code search mode did not open");
+await page.locator('#searchHub .mode[data-mode="part"]').click();
+if (!await page.locator("#partPanel").evaluate(el => el.classList.contains("active"))) throw new Error("Part search mode did not open");
+await page.locator('#searchHub .mode[data-mode="dimension"]').click();
+if (!await page.locator("#dimensionPanel").evaluate(el => el.classList.contains("active"))) throw new Error("Dimension search mode did not reopen");
+await page.locator('.type-tab[data-kind="بلبرینگ"]').click();
+if (!await page.locator('.type-tab[data-kind="بلبرینگ"]').evaluate(el => el.classList.contains("active"))) throw new Error("Bearing type tab did not activate");
+await page.locator("#reset").click();
+const cleared = await page.evaluate(() => ["d","D","b"].every(id => document.getElementById(id).value === ""));
+if (!cleared) throw new Error("Dimensional reset did not clear all inputs");
+await page.locator("#menuToggle").click();
+if (!await page.locator("#mainMenu").evaluate(el => el.classList.contains("open"))) throw new Error("Main menu did not open");
+await page.locator("#menuToggle").click();
+await page.locator("#vehicleToggle").click();
+if (!await page.locator("#vehiclePanel").evaluate(el => el.classList.contains("open"))) throw new Error("Vehicle catalog did not open");
+await page.locator("#vehicleToggle").click();
+await page.setViewportSize({ width: 1440, height: 900 });
+const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+if (desktopOverflow > 1) throw new Error("Desktop horizontal overflow: " + desktopOverflow);
+await page.setViewportSize({ width: 390, height: 844 });
+console.log("BANK_MIDYA_INTERACTION_AUDIT", JSON.stringify({ mobileOverflow, desktopOverflow, modes: "passed", typeTabs: "passed", reset: "passed", menu: "passed", vehicleCatalog: "passed" }));
+
 const diagnostic = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const diagnosticResponse = await diagnostic.goto(baseUrl + "/ui-check.html", { waitUntil: "domcontentloaded" });
 if (diagnosticResponse?.ok()) {
