@@ -34,7 +34,7 @@
 <section class="trust"><div><b>مشخصات فنی محصول</b><small>کد، ابعاد و منبع قطعه</small></div><div><b>استعلام موجودی روز</b><small>تفکیک موجودی تأییدشده از استعلامی</small></div><div><b>پیگیری سفارش</b><small>شماره سفارش و وضعیت مراحل خرید</small></div></section>
 <footer>BANK MIDYA · PARTS STORE & ORDERING</footer></main>
 <script>
-document.getElementById("search").addEventListener("click",()=>{const q=document.getElementById("q").value.trim();location.href="./index.html#searchHub"+(q?"?q="+encodeURIComponent(q):"")});
+document.getElementById("search").addEventListener("click",()=>{const q=document.getElementById("q").value.trim();location.href="./index.html"+(q?"?q="+encodeURIComponent(q):"")+"#searchHub"});
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("search").click()});
 document.getElementById("makeRequest").addEventListener("click",()=>{const v=id=>document.getElementById(id).value.trim();const rows=[["نوع قطعه",v("kind")],["کد فنی",v("code")||"ذکر نشده"],["قطر داخل",v("inner")||"—"],["قطر خارج",v("outer")||"—"],["عرض / ارتفاع",v("width")||"—"],["تعداد",v("qty")||"1"],["برند / توضیحات",v("brand")||"—"],["اطلاعات تماس",v("contact")||"ثبت نشده"]];const box=document.getElementById("preview");box.innerHTML="<b>پیش‌نمایش اطلاعات درخواست</b><br>"+rows.map(([k,x])=>k+" : "+x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))).join("<br>")+"<br><br>این درخواست هنوز ارسال یا ثبت نشده است.";box.style.display="block";box.scrollIntoView({behavior:"smooth",block:"nearest"})});
 </script></body></html>
