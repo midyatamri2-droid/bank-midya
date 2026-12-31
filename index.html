@@ -219,7 +219,6 @@
   guestTab?.setAttribute("aria-selected",String(!member));memberTab?.setAttribute("aria-selected",String(member));
   if(gateError){gateError.textContent="";gateError.style.display="none";}
  }
- guestTab?.addEventListener("click",()=>setMode(true));
  memberTab?.addEventListener("click",()=>setMode(true));
  guestTab?.addEventListener("click",()=>setMode(false));
  guestForm?.addEventListener("submit",function(e){
