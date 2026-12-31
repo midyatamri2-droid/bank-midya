@@ -302,6 +302,49 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 .global-catalog-panel.open{display:block}
 .global-catalog-toggle{display:block;text-align:right}
 @media(max-width:650px){.global-catalog-panel{padding:12px}}
+
+/* Search-first homepage layout */
+.hero-premium{display:block;max-width:900px;padding:28px 8px 8px;margin:0 auto 8px;text-align:center}
+.hero-copy{padding:0}
+.hero-premium .eyebrow{justify-content:center}
+.hero-premium h1{font-size:clamp(31px,4.2vw,48px);line-height:1.35;margin:10px 0}
+.hero-premium .hero-copy p{max-width:680px;margin:0 auto;font-size:13px;line-height:2}
+.hero-actions{justify-content:center;margin-top:16px}
+.hero-bottomline{display:none}
+.search-hub{margin:12px auto 18px;scroll-margin-top:16px;border-color:rgba(255,116,23,.42);box-shadow:0 28px 85px rgba(0,0,0,.5),0 0 0 1px rgba(255,116,23,.06)}
+.search-hub .sh{align-items:center;margin-bottom:16px}
+.search-hub .sh b{font-size:17px}
+.search-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.search-modes .mode{min-height:70px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px 7px}
+.search-modes .mode-copy small{display:block;font-size:9px;color:#aab5ba}
+.search-modes .mode-arrow{display:none}
+.mode-panel.active{display:block;animation:searchPanelIn .22s ease-out}
+@keyframes searchPanelIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.search-hub .type-tabs{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 14px}
+.search-hub .type-tab{font-size:11px;padding:11px 5px}
+.hero-visual{max-width:420px;min-height:185px;margin:4px auto 22px;opacity:.82}
+.hero-visual:before{width:55%}
+.bearing-hero-art{width:min(72%,300px);max-height:230px}
+.spin-hint{font-size:9px}
+@media(max-width:760px){
+ .hero-premium{padding:22px 4px 4px;margin-bottom:4px}
+ .hero-premium h1{font-size:clamp(30px,8vw,40px)}
+ .hero-actions{display:flex;gap:8px;justify-content:center}
+ .hero-cta{padding:10px 12px;font-size:10px;gap:10px}
+ .search-hub{margin:8px auto 14px;padding:14px}
+ .search-hub .sh{display:block;text-align:center}
+ .search-hub .sh b{display:block;font-size:16px;margin-bottom:4px}
+ .search-hub .sh small{font-size:10px}
+ .search-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .search-modes .mode{min-height:68px;padding:8px 4px}
+ .search-modes .mode-copy b{font-size:10px}
+ .search-modes .mode-copy small{font-size:8px;line-height:1.5}
+ .search-hub .type-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .search-hub .type-tab{font-size:10px;padding:10px 4px}
+ .hero-visual{min-height:145px;margin:0 auto 14px}
+ .bearing-hero-art{width:min(68%,240px)}
+}
+
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -384,20 +427,19 @@ function bankMidyaEnter(){
  <div class="hero-bottomline"><span>01 — جستجوی هوشمند قطعات</span><span>02 — بانک اطلاعات خودروها</span><span>03 — مشخصات و ابعاد فنی</span></div>
 </section>
 <section class="search search-hub" id="searchHub">
- <div class="sh"><b>مرکز جستجوی بانک میدیا</b><small>سه مسیر مستقل برای پیدا کردن قطعه</small></div>
+ <div class="sh"><b>جستجوی تخصصی قطعات</b><small>اول ابعاد، بعد کد فنی یا نام قطعه</small></div>
  <div class="search-modes" aria-label="انتخاب نوع جستجو">
-  <button class="mode" data-mode="dimension" type="button" aria-expanded="false" aria-controls="dimensionPanel"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
+  <button class="mode active" data-mode="dimension" type="button" aria-expanded="true" aria-controls="dimensionPanel"><span class="mode-icon">⌖</span><span class="mode-copy"><b>جستجوی ابعادی</b><small>قطر داخل، قطر خارج و عرض</small></span><span class="mode-arrow">＋</span></button>
   <button class="mode" data-mode="code" type="button" aria-expanded="false" aria-controls="codePanel"><span class="mode-icon">⌕</span><span class="mode-copy"><b>جستجوی کد فنی</b><small>کد حک‌شده، شماره فنی و برند</small></span><span class="mode-arrow">＋</span></button>
   <button class="mode" data-mode="part" type="button" aria-expanded="false" aria-controls="partPanel"><span class="mode-icon">▦</span><span class="mode-copy"><b>جستجوی نام قطعه</b><small>نام قطعه، خودرو و محل نصب</small></span><span class="mode-arrow">＋</span></button>
  </div>
- <div class="mode-panel" id="dimensionPanel">
+ <div class="mode-panel active" id="dimensionPanel">
   <div class="type-tabs" id="bearingTypes">
    <button class="type-tab active" data-kind="همه" type="button">همه قطعات</button>
    <button class="type-tab" data-kind="بلبرینگ" type="button">بلبرینگ</button>
    <button class="type-tab" data-kind="رولبرینگ" type="button">رولبرینگ</button>
    <button class="type-tab" data-kind="کف‌گرد" type="button">بلبرینگ کف‌گرد</button>
    <button class="type-tab" data-kind="کاسه‌نمد" type="button">کاسه‌نمد</button>
-   <button class="type-tab" data-kind="اورینگ" type="button">اورینگ</button>
   </div>
   <div class="dims">
    <div class="field"><label>قطر داخلی · d (mm)</label><input id="d" inputmode="decimal" placeholder="مثلاً 15"></div>
@@ -1788,6 +1830,9 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
  svg.addEventListener("dragstart",e=>e.preventDefault());
  start();
 })();
+
+/* Priority layout: search first, bearing visual secondary */
+(()=>{const visual=document.querySelector(".hero-visual"),search=document.getElementById("searchHub");if(visual&&search)search.after(visual);})();
 
 /* Local user tools: recent searches, favorites, compare and technical detail sheet */
 (()=>{
