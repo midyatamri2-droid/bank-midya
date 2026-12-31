@@ -2791,7 +2791,50 @@ const gate=document.getElementById("entryGate"),app=document.getElementById("sit
 const entryForm=document.getElementById("entryForm");
 const nameInput=document.getElementById("visitorName");
 const gateError=document.getElementById("gateError");
+/* Final runtime theme layer: appended after every static stylesheet so search controls cannot inherit browser-white button styling. */
+function ensureSearchControlTheme(){
+ if(document.getElementById("bankMidyaSearchThemeRuntime"))return;
+ const style=document.createElement("style");
+ style.id="bankMidyaSearchThemeRuntime";
+ style.textContent=`
+  #siteApp #searchHub .search-modes > button.mode,
+  #siteApp #searchHub #bearingTypes > button.type-tab,
+  #siteApp #searchHub .buttons > button.btn{
+   -webkit-appearance:none!important;appearance:none!important;
+   background-color:#202b31!important;
+   background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
+   color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
+   border:1px solid #53636b!important;border-radius:11px!important;
+   font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
+   text-shadow:none!important;opacity:1!important;
+   box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 13px rgba(0,0,0,.2)!important;
+  }
+  #siteApp #searchHub .search-modes > button.mode.active,
+  #siteApp #searchHub #bearingTypes > button.type-tab.active{
+   background-color:#3a281d!important;
+   background-image:linear-gradient(145deg,#57351f 0%,#20282c 100%)!important;
+   color:#ffc092!important;-webkit-text-fill-color:#ffc092!important;
+   border-color:#ff8a3d!important;
+   box-shadow:inset 0 0 0 1px rgba(255,138,61,.24),0 5px 15px rgba(0,0,0,.22)!important;
+  }
+  #siteApp #searchHub .buttons > button#search{
+   background-color:#ff8a3d!important;
+   background-image:linear-gradient(120deg,#ffad69 0%,#ff7417 100%)!important;
+   color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;
+   border-color:#ff9a54!important;font-weight:900!important;
+  }
+  #siteApp #searchHub .buttons > button#reset{
+   background-color:#202b31!important;
+   background-image:linear-gradient(145deg,#2b3941 0%,#151e23 100%)!important;
+   color:#f2f5f7!important;-webkit-text-fill-color:#f2f5f7!important;
+   border-color:#53636b!important;
+  }
+  #siteApp #searchHub button:focus-visible{outline:2px solid #ffad69!important;outline-offset:3px!important}
+ `;
+ document.head.appendChild(style);
+}
 function showVisitor(v){
+ ensureSearchControlTheme();
  gate.style.display="none";app.style.display="block";
  document.getElementById("visitorWelcome").textContent="خوش آمدید، "+v.name;
  if(!window.bankMidyaIncomingSearchHandled){
