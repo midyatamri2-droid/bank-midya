@@ -7,7 +7,7 @@ window.BANK_MIDYA_AI = {
 };
 
 
-// Automatic catalog-first fallback: local search first, then the primary Supabase function and Jina web fallback.
+// Automatic catalog-first fallback: local search first, then the Supabase Edge Function with a DuckDuckGo database proxy.
 (function installBankMidyaSearchBridge(){
   document.addEventListener("click", function(event){
     const button = event.target && event.target.closest ? event.target.closest("#codeSearch,#partSearch,#search") : null;
