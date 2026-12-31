@@ -1019,31 +1019,106 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
 }
 
 
-/* FINAL HERO FIX: enlarge the bearing artwork itself, not just its container. */
-.hero-premium{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important}
+/* HERO REBALANCE: keep the bearing circular and the intro panel proportionate. */
+.hero-premium{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"copy visual"!important;
+ align-items:center!important;
+ gap:18px!important;
+ min-height:0!important;
+ padding:26px 28px!important;
+ margin:14px 0 22px!important;
+ border-radius:22px!important;
+ overflow:hidden!important;
+}
+.hero-premium>.hero-copy{
+ grid-area:copy!important;
+ width:100%!important;
+ max-width:500px!important;
+ padding:0!important;
+ min-width:0!important;
+}
+.hero-premium .hero-copy h1{
+ font-size:clamp(29px,3.3vw,44px)!important;
+ line-height:1.45!important;
+ margin:4px 0 10px!important;
+}
+.hero-premium .hero-copy p{
+ max-width:460px!important;
+ font-size:13px!important;
+ line-height:2!important;
+ margin:0!important;
+}
+.hero-premium .hero-actions{margin-top:14px!important;gap:8px!important;flex-wrap:wrap!important}
 .hero-premium>.hero-bearing-overlay{
- width:min(100%,620px)!important;max-width:620px!important;
- height:540px!important;min-height:540px!important;overflow:visible!important
+ grid-area:visual!important;
+ position:relative!important;
+ inset:auto!important;
+ justify-self:center!important;
+ align-self:center!important;
+ display:block!important;
+ width:min(100%,390px)!important;
+ max-width:390px!important;
+ height:auto!important;
+ min-height:0!important;
+ aspect-ratio:1/1!important;
+ margin:0 auto!important;
+ overflow:visible!important;
+ opacity:1!important;
+ transform:none!important;
 }
-.hero-premium .hero-bearing-overlay .hero-visual{width:100%!important;height:100%!important;min-height:0!important}
+.hero-premium .hero-bearing-overlay .hero-visual{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ aspect-ratio:1/1!important;
+}
 .hero-premium .hero-bearing-overlay .bearing-hero-art{
- display:block!important;width:100%!important;height:100%!important;max-width:none!important;overflow:visible!important
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ aspect-ratio:1/1!important;
+ object-fit:contain!important;
+ overflow:visible!important;
 }
+.hero-premium .hero-bearing-overlay canvas{width:100%!important;height:100%!important;object-fit:contain!important}
 .midya-spring,.spring-label,.midya-spring *{display:none!important;visibility:hidden!important}
 @media(max-width:760px){
- .hero-premium{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"visual" "copy" "line"!important;min-height:0!important}
- .hero-premium>.hero-bearing-overlay{
-  width:min(98vw,500px)!important;max-width:500px!important;
-  height:460px!important;min-height:460px!important;margin:0 auto 4px!important
+ .hero-premium{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"visual" "copy"!important;
+  gap:4px!important;
+  padding:15px 16px 20px!important;
+  margin:10px 0 18px!important;
+  min-height:0!important;
+  text-align:center!important;
  }
- .hero-premium .hero-bearing-overlay .hero-visual{height:100%!important}
- .hero-premium .hero-bearing-overlay .bearing-hero-art{width:100%!important;height:100%!important}
+ .hero-premium>.hero-bearing-overlay{
+  width:min(78vw,310px)!important;
+  max-width:310px!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1/1!important;
+  margin:0 auto 2px!important;
+ }
+ .hero-premium>.hero-copy{padding:0 4px!important;text-align:center!important;margin:0 auto!important}
+ .hero-premium .hero-copy h1{font-size:clamp(27px,7vw,37px)!important;line-height:1.4!important;margin:3px 0 7px!important}
+ .hero-premium .hero-copy p{font-size:11px!important;line-height:1.85!important;margin:0 auto!important}
+ .hero-premium .hero-actions{justify-content:center!important;margin-top:10px!important}
+ .hero-premium .hero-cta{font-size:10px!important;padding:8px 11px!important}
 }
-@media(max-width:420px){
- .hero-premium>.hero-bearing-overlay{width:98vw!important;height:420px!important;min-height:420px!important}
-}
-
-</style></head><body>
+@media(max-width:390px){
+ .hero-premium{padding:12px 12px 16px!important}
+ .hero-premium>.hero-bearing-overlay{width:min(76vw,270px)!important}
+ .hero-premium .hero-copy h1{font-size:26px!important}
+ .hero-premium .hero-copy p{font-size:10px!important}
+}</style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
     <div class="gate-brand"><div class="mark brand-emblem"><img src="./bankmidya-icon.svg" alt="نشان بانک میدیا"></div><h1>بانک <span>میدیا</span></h1><p>برای ورود به بانک تخصصی قطعات، نام خود را وارد کنید.</p></div>
