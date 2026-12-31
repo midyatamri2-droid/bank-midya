@@ -1,0 +1,45 @@
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const errors = [];
+page.on("pageerror", e => errors.push(e.message));
+await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+await page.locator("#visitorName").fill("تست");
+await page.locator("#entrySubmit").click();
+await page.locator("#siteApp").waitFor({ state: "visible" });
+const selectors = [
+  "#searchHub .search-modes > .mode",
+  "#searchHub .type-tabs > .type-tab",
+  "#searchHub .buttons > #search",
+  "#searchHub .buttons > #reset"
+];
+const results = [];
+for (const selector of selectors) {
+  const count = await page.locator(selector).count();
+  for (let i = 0; i < count; i++) {
+    const item = page.locator(selector).nth(i);
+    results.push(await item.evaluate(el => {
+      const s = getComputedStyle(el);
+      return {
+        selector: el.id ? "#" + el.id : "." + [...el.classList].join("."),
+        text: (el.innerText || "").trim().replace(/\s+/g, " ").slice(0, 40),
+        backgroundColor: s.backgroundColor,
+        backgroundImage: s.backgroundImage,
+        color: s.color,
+        textFill: s.webkitTextFillColor,
+        appearance: s.appearance,
+        border: s.borderTopColor
+      };
+    }));
+  }
+}
+console.log("BANK_MIDYA_BROWSER_AUDIT", JSON.stringify({ results, errors }, null, 2));
+if (results.length !== 10) throw new Error("Expected 10 dimensional search controls, got " + results.length);
+const white = results.filter(x =>
+  (x.backgroundColor === "rgb(255, 255, 255)" || x.backgroundColor === "rgba(0, 0, 0, 0)") &&
+  x.backgroundImage === "none"
+);
+if (white.length) throw new Error("White/transparent controls detected: " + JSON.stringify(white));
+if (errors.length) throw new Error("Browser JavaScript errors: " + errors.join(" | "));
+await browser.close();
