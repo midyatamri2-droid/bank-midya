@@ -1,0 +1,1 @@
+CI verifies that the on-device diagnostic page reports all 10 button controls and the active cache/controller.
