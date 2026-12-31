@@ -1,5 +1,5 @@
-const CACHE_NAME = "bank-midya-offline-v47";
-const APP_FILES = ["./", "./index.html", "./sw.js", "./ai-config.js", "./manifest.webmanifest", "./E46F3B38-45EC-4E42-A94F-80A042E26574.png", "./bankmidya-icon.svg", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
+const CACHE_NAME = "bank-midya-offline-v48";
+const APP_FILES = ["./", "./index.html", "./sw.js", "./ai-config.js", "./manifest.webmanifest", "./shop.html", "./subscription.html", "./E46F3B38-45EC-4E42-A94F-80A042E26574.png", "./bankmidya-icon.svg", "./standard-bearing-sizes.json", "./oil-seal-sizes.csv"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -36,16 +36,17 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const cacheKey = new URL(url.pathname, self.registration.scope).toString();
       try {
         const response = await fetch(request);
-        if (response.ok) {
-          await cache.put(new URL("./index.html", self.registration.scope).toString(), response.clone());
-        }
+        if (response.ok) await cache.put(cacheKey, response.clone());
         return response;
       } catch (_) {
-        return (await cache.match(request)) ||
-          (await cache.match(new URL("./index.html", self.registration.scope).toString())) ||
-          Response.error();
+        const cached = await cache.match(cacheKey) || await cache.match(request, { ignoreSearch: true });
+        const isAppHome = url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+        return cached || (isAppHome
+          ? (await cache.match(new URL("./index.html", self.registration.scope).toString())) || Response.error()
+          : Response.error());
       }
     })());
     return;
