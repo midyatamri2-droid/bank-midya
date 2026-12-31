@@ -1385,6 +1385,41 @@ body{color:var(--ui-text);background:linear-gradient(180deg,#0d1418 0%,#090e11 5
 #siteApp #searchHub button.mode:focus-visible,#siteApp #searchHub button.type-tab:focus-visible,#siteApp #searchHub .buttons button:focus-visible{outline:2px solid #ff9a54!important;outline-offset:3px!important}
 #siteApp #searchHub button:disabled{opacity:.55!important;filter:saturate(.6)!important}
 
+/* Rebuilt search controls: semantic div controls, no native iOS button rendering. */
+#searchHub .search-modes .mode,
+#searchHub .type-tabs .type-tab,
+#searchHub .buttons .btn{
+  -webkit-appearance:none!important;appearance:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;min-width:0!important;
+  background:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
+  color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
+  border:1px solid #53656e!important;border-radius:12px!important;
+  font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
+  text-shadow:none!important;cursor:pointer!important;user-select:none!important;
+  -webkit-user-select:none!important;touch-action:manipulation!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.24)!important;
+  transition:background .18s,border-color .18s,transform .18s,box-shadow .18s!important;
+}
+#searchHub .search-modes .mode{min-height:68px!important}
+#searchHub .type-tabs .type-tab{min-height:44px!important;border-radius:10px!important}
+#searchHub .buttons .btn{min-height:48px!important}
+#searchHub .search-modes .mode.active,
+#searchHub .type-tabs .type-tab.active{
+  background:#3a281d!important;background-image:linear-gradient(135deg,#75401f 0%,#263138 100%)!important;
+  color:#ffd0a8!important;-webkit-text-fill-color:#ffd0a8!important;
+  border-color:#ff9148!important;
+}
+#searchHub .buttons .btn#search{
+  background:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;
+  color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border-color:#ffb071!important;
+}
+#searchHub .buttons .btn#reset{
+  background:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
+  color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
+}
+#searchHub [role="button"]:focus-visible{outline:2px solid #ff9a54!important;outline-offset:3px!important}
+#searchHub [role="button"]:active{transform:translateY(1px)!important}
 </style></head><body>
 <div id="entryGate">
   <form class="gate-card" id="entryForm">
@@ -2852,41 +2887,6 @@ document.getElementById("visitorExit").addEventListener("click",()=>{
 })();
 
 
-/* Rebuilt search controls: semantic div controls, no native iOS button rendering. */
-#searchHub .search-modes .mode,
-#searchHub .type-tabs .type-tab,
-#searchHub .buttons .btn{
-  -webkit-appearance:none!important;appearance:none!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  box-sizing:border-box!important;min-width:0!important;
-  background:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
-  color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
-  border:1px solid #53656e!important;border-radius:12px!important;
-  font-family:Vazirmatn,system-ui,sans-serif!important;font-weight:800!important;
-  text-shadow:none!important;cursor:pointer!important;user-select:none!important;
-  -webkit-user-select:none!important;touch-action:manipulation!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.24)!important;
-  transition:background .18s,border-color .18s,transform .18s,box-shadow .18s!important;
-}
-#searchHub .search-modes .mode{min-height:68px!important}
-#searchHub .type-tabs .type-tab{min-height:44px!important;border-radius:10px!important}
-#searchHub .buttons .btn{min-height:48px!important}
-#searchHub .search-modes .mode.active,
-#searchHub .type-tabs .type-tab.active{
-  background:#3a281d!important;background-image:linear-gradient(135deg,#75401f 0%,#263138 100%)!important;
-  color:#ffd0a8!important;-webkit-text-fill-color:#ffd0a8!important;
-  border-color:#ff9148!important;
-}
-#searchHub .buttons .btn#search{
-  background:#ff812b!important;background-image:linear-gradient(120deg,#ffc184 0%,#ff8a36 48%,#ed6410 100%)!important;
-  color:#171b1e!important;-webkit-text-fill-color:#171b1e!important;border-color:#ffb071!important;
-}
-#searchHub .buttons .btn#reset{
-  background:#202b31!important;background-image:linear-gradient(145deg,#303e46 0%,#172127 100%)!important;
-  color:#edf2f4!important;-webkit-text-fill-color:#edf2f4!important;
-}
-#searchHub [role="button"]:focus-visible{outline:2px solid #ff9a54!important;outline-offset:3px!important}
-#searchHub [role="button"]:active{transform:translateY(1px)!important}
 /* Register the offline app shell after the page is ready. */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
