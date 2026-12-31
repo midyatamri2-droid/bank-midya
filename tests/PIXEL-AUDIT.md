@@ -1,1 +1,0 @@
-The regression suite now samples real screenshot pixels inside each target control in addition to checking computed CSS styles.
