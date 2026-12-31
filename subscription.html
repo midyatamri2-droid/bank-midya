@@ -16,16 +16,16 @@ header{display:flex;align-items:center;justify-content:space-between;border-bott
 .trial{max-width:850px;margin:12px auto 28px;padding:20px 22px;border:1px solid #ff74175c;border-radius:18px;background:linear-gradient(110deg,#352316,#171b1d 68%);display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 18px 50px #0006}
 .trial strong{font-size:17px}.trial p{margin:5px 0 0;color:#d0b9a8;font-size:12px;line-height:1.9}.trial-badge{flex:0 0 auto;border:1px solid #ff9a55;color:#ffb27e;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:800}
 .section-title{text-align:center;margin:36px 0 18px}.section-title h2{font-size:20px;margin:0 0 5px}.section-title p{font-size:11px;color:var(--muted);margin:0}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .plan{position:relative;padding:22px 20px 20px;border:1px solid #3a4850;border-radius:18px;background:linear-gradient(145deg,#1d282e,#10171b);box-shadow:0 18px 40px #0004;display:flex;flex-direction:column;min-height:400px}
 .plan.featured{border-color:#ff8a3c;box-shadow:0 18px 48px #0007,inset 0 0 0 1px #ff741728}.ribbon{position:absolute;top:-11px;right:20px;padding:4px 11px;background:var(--orange);color:#17110c;border-radius:20px;font-size:10px;font-weight:900}
 .plan-label{color:var(--muted);font-size:11px}.plan h3{font-size:21px;margin:5px 0 8px}.price{font-size:25px;font-weight:900;margin:10px 0 2px}.price small{font-size:11px;color:var(--muted);font-weight:500}.price-note{font-size:10px;color:var(--muted);min-height:20px}
 .features{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;flex:1}.features li{font-size:12px;color:#d5dde0;display:flex;gap:8px;align-items:flex-start}.features li:before{content:"✓";color:#ff9a55;font-weight:900}
 .choose{width:100%;border:1px solid #ffffff28;border-radius:11px;padding:12px;background:#ffffff0b;color:#f5f7f8;font:800 12px Vazirmatn;cursor:pointer}.featured .choose{background:linear-gradient(120deg,#ff9a4e,#ff7417);color:#17110c;border:0}.choose:active{transform:scale(.99)}
-.note{max-width:850px;margin:24px auto 0;padding:14px 16px;border:1px solid #ffffff18;border-radius:13px;color:#aab5ba;font-size:11px;line-height:2;background:#ffffff06}
+.discount-box{max-width:850px;margin:28px auto 0;padding:4px 18px 18px;border:1px solid #ff74175c;border-radius:18px;background:linear-gradient(145deg,#1d282e,#10171b)}.discount-options{max-width:520px;margin:auto;display:grid;gap:10px}.discount-options label{font-size:12px;color:#dce4e8}.discount-options select{width:100%;padding:12px;border-radius:10px;border:1px solid #46565e;background:#0d1418;color:#fff;font:13px Vazirmatn}.discount-options p,#discountStatus{font-size:11px;line-height:1.9;color:var(--muted);margin:0}.note{max-width:850px;margin:24px auto 0;padding:14px 16px;border:1px solid #ffffff18;border-radius:13px;color:#aab5ba;font-size:11px;line-height:2;background:#ffffff06}
 #selection{display:none;max-width:850px;margin:14px auto 0;padding:14px;border:1px solid #ff74175c;border-radius:12px;background:#ff741710;color:#ffd0ad;font-size:12px;text-align:center}
 footer{text-align:center;color:#68757b;font-size:10px;margin-top:45px;padding-top:18px;border-top:1px solid #ffffff16}
-@media(max-width:760px){.plans{grid-template-columns:1fr}.plan{min-height:0}.trial{align-items:flex-start;flex-direction:column}.hero{padding:42px 0 20px}.wrap{padding:14px 12px 42px}}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.plans{grid-template-columns:1fr}.plan{min-height:0}.trial{align-items:flex-start;flex-direction:column}.hero{padding:42px 0 20px}.wrap{padding:14px 12px 42px}}
 .mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 </style></head>
 <body><main class="wrap">
@@ -36,12 +36,21 @@ footer{text-align:center;color:#68757b;font-size:10px;margin-top:45px;padding-to
 <section class="plans">
 <article class="plan"><div class="plan-label">برای آشنایی و استفاده سبک</div><h3>رایگان</h3><div class="price">۰ <small>تومان</small></div><div class="price-note">همیشه رایگان · با محدودیت روزانه</div><ul class="features"><li>۵ جستجو در روز</li><li>نمایش بخشی از نتایج</li><li>مشاهده کد و ابعاد اصلی</li><li>مناسب برای آشنایی با بانک</li></ul><button class="choose" data-plan="رایگان">انتخاب پلن رایگان</button></article>
 <article class="plan featured"><div class="ribbon">پیشنهاد اصلی</div><div class="plan-label">برای فروشگاه‌ها و مصرف روزانه</div><h3>حرفه‌ای ماهانه</h3><div class="price">به‌زودی <small>تومان / ماه</small></div><div class="price-note">پرداخت ماهانه · بدون تمدید خودکار</div><ul class="features"><li>جستجوی نامحدود</li><li>جستجوی ابعادی، کد فنی و نام قطعه</li><li>دسترسی کامل به رکوردهای بانک</li><li>مشاهده برند، کاربرد و منبع اطلاعات</li><li>تاریخچه و ابزارهای حرفه‌ای جستجو</li></ul><button class="choose" data-plan="حرفه‌ای ماهانه">انتخاب اشتراک ماهانه</button></article>
+<article class="plan"><div class="plan-label">برای استفاده چندماهه</div><h3>حرفه‌ای سه‌ماهه</h3><div class="price">به‌زودی <small>تومان / ۳ ماه</small></div><div class="price-note">پرداخت یک‌باره برای ۳ ماه</div><ul class="features"><li>تمام امکانات پلن حرفه‌ای</li><li>۳ ماه دسترسی کامل</li><li>بدون تمدید خودکار</li><li>مناسب استفاده آزمایشی بلندمدت</li></ul><button class="choose" data-plan="حرفه‌ای سه‌ماهه">انتخاب اشتراک سه‌ماهه</button></article>
 <article class="plan"><div class="plan-label">برای استفاده مداوم و بلندمدت</div><h3>حرفه‌ای سالانه</h3><div class="price">به‌زودی <small>تومان / سال</small></div><div class="price-note">پرداخت یک‌باره برای ۱۲ ماه</div><ul class="features"><li>تمام امکانات پلن حرفه‌ای</li><li>۱۲ ماه دسترسی کامل</li><li>هزینه مؤثر کمتر از پرداخت ماهانه</li><li>مناسب تعمیرگاه‌ها و فروشگاه‌ها</li></ul><button class="choose" data-plan="حرفه‌ای سالانه">انتخاب اشتراک سالانه</button></article>
 </section>
 <div id="selection" role="status"></div>
-<div class="note">توجه: این صفحه پیش‌نمایش طراحی پلن‌هاست. در این مرحله هیچ پرداختی انجام نمی‌شود. فعال‌سازی اشتراک، شمارش جستجو و اتصال درگاه پرداخت پس از نهایی شدن تعرفه‌ها و منطق دسترسی پیاده‌سازی خواهد شد.</div>
+
+<section class="discount-box">
+<div class="section-title"><h2>تخفیف با دارایی‌های بازی</h2><p>هنگام خرید اشتراک، می‌توانی بخشی از هزینه را با امتیاز بازی یا MID پوشش بدهی.</p></div>
+<div class="discount-options"><label for="discountAsset">روش دریافت تخفیف</label><select id="discountAsset"><option value="points">امتیاز بازی بانک میدیا</option><option value="mid">موجودی MID</option></select><p id="discountInfo">امتیازهای بازی برای دریافت تخفیف اشتراک در نظر گرفته می‌شوند.</p><button type="button" class="choose" id="discountPreview">انتخاب روش تخفیف</button><div id="discountStatus" role="status"></div></div>
+</section>
+<div class="note">توجه: این بخش فعلاً پیش‌نمایش رابط کاربری است؛ قیمت‌ها، نرخ تبدیل امتیاز بازی و MID به تخفیف، کیف پول MID، کسر موجودی و فعال‌سازی اشتراک هنوز به سامانه امن حساب کاربری و پرداخت متصل نشده‌اند. هیچ امتیاز یا MID کسر نمی‌شود.</div>
 <footer>BANK MIDYA · PRECISION PARTS INTELLIGENCE<small style="display:block;margin-top:9px;line-height:2">© میدیا تمری | طراحی و توسعه بانک میدیا. کلیه حقوق محفوظ است؛ کپی‌برداری بدون اجازه ممنوع و قابل پیگرد قانونی است.</small></footer>
 </main><script>
+const discountAsset=document.getElementById("discountAsset");
+discountAsset.addEventListener("change",()=>{document.getElementById("discountInfo").textContent=discountAsset.value==="points"?"امتیازهای بازی برای دریافت تخفیف اشتراک در نظر گرفته می‌شوند.":"موجودی MID برای دریافت تخفیف اشتراک در نظر گرفته می‌شود.";});
+document.getElementById("discountPreview").addEventListener("click",()=>{const label=discountAsset.value==="points"?"امتیاز بازی بانک میدیا":"موجودی MID";document.getElementById("discountStatus").textContent="روش «"+label+"» انتخاب شد. محاسبه و اعمال تخفیف پس از راه‌اندازی کیف پول و نرخ تبدیل فعال می‌شود.";});
 document.querySelectorAll(".choose").forEach(button=>button.addEventListener("click",()=>{
  const box=document.getElementById("selection");
  box.style.display="block";
