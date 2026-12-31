@@ -27,7 +27,7 @@ async function searchCatalog(raw: string, mode: string, partType: string | null 
   const nums = mode === "dimension" ? (dimensions ? [dimensions.inner,dimensions.outer,dimensions.width] : (normalize(raw).match(/\d+(?:\.\d+)?/g) || []).slice(0,3).map(Number)) : [];
   const payload = {
     p_mode: mode,
-    p_query: normalize(raw),
+    p_query: mode === "code" ? raw : normalize(raw),
     p_inner: nums.length > 0 && nums[0] !== null && nums[0] !== undefined ? nums[0] : null,
     p_outer: nums.length > 1 && nums[1] !== null && nums[1] !== undefined ? nums[1] : null,
     p_width: nums.length > 2 && nums[2] !== null && nums[2] !== undefined ? nums[2] : null,
