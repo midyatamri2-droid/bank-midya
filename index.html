@@ -30,7 +30,17 @@
 @keyframes midya-glow{to{opacity:.28;transform:translate(12px,-50%) scale(1.2)}}
 @media(max-width:600px){.midya-game-banner{min-height:150px;gap:8px;padding:15px 12px;border-radius:13px}.midya-game-art{flex-basis:102px;width:102px;height:112px}.orbit-one{width:90px;height:90px}.orbit-two{width:72px;height:104px}.game-core{width:51px;height:51px}.game-core span{font-size:15px}.midya-game-copy h2{font-size:17px}.midya-game-copy p{font-size:10px;line-height:1.8}.midya-game-cta{min-height:35px;padding:7px 11px;font-size:10px}.midya-game-copy>small{font-size:8px;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){.midya-game-banner *{animation:none!important;transition:none!important}}
-.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}.gate-tab{padding:11px 8px;border:1px solid #46545b;border-radius:10px;background:#11191e;color:#c5cdd1;font:800 11px Vazirmatn,system-ui;cursor:pointer}.gate-tab.active{border-color:#ff8a36;background:#ff8a3618;color:#ffb071}.gate-panel[hidden]{display:none!important}.gate-panel{margin:0}</style>
+.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}.gate-tab{padding:11px 8px;border:1px solid #46545b;border-radius:10px;background:#11191e;color:#c5cdd1;font:800 11px Vazirmatn,system-ui;cursor:pointer}.gate-tab.active{border-color:#ff8a36;background:#ff8a3618;color:#ffb071}.gate-panel[hidden]{display:none!important}.gate-panel{margin:0}
+/* Academy feature banner */
+.midya-academy-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:190px;margin:18px 0;border:1px solid #76502f;border-radius:18px;padding:22px 26px;background:radial-gradient(ellipse at 78% 48%,#ff741729,transparent 38%),linear-gradient(115deg,#101619,#202a2e 55%,#111719);box-shadow:0 12px 34px #0007}
+.midya-academy-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,#ff9a5520 50%,transparent 68%);transform:translateX(-110%);animation:academy-sheen 6s ease-in-out infinite}
+.academy-copy{position:relative;z-index:2;max-width:540px}.academy-kicker{color:#ffad75;font:800 10px/1.6 system-ui;letter-spacing:2px}.academy-copy h2{margin:5px 0;color:#f5f6f6;font-size:clamp(20px,3vw,28px);font-weight:900}.academy-copy p{margin:0 0 13px;color:#c2cdd1;font-size:12px;line-height:2}
+.academy-cta{display:inline-flex;align-items:center;gap:18px;padding:10px 18px;min-height:41px;border-radius:10px;background:linear-gradient(120deg,#ffc184,#ff8a36 60%,#ed6410);color:#171b1e!important;text-decoration:none!important;font-size:12px;font-weight:900;box-shadow:0 6px 20px #ff741733;transition:transform .2s}.academy-cta:hover{transform:translateY(-2px)}
+.academy-art{position:relative;flex:0 0 160px;width:160px;height:150px;display:grid;place-items:center}.academy-bearing{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(from 0deg,#dbe3e6 0 8deg,#71818a 9deg 14deg,#26343b 15deg 20deg);box-shadow:0 0 24px #ff741755,0 0 55px #ff741722;animation:academy-spin 12s linear infinite}.academy-bearing:before{content:"";position:absolute;inset:17px;border:9px solid #89979e;border-radius:50%;background:radial-gradient(circle,#070c10 0 48%,#4a5961 51%,#dbe2e5 57%,#29343a 63%);box-shadow:inset 0 0 12px #000}.academy-bearing:after{content:"";position:absolute;inset:38px;border:3px dashed #ff9a55;border-radius:50%;animation:academy-spin 5s linear infinite reverse}.academy-orbit{position:absolute;width:145px;height:145px;border:1px solid #ff9a5570;border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(-28deg);animation:academy-orbit 8s linear infinite}.academy-orbit:after{content:"";position:absolute;top:14px;right:18px;width:7px;height:7px;border-radius:50%;background:#ffc184;box-shadow:0 0 14px 4px #ff7417}.academy-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff0d8;box-shadow:0 0 12px 4px #ff7417;animation:academy-twinkle 2s ease-in-out infinite}.academy-spark.one{top:13px;left:26px}.academy-spark.two{bottom:12px;right:19px;animation-delay:1s}
+@keyframes academy-spin{to{transform:rotate(360deg)}}@keyframes academy-orbit{to{transform:rotate(332deg)}}@keyframes academy-twinkle{50%{opacity:.25;transform:scale(1.8)}}@keyframes academy-sheen{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+@media(max-width:600px){.midya-academy-banner{min-height:155px;padding:15px 12px;gap:8px;border-radius:14px}.academy-art{flex-basis:105px;width:105px;height:115px}.academy-bearing{width:76px;height:76px}.academy-bearing:before{inset:12px;border-width:6px}.academy-bearing:after{inset:27px;border-width:2px}.academy-orbit{width:96px;height:96px}.academy-copy h2{font-size:17px}.academy-copy p{font-size:10px;line-height:1.9}.academy-cta{min-height:35px;padding:7px 11px;font-size:10px}.academy-kicker{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.midya-academy-banner *{animation:none!important;transition:none!important}}
+</style>
 
 </head><body>
 <div id="entryGate"><section class="gate-card">
@@ -127,6 +137,11 @@
  </div>
 </section>
 
+
+<section class="midya-academy-banner" id="midyaAcademyBanner" aria-label="آکادمی آموزشی بانک میدیا">
+ <div class="academy-art" aria-hidden="true"><div class="academy-orbit"></div><div class="academy-bearing"></div><i class="academy-spark one"></i><i class="academy-spark two"></i></div>
+ <div class="academy-copy"><span class="academy-kicker">BANK MIDYA ACADEMY</span><h2>دانش فنی، یک قدم جلوتر</h2><p>آموزش تخصصی بلبرینگ، رولبرینگ و کاسه‌نمد؛ از شناخت قطعه تا انتخاب و عیب‌یابی.</p><a class="academy-cta" href="./academy.html">ورود به آکادمی <span aria-hidden="true">←</span></a></div>
+</section>
 
 <section class="midya-game-banner" id="midyaGameBanner" aria-label="چالش بازی بانک میدیا">
  <div class="midya-game-art" aria-hidden="true">
