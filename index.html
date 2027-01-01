@@ -55,16 +55,6 @@
 @media(prefers-reduced-motion:reduce){.mid-market-banner *{animation:none!important}}
 
 
-/* Treasury value display — read-only placeholder until verified income feed is connected */
-.treasury-ticker{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-7px 0 18px;padding:13px 18px;border:1px solid #4b5c54;border-radius:14px;background:linear-gradient(110deg,#101a18,#172521 58%,#101719);box-shadow:0 9px 24px #0005;overflow:hidden}
-.treasury-ticker:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 12% 50%,#45c58a20,transparent 48%);pointer-events:none}
-.treasury-label{position:relative;color:#a8b9b0;font-size:10px;font-weight:800}
-.treasury-value{position:relative;display:flex;align-items:baseline;gap:8px;direction:ltr}
-.treasury-value strong{font-size:clamp(22px,4vw,29px);font-weight:950;color:#e7fff1;letter-spacing:.4px;font-variant-numeric:tabular-nums}
-.treasury-value span{font-size:10px;color:#9db8aa}
-.treasury-note{position:relative;margin-top:3px;color:#82968b;font-size:9px}
-@media(max-width:600px){.treasury-ticker{padding:11px 13px;margin-top:-8px}.treasury-value strong{font-size:22px}.treasury-label{font-size:9px}}
-
 </style>
 
 </head><body>
@@ -173,12 +163,7 @@
 </section>
 
 
-<section class="treasury-ticker" id="midyaTreasuryTicker" aria-label="ارزش روزشمار خزانه بانک میدیا">
- <div>
-  <div class="treasury-label">ارزش روزشمار خزانه بانک میدیا</div>
- </div>
- <div class="treasury-value"><strong id="treasuryTickerValue">0.00</strong><span>دلار</span></div>
-</section>
+
 
 <section class="midya-game-banner" id="midyaGameBanner" aria-label="چالش بازی بانک میدیا">
  <div class="midya-game-art" aria-hidden="true">
