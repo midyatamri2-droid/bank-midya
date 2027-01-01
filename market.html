@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315">
+<title>بازار MID | بانک میدیا</title><link rel="stylesheet" href="./styles.css?v=20270114">
+<style>
+:root{color-scheme:dark}.market-wrap{max-width:1080px;margin:0 auto;padding:18px 14px 70px;color:#edf1f2}.market-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.market-brand{font-weight:900;letter-spacing:1px}.market-brand span{color:#ff7b2b}.back-link{color:#ffad75;text-decoration:none;font-size:12px}.market-hero{border:1px solid #654329;border-radius:20px;padding:20px;background:radial-gradient(ellipse at 15% 10%,#ff7b2b22,transparent 42%),linear-gradient(135deg,#20292e,#111719 70%);box-shadow:0 16px 42px #0006}.eyebrow{font:800 10px system-ui;letter-spacing:2px;color:#ffad75}.price-line{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:8px 0}.mid-price{font-size:clamp(34px,8vw,56px);font-weight:950;letter-spacing:-1px}.unit{color:#b3bec3;font-size:13px;padding-bottom:8px}.change{font-size:13px;font-weight:800;padding-bottom:10px}.up{color:#32c98a}.down{color:#ff7272}.market-sub{color:#9ba9af;font-size:11px;line-height:2}.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:11px}.stat small{display:block;color:#96a4aa;font-size:10px;margin-bottom:6px}.stat b{font-size:13px}.chart-card,.section-card{margin-top:14px;border:1px solid #344147;border-radius:17px;background:#151d21;padding:15px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.chart-head h2,.section-title{font-size:15px;margin:0;font-weight:900}.periods{display:flex;gap:5px;flex-wrap:wrap}.period{border:1px solid #39484f;background:#101619;color:#aebbc0;border-radius:8px;padding:7px 12px;font:700 11px inherit;cursor:pointer}.period.active{background:#ff7b2b20;border-color:#ff8a3d;color:#ffb071}.chart-meta{color:#8d9ca2;font-size:10px;margin-top:7px}.chart-area{height:220px;margin-top:12px;position:relative}.chart-area svg{width:100%;height:100%;overflow:visible}.gridline{stroke:#ffffff12;stroke-width:1;stroke-dasharray:3 5}.chart-line{fill:none;stroke:#ff8a36;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.chart-fill{fill:url(#chartFill)}.chart-labels{display:flex;justify-content:space-between;color:#839198;font-size:9px;margin-top:2px}.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.quote{border:1px solid #303e44;border-radius:12px;background:#11181c;padding:12px;min-width:0}.quote small{display:block;color:#a1afb4;font-size:10px;margin-bottom:8px}.quote strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.quote em{display:block;font-style:normal;font-size:10px;margin-top:6px}.quote .stale{color:#ffbd68}.section-title{margin-bottom:10px}.formula{font-size:12px;line-height:2.1;color:#c2cdd1}.weights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.weight{background:#ffffff08;border-radius:10px;padding:10px;font-size:11px}.weight b{display:block;color:#ffb071;margin-bottom:4px}.notice{margin-top:12px;padding:11px;border-radius:10px;background:#ffb34b12;border:1px solid #986b3438;color:#d6c4a8;font-size:10px;line-height:2}.source-line{color:#819096;font-size:10px;line-height:2;margin-top:12px}.refresh{border:1px solid #754a2d;background:#ff7b2b18;color:#ffb071;border-radius:9px;padding:8px 12px;font:700 11px inherit;cursor:pointer}.statusline{font-size:10px;color:#94a3a9;margin-top:10px}.loading{color:#ffbd86}@media(max-width:650px){.market-wrap{padding:12px 10px 50px}.market-hero{padding:16px;border-radius:15px}.stats-row{gap:6px}.stat{padding:9px}.stat b{font-size:11px}.market-grid{grid-template-columns:repeat(2,1fr)}.chart-area{height:190px}.weights{grid-template-columns:1fr 1fr}.quote strong{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="market-wrap">
+<header class="market-top"><div class="market-brand">BANK <span>MIDYA</span> · MARKET</div><a class="back-link" href="./index.html">← بازگشت به بانک میدیا</a></header>
+<section class="market-hero">
+ <div class="eyebrow">MIDYA INDEX · شاخص آزمایشی میدیا</div>
+ <div class="price-line"><div class="mid-price" id="midPrice">در حال محاسبه…</div><div class="unit">تومان برای هر MID</div><div class="change" id="midChange">—</div></div>
+ <div class="market-sub" id="midSummary">ارزش مرجع MID از سبدی از دارایی‌های بازار محاسبه می‌شود؛ این شاخص فعلاً آزمایشی است.</div>
+ <div class="stats-row">
+  <div class="stat"><small>تغییر امروز</small><b id="todayChange">—</b></div>
+  <div class="stat"><small>بیشترین امروز</small><b id="todayHigh">—</b></div>
+  <div class="stat"><small>کمترین امروز</small><b id="todayLow">—</b></div>
+ </div>
+</section>
+<section class="chart-card">
+ <div class="chart-head"><h2>نمودار ارزش MID</h2><div class="periods"><button class="period active" data-period="1">۱ روز</button><button class="period" data-period="7">۱ هفته</button><button class="period" data-period="30">۱ ماه</button></div></div>
+ <div class="chart-area" id="chartArea"><div class="loading">در حال دریافت تاریخچه بازار…</div></div>
+ <div class="chart-labels"><span id="chartStart">—</span><span id="chartEnd">امروز</span></div>
+ <div class="chart-meta" id="chartMeta">نمودار بر اساس داده‌های تاریخی روزانه و فرمول شاخص MID ساخته می‌شود.</div>
+</section>
+<section class="section-card"><h2 class="section-title">قیمت بازارهای مرجع</h2><div class="market-grid" id="quotes"><div class="loading">در حال دریافت قیمت‌ها…</div></div><div class="statusline" id="feedStatus">در انتظار اتصال به منبع داده…</div></section>
+<section class="section-card"><h2 class="section-title">فرمول محاسبه شاخص MID</h2>
+ <div class="formula">شاخص MID با میانگین هندسی وزنی بازده دارایی‌ها محاسبه می‌شود تا اثر درصد تغییر هر بازار مستقل از بزرگی قیمت آن باشد:</div>
+ <div class="formula" dir="ltr" style="text-align:center;background:#0e1417;border-radius:10px;padding:12px;margin-top:8px">MID = 1000 × ∏ (Pᵢ / Bᵢ) ^ wᵢ</div>
+ <div class="weights"><div class="weight"><b>۴۰٪ · دلار آزاد</b>USD_IRR_FREE</div><div class="weight"><b>۳۵٪ · طلای ۱۸ عیار</b>GOLD_18K_IRR</div><div class="weight"><b>۲۵٪ · نقره ۹۹۹</b>SILVER_999_IRR</div></div>
+ <div class="notice">قیمت پایه شاخص در شروع طرح برابر ۱۰۰۰ تومان تعریف شده است. قیمت‌های پایه ثابت‌اند و با تغییر سبد یا وزن‌ها بدون ثبت نسخه جدید دستکاری نمی‌شوند. شاخص MID نه دارایی قابل‌معامله است، نه تضمین‌کننده سود و نه معادل موجودی کیف پول.</div>
+ <div class="source-line">منبع قیمت‌های بازار ایران: Iran Market Data؛ به‌روزرسانی منبع حدود هر ۳۰ دقیقه است. این داده‌ها «لحظه‌ایِ تیک‌به‌تیک» نیستند. در صورت قدیمی بودن قیمت، هشدار آن نمایش داده می‌شود.</div>
+</section>
+<footer class="source-line" style="text-align:center;padding:16px">BANK MIDYA · MID MARKET · نسخه آزمایشی</footer>
+</main>
+<script>
+(()=> {
+const DATA_URL='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/';
+const BASE={USD_IRR_FREE:296200,GOLD_18K_IRR:25190450,SILVER_999_IRR:422130};
+const WEIGHTS={USD_IRR_FREE:.40,GOLD_18K_IRR:.35,SILVER_999_IRR:.25};
+const LABELS={USD_IRR_FREE:'دلار آزاد',GOLD_18K_IRR:'طلای ۱۸ عیار · گرم',SILVER_999_IRR:'نقره ۹۹۹ · گرم',EUR_IRR_FREE:'یورو',COIN_EMAMI_IRR:'سکه امامی',USDT_IRR:'تتر',BTC_IRR:'بیت‌کوین',ETH_IRR:'اتریوم',XAU_USD:'انس طلا',BRENT_USD:'نفت برنت'};
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:2}),pct=n=>(n>0?'+':'')+Number(n).toFixed(2).replace('.', '٫')+'٪';
+let prices={},history={},period=1;
+const symbols=Object.keys(BASE);
+function indexOf(rows){let total=0;for(const s of symbols){const p=rows[s];if(!(p>0))return null;total+=WEIGHTS[s]*Math.log(p/BASE[s]);}return 1000*Math.exp(total);}
+function currentIndex(){const row={};for(const s of symbols)row[s]=prices[s]?.price;return indexOf(row);}
+function weightedDaily(){return symbols.reduce((sum,s)=>sum+WEIGHTS[s]*(Number(prices[s]?.change_pct)||0),0);}
+function renderQuotes(){
+ const show=['USD_IRR_FREE','GOLD_18K_IRR','SILVER_999_IRR','EUR_IRR_FREE','COIN_EMAMI_IRR','USDT_IRR','BTC_IRR','ETH_IRR','XAU_USD','BRENT_USD'];
+ $('quotes').innerHTML=show.map(s=>{const p=prices[s];if(!p)return '';const unit=p.currency==='USD'?'دلار':p.unit==='gram'?'تومان / گرم':p.unit==='coin'?'تومان / عدد':'تومان';const old=p.stale?' · داده قدیمی':'';const c=Number(p.change_pct)||0;return '<article class="quote"><small>'+ (LABELS[s]||p.name_fa||s)+'</small><strong>'+fmt(p.price)+' <span style="font-size:9px;color:#849198">'+unit+'</span></strong><em class="'+(c>=0?'up':'down')+'">'+pct(c)+old+'</em></article>';}).join('');
+}
+function drawChart(points){
+ if(!points.length){$('chartArea').innerHTML='<div class="loading">تاریخچه کافی برای این بازه در دسترس نیست.</div>';return;}
+ const vals=points.map(x=>x.value),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(1,max*.001),w=700,h=210,pad=12;
+ const coords=points.map((p,i)=>[pad+i*(w-pad*2)/Math.max(1,points.length-1),h-pad-((p.value-min)/span)*(h-pad*2)]);
+ const line=coords.map(p=>p.join(',')).join(' '),area='M '+coords[0][0]+' '+(h-pad)+' L '+coords.map(p=>p.join(' ')).join(' L ')+' L '+coords[coords.length-1][0]+' '+(h-pad)+' Z';
+ $('chartArea').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" aria-label="نمودار شاخص MID"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a36" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a36" stop-opacity="0"/></linearGradient></defs><path class="gridline" d="M0 52H700 M0 105H700 M0 158H700"/><path class="chart-fill" d="'+area+'"/><polyline class="chart-line" points="'+line+'"/><circle cx="'+coords.at(-1)[0]+'" cy="'+coords.at(-1)[1]+'" r="4" fill="#ffad75"/></svg>';
+ $('chartStart').textContent=points[0].date||'ابتدای بازه';$('chartEnd').textContent=points.at(-1).date||'امروز';
+ const change=((points.at(-1).value/points[0].value)-1)*100;
+ $('chartMeta').textContent='تغییر شاخص در این بازه: '+pct(change)+' · مبنا: شاخص ۱۰۰۰ تومانی آغاز طرح';
+}
+function renderIndex(){
+ const value=currentIndex();if(!value){$('midPrice').textContent='—';$('midSummary').textContent='داده کافی برای محاسبه شاخص موجود نیست.';return;}
+ const change=weightedDaily(),yesterday=value/(1+change/100);
+ $('midPrice').textContent=fmt(value);
+ $('midChange').textContent=pct(change)+' امروز';$('midChange').className='change '+(change>=0?'up':'down');
+ $('todayChange').textContent=(change>=0?'+':'')+fmt(value-yesterday)+' تومان · '+pct(change);
+ $('todayHigh').textContent=fmt(value*(1+Math.max(0,...symbols.map(s=>Number(prices[s]?.change_pct)||0))/100));
+ $('todayLow').textContent=fmt(value*(1+Math.min(0,...symbols.map(s=>Number(prices[s]?.change_pct)||0))/100));
+ $('midSummary').textContent='ارزش مرجع بر اساس سبد وزنی بازار؛ تغییر روزانه تقریبی و بر پایه درصد تغییر منابع مرجع محاسبه شده است.';
+}
+function renderHistory(){
+ const dates=Object.keys(history[symbols[0]]||{}).filter(d=>symbols.every(s=>history[s]?.[d]>0)).sort();
+ const selected=dates.slice(-Math.max(2,period));
+ const pts=selected.map(date=>({date,value:indexOf(Object.fromEntries(symbols.map(s=>[s,history[s][date]])))})).filter(p=>p.value);
+ const current=currentIndex();if(current&&(!pts.length||pts.at(-1).value!==current))pts.push({date:'اکنون',value:current});
+ drawChart(pts);
+}
+async function load(){
+ $('feedStatus').textContent='در حال به‌روزرسانی داده‌ها…';
+ try{
+  const r=await fetch(DATA_URL+'latest-toman.json',{cache:'no-store'});if(!r.ok)throw Error('feed '+r.status);
+  const j=await r.json(),rows=Object.values(j.data.categories).flat();prices=Object.fromEntries(rows.map(x=>[x.symbol,x]));
+  renderQuotes();renderIndex();
+  $('feedStatus').textContent='آخرین انتشار منبع: '+(j.data.generated_at_jalali||j.data.generated_at||'—')+' · زمان قیمت‌ها ممکن است با هم متفاوت باشد.';
+ }catch(e){$('feedStatus').textContent='دریافت قیمت زنده ناموفق بود؛ اتصال اینترنت یا دسترسی به منبع را بررسی کن.';}
+ const histSymbols=['USD_IRR_FREE','GOLD_18K_IRR','SILVER_999_IRR'];
+ await Promise.all(histSymbols.map(async s=>{try{const r=await fetch(DATA_URL+'history/'+s+'.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();history[s]=Object.fromEntries(j.data.map(x=>[x.date_jalali,x.close]));}catch(e){history[s]={};}}));
+ renderHistory();
+}
+document.querySelectorAll('.period').forEach(b=>b.addEventListener('click',()=>{period=Number(b.dataset.period);document.querySelectorAll('.period').forEach(x=>x.classList.toggle('active',x===b));renderHistory();}));
+load();setInterval(load,5*60*1000);
+})();
+</script>
+</body></html>
