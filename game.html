@@ -20,6 +20,16 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .progress{height:8px;border-radius:20px;background:#303b40;overflow:hidden;margin:11px 0 7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#ff7417);border-radius:20px;transition:width .3s}
 .note{font-size:10px;color:#9aa8ae;line-height:1.9;margin:10px 2px 0}.invite-code{font-family:ui-monospace,monospace;direction:ltr;color:var(--gold);font-size:13px}footer{text-align:center;color:#718087;font-size:10px;margin-top:24px}
 @media(max-width:420px){.arena{height:215px}.stat b{font-size:18px}.wrap{padding-inline:11px}}
+
+.crash-arena{margin-top:13px;padding:18px 12px;border:1px solid #69452f;border-radius:15px;background:radial-gradient(ellipse at center,#3a2419,#111719 72%);text-align:center}
+.crash-mult{font-size:clamp(42px,12vw,64px);font-weight:900;line-height:1.35;color:#ffb36b;font-variant-numeric:tabular-nums;text-shadow:0 0 22px #ff741744}
+.crash-mult.boom{color:#ff765e;text-shadow:0 0 24px #ff3d2e66}
+.crash-status{font-size:12px;color:#c5d0d4;min-height:24px}
+.crash-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.crash-fields label{display:block;text-align:right;color:#aebbc0;font-size:10px;margin-bottom:5px}
+.crash-fields input{width:100%;background:#0a1115;border:1px solid #40515a;border-radius:10px;padding:11px;color:#fff;font:13px Vazirmatn}
+.crash-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.crash-warning{font-size:10px;color:#aeb8bd;line-height:2;margin-top:11px}
 </style></head><body><main class="wrap">
 <header><a class="brand" href="./index.html"><img src="./bankmidya-icon.svg" alt=""><span>BANK <span>MIDYA</span></span></a><a class="back" href="./index.html">بازگشت به بانک ←</a></header>
 <section class="intro"><div class="eyebrow">MIDYA QUICK CHALLENGE</div><h1>رکورد منو <em>می‌تونی بشکنی؟</em></h1><p>نشانگر را درست داخل محدوده نارنجی متوقف کن. هر ضربه دقیق امتیاز دارد؛ رکوردت را برای دوستت بفرست!</p></section>
@@ -39,6 +49,19 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <button class="main-btn" id="redeemBtn" style="margin-top:12px">محاسبه اعتبار MID من</button>
 <p class="note">قوانین پیشنهادی: سقف تخفیف ۴۰٪، بدون جمع‌شدن چند تخفیف روی هم و حداکثر یک‌بار استفاده از تخفیف در هر خرید. MID اعتبار داخلی بانک میدیاست و قابل برداشت نقدی نیست. قیمت اشتراک مبنای محاسبه درصد تخفیف خواهد بود.</p>
 <p class="note">توجه: این قوانین فعلاً نمایشی‌اند. امتیازها در این نسخه روی همین مرورگر ذخیره می‌شوند؛ تبدیل واقعی به MID، کیف پول آنلاین و کسر اعتبار هنگام خرید هنوز به حساب امن و سرور متصل نشده‌اند.</p></section>
+
+<section class="panel" id="crashGame">
+ <div class="section-head"><b>بازی انفجار · Crash</b><small>نسخه سرگرمی با اعتبار آزمایشی</small></div>
+ <div class="reward" style="margin-top:13px"><span>موجودی اعتبار انفجار</span><b class="crash-balance"><span id="crashBalance">۱۰۰</span> اعتبار</b></div>
+ <div class="crash-arena"><div class="crash-mult" id="crashMultiplier">1.00×</div><div class="crash-status" id="crashStatus">مبلغ بازی را وارد کن و شروع بزن.</div></div>
+ <div class="crash-fields">
+  <div><label for="crashStake">مبلغ ورود (اعتبار)</label><input id="crashStake" type="number" min="1" max="100" step="1" value="10" inputmode="numeric"></div>
+  <div><label>سود احتمالی در ۲×</label><input id="crashPotential" value="۲۰ اعتبار" readonly></div>
+ </div>
+ <div class="crash-actions"><button class="main-btn" id="crashStart" style="margin-top:0">شروع انفجار</button><button class="secondary" id="crashCashout" disabled>برداشت سود</button></div>
+ <p class="crash-warning">۱۰۰ اعتبار شروع، رایگان و فقط مخصوص همین بازی است. این اعتبار از MID حساب یا امتیاز قابل‌تبدیل به تخفیف جداست؛ قابل خرید، انتقال، برداشت نقدی یا تبدیل به تخفیف اشتراک نیست. باخت می‌تواند اعتبار بازی را صفر کند. موجودی این نسخه فقط روی همین مرورگر ذخیره می‌شود و ارزش مالی ندارد.</p>
+</section>
+
 <section class="panel"><div class="section-head"><b>دعوت اختصاصی تو</b><small>بازی را پخش کن، رکوردت را حفظ کن</small></div><p class="note">لینک اختصاصی‌ات را برای دوستان بفرست. پس از اتصال حساب‌ها به سرور، دعوت‌های واقعی تأیید می‌شوند و پاداش دعوت به امتیازها اضافه خواهد شد.</p><div class="reward" style="margin-top:10px"><span>کد دعوت تو</span><b class="invite-code" id="inviteCode">MIDYA</b></div></section>
 <footer>BANK MIDYA · بازی کن، رکورد بزن، بانک را کشف کن<small style="display:block;margin-top:9px;line-height:2">© میدیا تمری | طراحی و توسعه بانک میدیا. کلیه حقوق محفوظ است؛ کپی‌برداری بدون اجازه ممنوع و قابل پیگرد قانونی است.</small></footer></main>
 <script>
@@ -82,4 +105,33 @@ const today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){state
 const ref=new URLSearchParams(location.search).get('ref'),challenge=Number(new URLSearchParams(location.search).get('challenge')||0);if(ref&&ref!==state.playerId){$('arenaMsg').textContent='دوستت رکورد '+fa(challenge)+' امتیازی گذاشته!';$('arenaSub').textContent='بازی کن و رکوردش را بشکن.'}
 render();setStage();
 })();
+
+(()=>{
+ const $=id=>document.getElementById(id),storeKey='midyaCrashDemoV1';
+ let balance=100,active=false,multiplier=1,bustAt=0,stake=0,timer=null;
+ try{const v=JSON.parse(localStorage.getItem(storeKey));if(v&&Number.isFinite(v.balance))balance=Math.max(0,Math.floor(v.balance))}catch(_){}
+ const fa=n=>Math.max(0,Math.floor(n)).toLocaleString('fa-IR');
+ const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({balance}))}catch(_){}$('crashBalance').textContent=fa(balance)};
+ const potential=()=>{const n=Math.max(1,Math.floor(Number($('crashStake').value)||1));$('crashPotential').value=fa(n*2)+' اعتبار'};
+ function stop(){active=false;clearInterval(timer);timer=null;$('crashStart').disabled=false;$('crashCashout').disabled=true}
+ function start(){
+  if(active)return;
+  stake=Math.floor(Number($('crashStake').value));
+  if(!Number.isFinite(stake)||stake<1||stake>balance){$('crashStatus').textContent='مبلغ باید بین ۱ تا موجودی فعلی باشد.';return}
+  balance-=stake;persist();active=true;multiplier=1;
+  const r=Math.max(.0001,Math.random());bustAt=Math.min(25,Math.max(1.01,1+(-Math.log(r)*1.65)));
+  $('crashMultiplier').classList.remove('boom');$('crashMultiplier').textContent='1.00×';
+  $('crashStatus').textContent='ضریب در حال افزایش است؛ قبل از انفجار برداشت کن!';
+  $('crashStart').disabled=true;$('crashCashout').disabled=false;
+  const started=Date.now();
+  timer=setInterval(()=>{
+   const elapsed=(Date.now()-started)/1000;multiplier=1+Math.pow(elapsed,1.35)*.42;
+   if(multiplier>=bustAt){multiplier=bustAt;$('crashMultiplier').textContent=multiplier.toFixed(2)+'×';$('crashMultiplier').classList.add('boom');$('crashStatus').textContent='انفجار! '+fa(stake)+' اعتبار از دست رفت.';stop();persist();return}
+   $('crashMultiplier').textContent=multiplier.toFixed(2)+'×';
+  },60);
+ }
+ function cashout(){if(!active)return;const won=Math.floor(stake*multiplier),profit=won-stake;balance+=won;stop();persist();$('crashStatus').textContent='برداشت موفق در '+multiplier.toFixed(2)+'× · دریافت '+fa(won)+' اعتبار · سود خالص '+fa(profit)}
+ $('crashStake').addEventListener('input',potential);$('crashStart').addEventListener('click',start);$('crashCashout').addEventListener('click',cashout);persist();potential();
+})();
+
 </script></body></html>
