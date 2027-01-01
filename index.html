@@ -54,6 +54,17 @@
 @media(max-width:600px){.visitor-market-link,.visitor-account-link{padding:6px 8px;font-size:9px}.mid-market-banner{min-height:150px;padding:14px 12px;gap:5px;border-radius:14px}.market-wallet-art{flex-basis:105px;width:105px;height:115px}.wallet-body{width:76px;height:59px;border-radius:11px}.wallet-flap{height:26px}.wallet-clasp{left:28px;top:20px;width:19px;height:19px;font-size:8px}.wallet-coin{width:28px;height:28px;font-size:6px}.wallet-orbit{width:95px;height:53px}.wallet-orbit-b{width:90px;height:62px}.mid-market-copy h2{font-size:16px}.mid-market-copy p{font-size:9px;line-height:1.8}.mid-live-row{gap:5px}.mid-live-row strong{font-size:21px}.mid-live-row span,.mid-live-row b{font-size:8px}.mid-market-copy>small{font-size:8px}.mid-market-cta{min-height:30px;padding:6px 9px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.mid-market-banner *{animation:none!important}}
 
+
+/* Treasury value display — read-only placeholder until verified income feed is connected */
+.treasury-ticker{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-7px 0 18px;padding:13px 18px;border:1px solid #4b5c54;border-radius:14px;background:linear-gradient(110deg,#101a18,#172521 58%,#101719);box-shadow:0 9px 24px #0005;overflow:hidden}
+.treasury-ticker:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 12% 50%,#45c58a20,transparent 48%);pointer-events:none}
+.treasury-label{position:relative;color:#a8b9b0;font-size:10px;font-weight:800}
+.treasury-value{position:relative;display:flex;align-items:baseline;gap:8px;direction:ltr}
+.treasury-value strong{font-size:clamp(22px,4vw,29px);font-weight:950;color:#e7fff1;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.treasury-value span{font-size:10px;color:#9db8aa}
+.treasury-note{position:relative;margin-top:3px;color:#82968b;font-size:9px}
+@media(max-width:600px){.treasury-ticker{padding:11px 13px;margin-top:-8px}.treasury-value strong{font-size:22px}.treasury-label{font-size:9px}}
+
 </style>
 
 </head><body>
@@ -159,6 +170,15 @@
  <div class="market-wallet-art" aria-hidden="true"><div class="wallet-orbit wallet-orbit-a"></div><div class="wallet-orbit wallet-orbit-b"></div><div class="wallet-body"><div class="wallet-flap"></div><div class="wallet-clasp">M</div><span class="wallet-coin">MID</span></div><i class="wallet-glint glint-a"></i><i class="wallet-glint glint-b"></i></div>
  <div class="mid-market-copy"><span class="mid-market-kicker">MIDYA MARKET · LIVE INDEX</span><h2>نبض بازار، ارزش MID</h2><p>ارزش مرجع میدیا با تغییرات دلار، طلا و نقره به‌روزرسانی می‌شود.</p><div class="mid-live-row"><strong id="homeMidPrice">در حال دریافت…</strong><span>تومان / MID</span><b id="homeMidChange">—</b></div><small id="homeMidUpdated">در حال دریافت داده‌های بازار…</small><a href="./market.html" class="mid-market-cta">مشاهده نمودار و بازارها <span>←</span></a></div>
  <div class="mid-market-decoration" aria-hidden="true"></div>
+</section>
+
+
+<section class="treasury-ticker" id="midyaTreasuryTicker" aria-label="ارزش روزشمار خزانه بانک میدیا">
+ <div>
+  <div class="treasury-label">ارزش روزشمار خزانه بانک میدیا</div>
+  <div class="treasury-note" id="treasuryTickerStatus">تا اتصال منبع درآمد واقعی، موجودی صفر نمایش داده می‌شود.</div>
+ </div>
+ <div class="treasury-value"><strong id="treasuryTickerValue">0.00</strong><span>دلار</span></div>
 </section>
 
 <section class="midya-game-banner" id="midyaGameBanner" aria-label="چالش بازی بانک میدیا">
