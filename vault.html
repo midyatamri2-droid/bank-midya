@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101315">
+<title>ارز خوب | خزانه دیجیتال بانک میدیا</title>
+<link rel="stylesheet" href="./styles.css?v=20270113">
+<style>
+:root{color-scheme:dark}body{background:#101315;color:#edf1f2}.vault-wrap{max-width:1000px;margin:24px auto;padding:0 16px}.vault-head,.vault-card{border:1px solid #39464c;border-radius:16px;background:linear-gradient(145deg,#1b252a,#12191d);box-shadow:0 12px 30px #0005}.vault-head{padding:22px;margin-bottom:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}.eyebrow{color:#ffad75;font-size:10px;letter-spacing:2px;font-weight:900}.vault-head h1{margin:6px 0;font-size:clamp(21px,4vw,30px)}.vault-head p,.muted{color:#aab7bc;font-size:12px;line-height:2;margin:0}.vault-tag{border:1px solid #86522e;color:#ffc18e;border-radius:9px;padding:8px 12px;font-size:11px;white-space:nowrap}.vault-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vault-card{padding:18px;margin-bottom:14px}.vault-card h2{font-size:15px;margin:0 0 12px}.metric{font-size:25px;font-weight:900;color:#fff;direction:ltr;text-align:right}.metric small{font-size:11px;color:#aab7bc}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;color:#b9c4c8}.field input,.field select{width:100%;box-sizing:border-box;background:#0d1418;color:#f4f6f6;border:1px solid #46545b;border-radius:9px;padding:11px;font:12px inherit;min-height:42px}.vault-btn{border:0;border-radius:9px;padding:11px 15px;background:linear-gradient(120deg,#ffc184,#ff8a36);color:#171b1e;font-weight:900;cursor:pointer}.vault-btn.secondary{background:#26343a;color:#f3f5f6;border:1px solid #4a5a62}.vault-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.notice{border-right:3px solid #ff8a36;background:#ff8a3612;padding:12px;border-radius:8px;color:#d5dcdf;font-size:11px;line-height:2;margin-top:12px}.address{direction:ltr;text-align:left;overflow-wrap:anywhere;font:12px monospace;background:#0b1114;border:1px solid #3b484e;border-radius:9px;padding:12px;color:#ffd0a8;min-height:20px}.history{width:100%;border-collapse:collapse;font-size:11px}.history th,.history td{padding:9px 6px;border-bottom:1px solid #354148;text-align:right}.empty{color:#8e9ba1;font-size:12px;padding:12px 0}.step{display:flex;gap:10px;margin:10px 0;font-size:12px;line-height:1.9}.step b{color:#ffad75;min-width:22px}.vault-foot{text-align:center;color:#77858b;font-size:10px;padding:16px}
+@media(max-width:650px){.vault-grid{grid-template-columns:1fr}.vault-head{align-items:flex-start;flex-direction:column}.vault-card{padding:14px}.history{font-size:10px}}
+</style></head><body>
+<main class="vault-wrap">
+<header class="vault-head"><div><span class="eyebrow">BANK MIDYA · DIGITAL TREASURY</span><h1>ارز خوب | خزانه دیجیتال</h1><p>ثبت و پیگیری دارایی‌های رمزارزی بانک میدیا؛ بدون استخراج با گوشی.</p></div><span class="vault-tag">نسخه اولیه · بدون اتصال مالی</span></header>
+<div class="vault-grid">
+<section class="vault-card"><h2>دارایی خزانه</h2><div class="metric" id="balance">0.000000 <small>واحد</small></div><p class="muted" id="coinLabel">دارایی ثبت‌شده: —</p><p class="muted">ارزش دلاری فقط پس از اتصال منبع قیمت معتبر نمایش داده خواهد شد.</p></section>
+<section class="vault-card"><h2>وضعیت خزانه</h2><div class="metric" style="font-size:18px">غیرامانی</div><p class="muted">کلید خصوصی و عبارت بازیابی در بانک میدیا ذخیره نمی‌شود. کنترل کیف پول باید دست مالک خزانه بماند.</p></section>
+</div>
+<section class="vault-card"><h2>مشخصات کیف پول خزانه</h2>
+<div class="field"><label for="coin">رمزارز</label><select id="coin"><option value="XMR">Monero (XMR)</option><option value="BTC">Bitcoin (BTC)</option><option value="LTC">Litecoin (LTC)</option><option value="USDT-TRC20">USDT · TRC20</option><option value="USDT-ERC20">USDT · ERC20</option><option value="OTHER">سایر</option></select></div>
+<div class="field"><label for="wallet">آدرس عمومی کیف پول خزانه</label><input id="wallet" placeholder="آدرس عمومی دریافت را وارد کن" dir="ltr" autocomplete="off"></div>
+<div class="field"><label for="walletNote">یادداشت</label><input id="walletNote" placeholder="مثلاً کیف پول سرد خزانه"></div>
+<div class="vault-row"><button class="vault-btn" id="saveWallet">ذخیره مشخصات</button><button class="vault-btn secondary" id="copyWallet">کپی آدرس</button></div>
+<div class="notice">این صفحه خودش کیف پول نمی‌سازد و استخراج یا انتقال انجام نمی‌دهد. فقط آدرس عمومی و گزارش‌هایی را که ثبت می‌کنی، روی همین مرورگر نگه می‌دارد. عبارت بازیابی، کلید خصوصی یا رمز کیف پول را هرگز اینجا وارد نکن.</div></section>
+<section class="vault-card"><h2>ثبت ورودی یا انتقال به صرافی</h2>
+<div class="field"><label for="kind">نوع عملیات</label><select id="kind"><option value="واریز به خزانه">واریز به خزانه</option><option value="ارسال به صرافی">ارسال به صرافی</option><option value="تبدیل به USDT">تبدیل به USDT</option></select></div>
+<div class="field"><label for="amount">مقدار رمزارز</label><input id="amount" type="number" min="0" step="any" placeholder="مثلاً 0.001"></div>
+<div class="field"><label for="network">شبکه / نوع دارایی</label><input id="network" placeholder="مثلاً Bitcoin، TRON TRC20 یا Monero"></div>
+<div class="field"><label for="destination">آدرس مقصد یا نام صرافی</label><input id="destination" dir="ltr" placeholder="آدرس عمومی مقصد یا نام صرافی"></div>
+<div class="field"><label for="txid">شناسه تراکنش (TXID)</label><input id="txid" dir="ltr" placeholder="پس از انجام تراکنش وارد شود"></div>
+<div class="vault-row"><button class="vault-btn" id="addTx">ثبت در دفتر خزانه</button></div>
+<p class="muted" style="margin-top:10px">ثبت در این فرم به معنی انجام تراکنش روی بلاک‌چین نیست؛ فقط دفتر ثبت داخلی است.</p></section>
+<section class="vault-card"><h2>مسیر انتقال خزانه به صرافی</h2>
+<div class="step"><b>۱.</b><span>در صرافی‌ای که طبق قوانین و شرایطش مجاز به استفاده از آن هستی، بخش واریز (Deposit) را باز کن و همان رمزارز را انتخاب کن.</span></div>
+<div class="step"><b>۲.</b><span>شبکه دقیق واریز را انتخاب کن و آدرس واریز را کپی کن. اگر Memo یا Tag خواست، آن را هم ثبت کن.</span></div>
+<div class="step"><b>۳.</b><span>در کیف پول خزانه، همان رمزارز را روی دقیقاً همان شبکه به آدرس صرافی بفرست. شبکه‌ها را حدس نزن.</span></div>
+<div class="step"><b>۴.</b><span>ابتدا در صورت امکان مبلغ آزمایشی کوچک بفرست؛ بعد از تأیید شبکه و صرافی، مبلغ اصلی را منتقل کن.</span></div>
+<div class="step"><b>۵.</b><span>پس از تأیید بلاک‌چین، TXID را در دفتر خزانه ثبت کن. سپس در صرافی می‌توانی در صورت پشتیبانی، آن دارایی را به USDT تبدیل کنی.</span></div>
+<div class="notice">انتقال اشتباه شبکه یا آدرس ممکن است باعث از دست رفتن دارایی شود. کارمزد شبکه هم لازم است و برای انتقال‌های خیلی کوچک ممکن است از مبلغ دارایی بیشتر شود.</div></section>
+<section class="vault-card"><h2>دفتر تراکنش‌های خزانه</h2><div style="overflow-x:auto"><table class="history"><thead><tr><th>عملیات</th><th>مقدار</th><th>شبکه</th><th>مقصد</th><th>TXID</th></tr></thead><tbody id="txRows"><tr><td colspan="5" class="empty">هنوز تراکنشی ثبت نشده است.</td></tr></tbody></table></div><button class="vault-btn secondary" id="exportTx" style="margin-top:12px">خروجی CSV</button></section>
+<div class="vault-foot">BANK MIDYA · خزانه دیجیتال · نسخه آزمایشی محلی</div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),key='midyaVaultV1';let data={wallet:'',coin:'XMR',note:'',tx:[]};try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function render(){$('wallet').value=data.wallet||'';$('coin').value=data.coin||'XMR';$('walletNote').value=data.note||'';$('coinLabel').textContent='دارایی ثبت‌شده: '+(data.coin||'—');const sum=data.tx.filter(x=>x.kind==='واریز به خزانه').reduce((a,x)=>a+Number(x.amount||0),0)-data.tx.filter(x=>x.kind==='ارسال به صرافی').reduce((a,x)=>a+Number(x.amount||0),0);$('balance').innerHTML=Math.max(0,sum).toLocaleString('en-US',{maximumFractionDigits:8})+' <small>'+(data.coin||'واحد')+'</small>';$('txRows').innerHTML=data.tx.length?data.tx.slice().reverse().map(x=>'<tr><td>'+esc(x.kind)+'</td><td>'+esc(x.amount)+'</td><td>'+esc(x.network)+'</td><td>'+esc(x.destination)+'</td><td dir="ltr">'+esc(x.txid)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">هنوز تراکنشی ثبت نشده است.</td></tr>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('saveWallet').onclick=()=>{data.wallet=$('wallet').value.trim();data.coin=$('coin').value;data.note=$('walletNote').value.trim();save();alert('مشخصات در همین مرورگر ذخیره شد.')};
+$('copyWallet').onclick=async()=>{if(!data.wallet)return alert('ابتدا آدرس عمومی را ذخیره کن.');try{await navigator.clipboard.writeText(data.wallet);alert('آدرس کپی شد.')}catch(e){alert('کپی خودکار در این مرورگر در دسترس نیست.')}};
+$('addTx').onclick=()=>{const amount=Number($('amount').value);if(!(amount>0))return alert('مقدار معتبر وارد کن.');data.tx.push({kind:$('kind').value,amount,network:$('network').value.trim(),destination:$('destination').value.trim(),txid:$('txid').value.trim(),at:new Date().toISOString()});save();['amount','network','destination','txid'].forEach(id=>$(id).value='')};
+$('exportTx').onclick=()=>{const rows=[['operation','amount','network','destination','txid','date'],...data.tx.map(x=>[x.kind,x.amount,x.network,x.destination,x.txid,x.at])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bank-midya-treasury.csv';a.click();URL.revokeObjectURL(a.href)};
+render()})();
+</script></body></html>
