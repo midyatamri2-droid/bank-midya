@@ -125,122 +125,23 @@ const ref=new URLSearchParams(location.search).get('ref'),challenge=Number(new U
 render();setStage();
 })();
 
-(()=>{
- const $=id=>document.getElementById(id),storeKey='midyaCrashDemoV1';
- let balance=100,active=false,multiplier=1,bustAt=0,stake=0,timer=null;
- try{const v=JSON.parse(localStorage.getItem(storeKey));if(v&&Number.isFinite(v.balance))balance=Math.max(0,Math.floor(v.balance))}catch(_){}
- const fa=n=>Math.max(0,Math.floor(n)).toLocaleString('fa-IR');
- const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({balance}))}catch(_){}$('crashBalance').textContent=fa(balance)};
- const potential=()=>{const n=Math.max(1,Math.floor(Number($('crashStake').value)||1));$('crashPotential').value=fa(n*2)+' اعتبار'};
- function stop(){active=false;clearInterval(timer);timer=null;$('crashStart').disabled=false;$('crashCashout').disabled=true}
- function start(){
-  if(active)return;
-  stake=Math.floor(Number($('crashStake').value));
-  if(!Number.isFinite(stake)||stake<1||stake>balance){$('crashStatus').textContent='مبلغ باید بین ۱ تا موجودی فعلی باشد.';return}
-  balance-=stake;persist();active=true;multiplier=1;
-  const r=Math.max(.0001,Math.random());bustAt=Math.min(25,Math.max(1.01,1+(-Math.log(r)*1.65)));
-  $('crashMultiplier').classList.remove('boom');$('crashMultiplier').textContent='1.00×';
-  $('crashStatus').textContent='ضریب در حال افزایش است؛ قبل از انفجار برداشت کن!';
-  $('crashStart').disabled=true;$('crashCashout').disabled=false;
-  const started=Date.now();
-  timer=setInterval(()=>{
-   const elapsed=(Date.now()-started)/1000;multiplier=1+Math.pow(elapsed,1.35)*.42;
-   if(multiplier>=bustAt){multiplier=bustAt;$('crashMultiplier').textContent=multiplier.toFixed(2)+'×';$('crashMultiplier').classList.add('boom');$('crashStatus').textContent='انفجار! '+fa(stake)+' اعتبار از دست رفت.';stop();persist();return}
-   $('crashMultiplier').textContent=multiplier.toFixed(2)+'×';
-  },60);
- }
- function cashout(){if(!active)return;const won=Math.floor(stake*multiplier),profit=won-stake;balance+=won;stop();persist();$('crashStatus').textContent='برداشت موفق در '+multiplier.toFixed(2)+'× · دریافت '+fa(won)+' اعتبار · سود خالص '+fa(profit)}
- $('crashStake').addEventListener('input',potential);$('crashStart').addEventListener('click',start);$('crashCashout').addEventListener('click',cashout);persist();potential();
-})();
-
-(()=>{
- const $=id=>document.getElementById(id),storeKey='midyaCrashDemoV1',arcadeKey='midyaArcadeV1';let balance=100,active=false,multiplier=1,bustAt=0,stake=0,timer=null,elapsed=0;
- try{const v=JSON.parse(localStorage.getItem(storeKey));if(v&&Number.isFinite(v.balance))balance=Math.max(0,Math.floor(v.balance))}catch(_){}
- const fa=n=>Math.max(0,Math.floor(n)).toLocaleString('fa-IR'),persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify({balance}))}catch(_){}$('crashBalance').textContent=fa(balance)},potential=()=>{$('crashPotential').value=fa(Math.max(1,Math.floor(Number($('crashStake').value)||1))*2)+' اعتبار'};
- function draw(){const x=Math.min(580,45+elapsed*58),y=Math.max(28,225-(multiplier-1)*42),d='M45 225 C'+(45+(x-45)*.25)+' 225 '+(45+(x-45)*.58)+' '+(225-(225-y)*.25)+' '+x+' '+y;$('crashCurve').setAttribute('d',d);$('crashArea').setAttribute('d',d+' L'+x+' 225 Z');$('crashDot').setAttribute('cx',x);$('crashDot').setAttribute('cy',y)}
- function reset(){elapsed=0;multiplier=1;$('crashCurve').setAttribute('d','M45 225');$('crashArea').setAttribute('d','M45 225 L45 225 L580 225 Z');$('crashDot').setAttribute('cx',45);$('crashDot').setAttribute('cy',225);$('crashMultiplier').classList.remove('boom');$('crashMultiplier').textContent='1.00×'}
- function stop(){active=false;clearInterval(timer);timer=null;$('crashStart').disabled=false;$('crashCashout').disabled=true}
- function start(){if(active)return;stake=Math.floor(Number($('crashStake').value));if(!Number.isFinite(stake)||stake<1||stake>balance){$('crashStatus').textContent='مبلغ باید بین ۱ تا موجودی فعلی باشد.';return}balance-=stake;persist();active=true;reset();const r=Math.max(.0001,Math.random());bustAt=Math.min(25,Math.max(1.01,1+(-Math.log(r)*1.65)));$('crashStatus').textContent='ضریب بالا می‌رود؛ پیش از انفجار برداشت کن!';$('crashStart').disabled=true;$('crashCashout').disabled=false;const started=Date.now();timer=setInterval(()=>{elapsed=(Date.now()-started)/1000;multiplier=1+Math.pow(elapsed,1.35)*.42;draw();if(multiplier>=bustAt){multiplier=bustAt;$('crashMultiplier').textContent=multiplier.toFixed(2)+'×';$('crashMultiplier').classList.add('boom');$('crashStatu
 
 (()=> {
  const $=id=>document.getElementById(id),storeKey='midyaCrashDemoV1',arcadeKey='midyaArcadeV1';
  let balance=100,totalWins=0,totalLosses=0,withdrawals=0,active=false,multiplier=1,bustAt=0,stake=0,timer=null,elapsed=0,audioCtx=null,soundOn=true;
  try{const v=JSON.parse(localStorage.getItem(storeKey));if(v&&Number.isFinite(v.balance))balance=Math.max(0,Math.floor(v.balance));if(v){totalWins=Math.max(0,Number(v.totalWins)||0);totalLosses=Math.max(0,Number(v.totalLosses)||0);withdrawals=Math.max(0,Number(v.withdrawals)||0);soundOn=v.soundOn!==false}}catch(_){}
  const fa=n=>Math.max(0,Math.floor(n)).toLocaleString('fa-IR');
+ function renderStats(){ $('crashBalance').textContent=fa(balance);$('crashWins').textContent=fa(totalWins);$('crashLosses').textContent=fa(totalLosses);$('crashRounds').textContent=fa(withdrawals);const net=totalWins-totalLosses,el=$('crashNet');el.textContent=(net>0?'+':'')+fa(net);el.classList.toggle('positive',net>=0);el.classList.toggle('negative',net<0);$('crashSoundBtn').textContent=soundOn?'🔊 خاموش کردن صدا':'🔇 روشن کردن صدا';$('crashSoundBtn').setAttribute('aria-pressed',String(soundOn));$('crashSoundState').textContent=soundOn?'صدا روشن':'صدا خاموش'}
  function persist(){try{localStorage.setItem(storeKey,JSON.stringify({balance,totalWins,totalLosses,withdrawals,soundOn}))}catch(_){}renderStats()}
- function renderStats(){
-  $('crashBalance').textContent=fa(balance);$('crashWins').textContent=fa(totalWins);$('crashLosses').textContent=fa(totalLosses);$('crashRounds').textContent=fa(withdrawals);
-  const net=totalWins-totalLosses,el=$('crashNet');el.textContent=(net>0?'+':'')+fa(net);el.classList.toggle('positive',net>=0);el.classList.toggle('negative',net<0);
-  $('crashSoundBtn').textContent=soundOn?'🔊 خاموش کردن صدا':'🔇 روشن کردن صدا';$('crashSoundBtn').setAttribute('aria-pressed',String(soundOn));$('crashSoundState').textContent=soundOn?'صدا روشن':'صدا خاموش';
- }
- function tone(freq,duration=.12,type='sine',volume=.055,delay=0){
-  if(!soundOn)return;
-  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}catch(_){}
- }
- function playSound(kind){
-  if(!soundOn)return;
-  if(kind==='start'){tone(420,.12,'triangle');tone(620,.16,'triangle',.045,.11)}
-  if(kind==='tick'){tone(680+Math.min(500,multiplier*35),.045,'sine',.018)}
-  if(kind==='cash'){tone(660,.13,'sine');tone(880,.16,'sine',.06,.12);tone(1100,.22,'triangle',.05,.25)}
-  if(kind==='crash'){tone(190,.28,'sawtooth',.065);tone(110,.42,'square',.035,.12)}
-  if(kind==='transfer'){tone(520,.1,'sine');tone(780,.15,'sine',.05,.1)}
- }
+ function tone(freq,duration=.12,type='sine',volume=.055,delay=0){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}catch(_){}}
+ function playSound(kind){if(!soundOn)return;if(kind==='start'){tone(420,.12,'triangle');tone(620,.16,'triangle',.045,.11)}if(kind==='cash'){tone(660,.13);tone(880,.16,'sine',.06,.12);tone(1100,.22,'triangle',.05,.25)}if(kind==='crash'){tone(190,.28,'sawtooth',.065);tone(110,.42,'square',.035,.12)}if(kind==='transfer'){tone(520,.1);tone(780,.15,'sine',.05,.1)}}
  function potential(){$('crashPotential').value=fa(Math.max(1,Math.floor(Number($('crashStake').value)||1))*2)+' اعتبار'}
- function draw(){
-  const x=Math.min(580,45+elapsed*58),y=Math.max(28,225-(multiplier-1)*42);
-  const d='M45 225 C'+(45+(x-45)*.25)+' 225 '+(45+(x-45)*.58)+' '+(225-(225-y)*.25)+' '+x+' '+y;
-  $('crashCurve').setAttribute('d',d);$('crashArea').setAttribute('d',d+' L'+x+' 225 Z');$('crashDot').setAttribute('cx',x);$('crashDot').setAttribute('cy',y);
- }
- function resetChart(){
-  elapsed=0;multiplier=1;
-  $('crashCurve').setAttribute('d','M45 225');$('crashArea').setAttribute('d','M45 225 L45 225 L580 225 Z');
-  $('crashDot').setAttribute('cx',45);$('crashDot').setAttribute('cy',225);
-  $('crashMultiplier').classList.remove('boom');$('crashMultiplier').textContent='1.00×';
- }
+ function draw(){const x=Math.min(580,45+elapsed*58),y=Math.max(28,225-(multiplier-1)*42),d='M45 225 C'+(45+(x-45)*.25)+' 225 '+(45+(x-45)*.58)+' '+(225-(225-y)*.25)+' '+x+' '+y;$('crashCurve').setAttribute('d',d);$('crashArea').setAttribute('d',d+' L'+x+' 225 Z');$('crashDot').setAttribute('cx',x);$('crashDot').setAttribute('cy',y)}
+ function resetChart(){elapsed=0;multiplier=1;$('crashCurve').setAttribute('d','M45 225');$('crashArea').setAttribute('d','M45 225 L45 225 L580 225 Z');$('crashDot').setAttribute('cx',45);$('crashDot').setAttribute('cy',225);$('crashMultiplier').classList.remove('boom');$('crashMultiplier').textContent='1.00×'}
  function stop(){active=false;clearInterval(timer);timer=null;$('crashStart').disabled=false;$('crashCashout').disabled=true}
- function start(){
-  if(active)return;
-  stake=Math.floor(Number($('crashStake').value));
-  if(!Number.isFinite(stake)||stake<1||stake>balance){$('crashStatus').textContent='مبلغ باید بین ۱ تا موجودی فعلی باشد.';return}
-  balance-=stake;persist();active=true;resetChart();
-  const r=Math.max(.0001,Math.random());bustAt=Math.min(25,Math.max(1.01,1+(-Math.log(r)*1.65)));
-  $('crashStatus').textContent='ضریب بالا می‌رود؛ پیش از انفجار برداشت کن!';
-  $('crashStart').disabled=true;$('crashCashout').disabled=false;playSound('start');
-  const started=Date.now();timer=setInterval(()=>{
-   elapsed=(Date.now()-started)/1000;multiplier=1+Math.pow(elapsed,1.35)*.42;draw();
-   if(multiplier>=bustAt){
-    multiplier=bustAt;$('crashMultiplier').textContent=multiplier.toFixed(2)+'×';$('crashMultiplier').classList.add('boom');
-    totalLosses+=stake;$('crashStatus').textContent='انفجار! '+fa(stake)+' اعتبار ضرر کردی.';stop();persist();playSound('crash');
-    setTimeout(resetChart,850);return;
-   }
-   $('crashMultiplier').textContent=multiplier.toFixed(2)+'×';
-  },60);
- }
- function cashout(){
-  if(!active)return;
-  const at=multiplier,won=Math.floor(stake*at),profit=won-stake;
-  balance+=won;totalWins+=Math.max(0,profit);withdrawals++;
-  stop();persist();$('crashStatus').textContent='برداشت موفق در '+at.toFixed(2)+'× · دریافتی '+fa(won)+' · سود خالص '+fa(profit)+' اعتبار';
-  playSound('cash');setTimeout(resetChart,350);
- }
- function transfer(){
-  if(active){$('crashStatus').textContent='اول دور جاری را تمام کن، بعد انتقال بده.';return}
-  let a={};try{a=JSON.parse(localStorage.getItem(arcadeKey))||{}}catch(_){}
-  const points=Math.max(0,Math.floor(Number(a.points)||0)),mid=Math.floor(points/1000);
-  if(!mid){$('crashStatus').textContent='هنوز MID قابل انتقال نداری؛ هر ۱۰۰۰ امتیاز تمرکزی = ۱ MID.';return}
-  const moved=mid*1000;a.points=points-moved;
-  try{localStorage.setItem(arcadeKey,JSON.stringify(a))}catch(_){$('crashStatus').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.';return}
-  balance+=mid;persist();window.dispatchEvent(new CustomEvent('midyaPointsSpent',{detail:{points:moved}}));
-  $('crashStatus').textContent=fa(mid)+' MID از امتیازهای تمرکزی منتقل شد.';playSound('transfer');
- }
- $('crashStake').addEventListener('input',potential);$('crashStart').addEventListener('click',start);$('crashCashout').addEventListener('click',cashout);$('crashTransfer').addEventListener('click',transfer);
- $('crashSoundBtn').addEventListener('click',()=>{soundOn=!soundOn;persist();if(soundOn)tone(740,.13,'triangle')});
- renderStats();potential();resetChart();
-})();s').textContent='انفجار! '+fa(stake)+' اعتبار این دور از دست رفت.';stop();persist();return}$('crashMultiplier').textContent=multiplier.toFixed(2)+'×'},60)}
- function cashout(){if(!active)return;const won=Math.floor(stake*multiplier),profit=won-stake;balance+=won;stop();persist();$('crashStatus').textContent='برداشت در '+multiplier.toFixed(2)+'× · دریافت '+fa(won)+' · سود خالص '+fa(profit)}
- function transfer(){if(active)return;let a={};try{a=JSON.parse(localStorage.getItem(arcadeKey))||{}}catch(_){}const points=Math.max(0,Math.floor(Number(a.points)||0)),mid=Math.floor(points/1000);if(!mid){$('crashStatus').textContent='هنوز MID قابل انتقال نداری؛ هر ۱۰۰۰ امتیاز تمرکزی = ۱ MID.';return}const moved=mid*1000;a.points=points-moved;try{localStorage.setItem(arcadeKey,JSON.stringify(a))}catch(_){$('crashStatus').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.';return}balance+=mid;persist();window.dispatchEvent(new CustomEvent('midyaPointsSpent',{detail:{points:moved}}));$('crashStatus').textContent=fa(mid)+' MID از امتیازهای تمرکزی منتقل شد. حالا می‌توانی آن را وارد ریسک کنی.'}
- $('crashStake').addEventListener('input',potential);$('crashStart').addEventListener('click',start);$('crashCashout').addEventListener('click',cashout);$('crashTransfer').addEventListener('click',transfer);persist();potential();draw();
+ function start(){if(active)return;stake=Math.floor(Number($('crashStake').value));if(!Number.isFinite(stake)||stake<1||stake>balance){$('crashStatus').textContent='مبلغ باید بین ۱ تا موجودی فعلی باشد.';return}balance-=stake;persist();active=true;resetChart();const r=Math.max(.0001,Math.random());bustAt=Math.min(25,Math.max(1.01,1+(-Math.log(r)*1.65)));$('crashStatus').textContent='ضریب بالا می‌رود؛ پیش از انفجار برداشت کن!';$('crashStart').disabled=true;$('crashCashout').disabled=false;playSound('start');const started=Date.now();timer=setInterval(()=>{elapsed=(Date.now()-started)/1000;multiplier=1+Math.pow(elapsed,1.35)*.42;draw();if(multiplier>=bustAt){multiplier=bustAt;$('crashMultiplier').textContent=multiplier.toFixed(2)+'×';$('crashMultiplier').classList.add('boom');totalLosses+=stake;$('crashStatus').textContent='انفجار! '+fa(stake)+' اعتبار ضرر کردی.';stop();persist();playSound('crash');setTimeout(resetChart,850);return}$('crashMultiplier').textContent=multiplier.toFixed(2)+'×'},60)}
+ function cashout(){if(!active)return;const at=multiplier,won=Math.floor(stake*at),profit=won-stake;balance+=won;totalWins+=Math.max(0,profit);withdrawals++;stop();persist();$('crashStatus').textContent='برداشت موفق در '+at.toFixed(2)+'× · دریافتی '+fa(won)+' · سود خالص '+fa(profit)+' اعتبار';playSound('cash');setTimeout(resetChart,350)}
+ function transfer(){if(active){$('crashStatus').textContent='اول دور جاری را تمام کن، بعد انتقال بده.';return}let a={};try{a=JSON.parse(localStorage.getItem(arcadeKey))||{}}catch(_){}const points=Math.max(0,Math.floor(Number(a.points)||0)),mid=Math.floor(points/1000);if(!mid){$('crashStatus').textContent='هنوز MID قابل انتقال نداری؛ هر ۱۰۰۰ امتیاز تمرکزی = ۱ MID.';return}const moved=mid*1000;a.points=points-moved;try{localStorage.setItem(arcadeKey,JSON.stringify(a))}catch(_){$('crashStatus').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.';return}balance+=mid;persist();window.dispatchEvent(new CustomEvent('midyaPointsSpent',{detail:{points:moved}}));$('crashStatus').textContent=fa(mid)+' MID از امتیازهای تمرکزی منتقل شد.';playSound('transfer')}
+ $('crashStake').addEventListener('input',potential);$('crashStart').addEventListener('click',start);$('crashCashout').addEventListener('click',cashout);$('crashTransfer').addEventListener('click',transfer);$('crashSoundBtn').addEventListener('click',()=>{soundOn=!soundOn;persist();if(soundOn)tone(740,.13,'triangle')});renderStats();potential();resetChart();
 })();
-
-
 </script></body></html>
