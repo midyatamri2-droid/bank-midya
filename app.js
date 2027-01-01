@@ -1150,7 +1150,7 @@ const gate=document.getElementById("entryGate"),app=document.getElementById("sit
 window.bankMidyaShowVisitor=function(v){
  gate.style.display="none";app.style.display="block";
  document.getElementById("visitorWelcome").textContent="خوش آمدید، "+(v.full_name||v.name||"مهمان");
- const accountLink=document.getElementById("visitorProfileToggle");if(accountLink){accountLink.style.display="inline-flex";accountLink.href="./profile-demo.html";accountLink.textContent="حساب بانک ↗";}
+ const accountLink=document.getElementById("visitorProfileToggle");if(accountLink){accountLink.style.display="inline-flex";accountLink.href="./profile-demo.html";accountLink.textContent="بانک من ↗";}
  if(!window.bankMidyaIncomingSearchHandled){
   const incoming=new URLSearchParams(window.location.search).get("q");
   if(incoming&&incoming.trim()){
