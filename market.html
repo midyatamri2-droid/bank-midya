@@ -47,7 +47,7 @@ let prices={},history={},period=1;
 const symbols=Object.keys(BASE);
 function indexOf(rows){let total=0;for(const s of symbols){const p=rows[s];if(!(p>0))return null;total+=WEIGHTS[s]*Math.log(p/BASE[s]);}return 1000*Math.exp(total);}
 function currentIndex(){const row={};for(const s of symbols)row[s]=prices[s]?.price;return indexOf(row);}
-function weightedDaily(){return symbols.reduce((sum,s)=>sum+WEIGHTS[s]*(Number(prices[s]?.change_pct)||0),0);}
+function weightedDaily(){const prev=Object.fromEntries(symbols.map(s=>[s,Number(prices[s]?.prev_close)||Number(prices[s]?.price)]));const p=indexOf(prev),c=currentIndex();return p&&c?(c/p-1)*100:symbols.reduce((sum,s)=>sum+WEIGHTS[s]*(Number(prices[s]?.change_pct)||0),0);}
 function renderQuotes(){
  const show=['USD_IRR_FREE','GOLD_18K_IRR','SILVER_999_IRR','EUR_IRR_FREE','COIN_EMAMI_IRR','USDT_IRR','BTC_IRR','ETH_IRR','XAU_USD','BRENT_USD'];
  $('quotes').innerHTML=show.map(s=>{const p=prices[s];if(!p)return '';const unit=p.currency==='USD'?'دلار':p.unit==='gram'?'تومان / گرم':p.unit==='coin'?'تومان / عدد':'تومان';const old=p.stale?' · داده قدیمی':'';const c=Number(p.change_pct)||0;return '<article class="quote"><small>'+ (LABELS[s]||p.name_fa||s)+'</small><strong>'+fmt(p.price)+' <span style="font-size:9px;color:#849198">'+unit+'</span></strong><em class="'+(c>=0?'up':'down')+'">'+pct(c)+old+'</em></article>';}).join('');
@@ -68,8 +68,9 @@ function renderIndex(){
  $('midPrice').textContent=fmt(value);
  $('midChange').textContent=pct(change)+' امروز';$('midChange').className='change '+(change>=0?'up':'down');
  $('todayChange').textContent=(change>=0?'+':'')+fmt(value-yesterday)+' تومان · '+pct(change);
- $('todayHigh').textContent=fmt(value*(1+Math.max(0,...symbols.map(s=>Number(prices[s]?.change_pct)||0))/100));
- $('todayLow').textContent=fmt(value*(1+Math.min(0,...symbols.map(s=>Number(prices[s]?.change_pct)||0))/100));
+ const hi=Object.fromEntries(symbols.map(s=>[s,Number(prices[s]?.high)||Number(prices[s]?.price)])),lo=Object.fromEntries(symbols.map(s=>[s,Number(prices[s]?.low)||Number(prices[s]?.price)]));
+ $('todayHigh').textContent=fmt(indexOf(hi)||value);
+ $('todayLow').textContent=fmt(indexOf(lo)||value);
  $('midSummary').textContent='ارزش مرجع بر اساس سبد وزنی بازار؛ تغییر روزانه تقریبی و بر پایه درصد تغییر منابع مرجع محاسبه شده است.';
 }
 function renderHistory(){
